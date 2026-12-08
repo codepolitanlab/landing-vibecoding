@@ -419,17 +419,17 @@
     /* Batch vertical rows */
     .batch-row { display: grid; grid-template-columns: 110px 1fr 1fr auto; gap: 24px; align-items: center; padding: 20px 32px; background: #ffffff; border-radius: 14px; border: 1.5px solid #e2e8f0; margin-bottom: 10px; transition: border-color .2s, box-shadow .2s; }
     .batch-row:hover { border-color:#cddede; box-shadow:0 4px 20px rgba(0,0,0,.06); }
-    .batch-row.batch-open { background: #13262B; border-color: rgba(41,116,111,.5); }
+    .batch-row.batch-open { background: linear-gradient(135deg, #29746F 0%, #3da898 100%); border-color: rgba(41,116,111,.4); }
     .batch-row-num { font-family:'Space Grotesk',sans-serif; font-size: 20px; font-weight: 800; color: #13262B; }
-    .batch-open .batch-row-num { color: #9fd5d2; }
+    .batch-open .batch-row-num { color: #ffffff; }
     .batch-row-label { font-size: 11px; font-weight: 700; color: #9aacac; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
-    .batch-open .batch-row-label { color: #6a8a8a; }
+    .batch-open .batch-row-label { color: rgba(255,255,255,.65); }
     .batch-row-date { font-size: 15px; font-weight: 700; color: #13262B; }
     .batch-open .batch-row-date { color: #ffffff; }
     .batch-row-status { font-size: 12px; color: #6a7a7a; margin-top: 4px; }
-    .batch-open .batch-row-status { color: #8892a4; }
+    .batch-open .batch-row-status { color: rgba(255,255,255,.85); }
     .batch-row-sched { font-size: 14px; color: #3D4F50; }
-    .batch-open .batch-row-sched { color: #c8d8d8; }
+    .batch-open .batch-row-sched { color: rgba(255,255,255,.9); }
     .batch-closed-btn { font-size: 12px; font-weight: 700; background: #f0f4f4; color: #9aacac; padding: 8px 16px; border-radius: 8px; white-space: nowrap; }
     @media (max-width: 768px) { .batch-row { grid-template-columns: 1fr 1fr; gap: 12px; } }
     @media (max-width: 480px) { .batch-row { grid-template-columns: 1fr; padding: 16px 20px; } }
@@ -460,7 +460,6 @@
       #mentor .grid { grid-template-columns: 1fr !important; }
       #testimoni .grid { grid-template-columns: 1fr !important; }
       .pricing-cards-grid { grid-template-columns: 1fr !important; }
-      .pricing-cards-grid > div:first-child { order: -1 !important; }
     }
 
     /* h1: hero headline at 48px is too large on small screens; scale to 32px.
@@ -475,7 +474,7 @@
 
     /* Stats strip */
     .stats-strip { background: #0a1920; border-top: 1px solid rgba(255,255,255,.07); border-bottom: 1px solid rgba(255,255,255,.07); }
-    .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); }
     @media (max-width:640px) { .stats-grid { grid-template-columns: repeat(2,1fr); } }
     .stat-item { text-align: center; padding: 36px 20px; border-right: 1px solid rgba(255,255,255,.07); }
     .stat-item:last-child { border-right: none; }
@@ -548,7 +547,7 @@
     .karya-grid-9 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
     @media (max-width:900px) { .karya-grid-9 { grid-template-columns: repeat(2,1fr); } }
     @media (max-width:540px)  { .karya-grid-9 { grid-template-columns: 1fr; } }
-    .karya-card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; transition: transform .25s, box-shadow .25s; }
+    .karya-card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,.07); transition: transform .25s, box-shadow .25s; }
     .karya-card:hover { transform: translateY(-5px); box-shadow: 0 20px 56px rgba(0,0,0,.13); }
     .karya-card-img { position: relative; padding-top: 52.5%; overflow: hidden; }
     .karya-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s ease; }
@@ -779,6 +778,10 @@
         <div class="stat-num">4</div>
         <div class="stat-label">Batch berhasil diselesaikan</div>
       </div>
+      <div class="stat-item">
+        <div class="stat-num">9</div>
+        <div class="stat-label">Pertemuan online live</div>
+      </div>
     </div>
   </div>
 </div>
@@ -925,7 +928,7 @@
 
     <!-- Tools row -->
     <div class="text-center fade-up" style="margin-top:56px">
-      <p style="font-size:12px; font-weight:700; color:#9aacac; letter-spacing:2px; text-transform:uppercase; margin-bottom:24px">Tools yang dipakai di kelas</p>
+      <p style="font-size:16px; font-weight:700; color:#9aacac; letter-spacing:2px; text-transform:uppercase; margin-bottom:24px">Tools yang dipakai di kelas</p>
       <div class="tool-logo-wrap">
         <a href="https://aistudio.google.com" target="_blank" rel="noopener" aria-label="Google AI Studio"><img src="assets/images/logo-aistudio.webp" alt="Google AI Studio"></a>
         <a href="https://stitch.withgoogle.com" target="_blank" rel="noopener" aria-label="Google Stitch"><img src="assets/images/logo-stitch.webp" alt="Google Stitch"></a>
@@ -934,24 +937,18 @@
         <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/images/logo-github.webp" alt="GitHub"></a>
         <a href="https://mayar.id" target="_blank" rel="noopener" aria-label="Mayar"><img src="assets/images/logo-mayar.png" alt="Mayar"></a>
       </div>
-      <div style="margin-top:36px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
-        <a href="#harga" class="btn-primary">Pilih Paket Batch 5</a>
-      </div>
-      <p style="font-size:13px; color:#5a6a6a; margin-top:12px">Tahap 1 mulai Rp 420.000</p>
     </div>
   </div>
 </section>
 
 <!-- ═══════════════════════════════ KARYA ALUMNI ═══════════════════════════════ -->
-<section id="karya" class="py-24 dot-bg" style="background:#0d1f24; position:relative; overflow:hidden;">
-  <div style="position:absolute;top:0;left:0;width:100%;height:100%;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;"></div>
-  <div class="deco-blob" style="width:600px;height:600px;background:radial-gradient(circle,rgba(41,116,111,.18),transparent);top:-200px;right:-200px;"></div>
+<section id="karya" class="py-24" style="background: radial-gradient(ellipse 150% 140% at 105% -5%, rgba(45,185,178,.4) 0%, transparent 65%), radial-gradient(ellipse 140% 130% at -5% 110%, rgba(196,193,247,.3) 0%, transparent 72%), radial-gradient(ellipse 55% 50% at 22% 8%, rgba(125,215,208,.25) 0%, transparent 55%), #c8e9e7; position:relative; overflow:hidden;">
   <div class="container" style="position:relative;z-index:1;">
     <div class="text-center fade-up" style="max-width:680px; margin:0 auto 56px;">
       <div class="section-accent" style="margin:0 auto 20px;"></div>
-      <div style="font-size:12px; font-weight:700; color:#4dd9cc; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">KARYA ALUMNI</div>
-      <h2 class="font-heading font-bold" style="font-size:36px; color:#ffffff; line-height:1.22; margin:0 0 16px;">100+ karya dari alumni yang mulai tanpa latar belakang IT</h2>
-      <p style="font-size:16px; color:#8892a4; line-height:1.75;">Setiap karya dibuat dari nol selama kelas berlangsung. Sebagian sudah online dan bisa dibuka sekarang.</p>
+      <div style="font-size:12px; font-weight:700; color:#0F766E; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">KARYA ALUMNI</div>
+      <h2 class="font-heading font-bold" style="font-size:36px; color:#0d2a2a; line-height:1.22; margin:0 0 16px;">100+ karya dari alumni yang mulai tanpa latar belakang IT</h2>
+      <p style="font-size:16px; color:#3D4F50; line-height:1.75;">Setiap karya dibuat dari nol selama kelas berlangsung. Sebagian sudah online dan bisa dibuka sekarang.</p>
     </div>
 
     <div class="karya-grid-9 fade-up">
@@ -1058,9 +1055,9 @@
     </div>
 
     <div class="text-center fade-up" style="margin-top:48px">
-      <a href="https://codepolitan.com/p/page-vibecoding-showcase" target="_blank" rel="noopener" style="font-size:15px; color:#4dd9cc; font-weight:600; text-decoration:underline; text-underline-offset:3px;">Lihat semua 100+ karya alumni ↗</a>
+      <a href="https://codepolitan.com/p/page-vibecoding-showcase" target="_blank" rel="noopener" style="font-size:15px; color:#0F766E; font-weight:600; text-decoration:underline; text-underline-offset:3px;">Lihat semua 100+ karya alumni ↗</a>
       <div style="margin-top:24px">
-        <a href="#harga" class="btn-primary" style="background:#29746F;">Pilih Paket Batch 5</a>
+        <a href="#harga" class="btn-primary">Pilih Paket Batch 5</a>
       </div>
     </div>
   </div>
@@ -1078,25 +1075,25 @@
     <div class="grid gap-6 fade-up" style="grid-template-columns:repeat(2,1fr)">
 
       <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:16px; padding:32px; transition:border-color .25s, box-shadow .25s;" onmouseover="this.style.borderColor='#b8d4d2';this.style.boxShadow='0 8px 32px rgba(41,116,111,.1)'" onmouseout="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'">
-        <div style="font-size:28px; margin-bottom:16px;">🎯</div>
+        <div style="font-size:24px; margin-bottom:16px; color:#29746F;"><i class="fa-solid fa-bullseye"></i></div>
         <div class="font-heading font-semibold" style="font-size:18px; color:#13262B; margin-bottom:10px;">Target selesai di setiap sesi</div>
         <p style="font-size:14px; color:#3D4F50; line-height:1.65;">Website sudah online di sesi 4 Tahap 1. Aplikasi live di sesi 5 Tahap 2. Tahap deploy dan domain biasanya tidak tuntas di tutorial gratis, di sini jadi output wajib.</p>
       </div>
 
       <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:16px; padding:32px; transition:border-color .25s, box-shadow .25s;" onmouseover="this.style.borderColor='#b8d4d2';this.style.boxShadow='0 8px 32px rgba(41,116,111,.1)'" onmouseout="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'">
-        <div style="font-size:28px; margin-bottom:16px;">📋</div>
+        <div style="font-size:24px; margin-bottom:16px; color:#29746F;"><i class="fa-solid fa-clipboard-list"></i></div>
         <div class="font-heading font-semibold" style="font-size:18px; color:#13262B; margin-bottom:10px;">Rekam jejak 4 batch, 350+ alumni</div>
         <p style="font-size:14px; color:#3D4F50; line-height:1.65;">Program ini sudah berjalan sejak Batch 1. Karya alumni bisa dilihat di galeri. Angka 350 bukan klaim, tapi jumlah orang yang sudah menyelesaikan program.</p>
       </div>
 
       <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:16px; padding:32px; transition:border-color .25s, box-shadow .25s;" onmouseover="this.style.borderColor='#b8d4d2';this.style.boxShadow='0 8px 32px rgba(41,116,111,.1)'" onmouseout="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'">
-        <div style="font-size:28px; margin-bottom:16px;">🛠</div>
+        <div style="font-size:24px; margin-bottom:16px; color:#29746F;"><i class="fa-solid fa-screwdriver-wrench"></i></div>
         <div class="font-heading font-semibold" style="font-size:18px; color:#13262B; margin-bottom:10px;">Kurikulum berbasis tools AI terkini</div>
         <p style="font-size:14px; color:#3D4F50; line-height:1.65;">Kurikulum diperbarui tiap batch mengikuti perkembangan tools: Google AI Studio, Lovable, Gemini API, Mayar. Bukan kurikulum coding konvensional.</p>
       </div>
 
       <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:16px; padding:32px; transition:border-color .25s, box-shadow .25s;" onmouseover="this.style.borderColor='#b8d4d2';this.style.boxShadow='0 8px 32px rgba(41,116,111,.1)'" onmouseout="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'">
-        <div style="font-size:28px; margin-bottom:16px;">🏢</div>
+        <div style="font-size:24px; margin-bottom:16px; color:#29746F;"><i class="fa-solid fa-building"></i></div>
         <div class="font-heading font-semibold" style="font-size:18px; color:#13262B; margin-bottom:10px;">CODEPOLITAN sejak 2016</div>
         <p style="font-size:14px; color:#3D4F50; line-height:1.65;">Komunitas 220.000 anggota. Partner dengan JagoanHosting dan Mayar. Bukan kelas dari akun media sosial baru, tapi dari platform edukasi teknologi yang sudah beroperasi 8 tahun.</p>
       </div>
@@ -1106,7 +1103,7 @@
 </section>
 
 <!-- ═══════════════════════════════ MENTOR ═══════════════════════════════ -->
-<section id="mentor" class="py-24" style="background:linear-gradient(180deg, #eef5ff 0%, #f5f9ff 100%); position:relative; overflow:hidden;">
+<section id="mentor" class="py-24" style="background:linear-gradient(135deg, #dbeeff 0%, #e8f5ff 40%, #e6faf5 70%, #d4f5ec 100%); position:relative; overflow:hidden;">
   <div class="container" style="position:relative;z-index:1;">
 
     <div class="fade-up" style="text-align:center; margin-bottom:48px;">
@@ -1160,9 +1157,7 @@
 
 
 <!-- ═══════════════════════════════ TESTIMONI ═══════════════════════════════ -->
-<section id="testimoni" class="py-24" style="background:#ffffff; position:relative; overflow:hidden;">
-  <div class="deco-corner-tl"></div>
-  <div class="deco-corner-br"></div>
+<section id="testimoni" class="py-24" style="background:#ffffff;">
   <div class="container">
     <div class="text-center mb-16 fade-up">
       <div class="section-accent"></div>
@@ -1407,13 +1402,13 @@
         <div>
           <div class="batch-row-label">Kelas Dimulai:</div>
           <div class="batch-row-date">22 Desember 2026</div>
-          <div class="batch-row-status"><i class="fa-solid fa-circle" style="font-size:7px; color:#00f5a0; margin-right:5px;"></i>Pendaftaran dibuka</div>
+          <div class="batch-row-status"><i class="fa-solid fa-circle" style="font-size:7px; color:#ffffff; margin-right:5px;"></i>Pendaftaran dibuka</div>
         </div>
         <div>
           <div class="batch-row-label">Jadwal:</div>
           <div class="batch-row-sched">Senin &amp; Rabu, 19.00 WIB</div>
         </div>
-        <a href="#harga" style="font-size:13px; font-weight:700; background:#29746F; color:#ffffff; padding:10px 20px; border-radius:10px; white-space:nowrap; text-decoration:none;">Daftar Sekarang</a>
+        <a href="#harga" style="font-size:13px; font-weight:700; background:#13262B; color:#ffffff; padding:10px 20px; border-radius:10px; white-space:nowrap; text-decoration:none; transition:opacity .2s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Daftar Sekarang</a>
       </div>
 
       <!-- Batch 4 -->
@@ -1481,83 +1476,85 @@
 </section>
 
 <!-- ═══════════════════════════════ HARGA ═══════════════════════════════ -->
-<section id="harga" class="py-24" style="background: radial-gradient(ellipse 150% 140% at 105% -5%, rgba(45,185,178,.4) 0%, transparent 65%), radial-gradient(ellipse 140% 130% at -5% 110%, rgba(196,193,247,.3) 0%, transparent 72%), radial-gradient(ellipse 55% 50% at 22% 8%, rgba(125,215,208,.25) 0%, transparent 55%), #c8e9e7; position:relative; overflow:hidden;">
-  <div class="container">
+<section id="harga" class="py-24" style="background:#0d1f24; position:relative; overflow:hidden;">
+  <div class="deco-blob" style="width:700px;height:700px;background:radial-gradient(circle,rgba(41,116,111,.2),transparent);top:-200px;right:-200px;"></div>
+  <div class="deco-blob" style="width:500px;height:500px;background:radial-gradient(circle,rgba(100,80,200,.12),transparent);bottom:-150px;left:-150px;"></div>
+  <div class="container" style="position:relative;z-index:1;">
     <div class="text-center fade-up" style="max-width:680px; margin:0 auto 56px;">
-      <div style="font-size:12px; font-weight:700; color:#1a5a56; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">HARGA</div>
-      <h2 class="font-heading font-bold" style="font-size:36px; color:#0d2a2a; line-height:1.22; margin:0 0 16px;">Pilih jalur yang sesuai tujuanmu</h2>
-      <p style="font-size:16px; color:#2a4a48; line-height:1.75;">Batch 5 mulai 22 Desember 2026, pukul 19.00 WIB.</p>
+      <div style="font-size:12px; font-weight:700; color:#4dd9cc; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">HARGA</div>
+      <h2 class="font-heading font-bold" style="font-size:36px; color:#ffffff; line-height:1.22; margin:0 0 16px;">Pilih jalur yang sesuai tujuanmu</h2>
+      <p style="font-size:16px; color:#8892a4; line-height:1.75;">Batch 5 mulai 22 Desember 2026, pukul 19.00 WIB.</p>
     </div>
 
     <div class="grid gap-6 fade-up pricing-cards-grid" style="grid-template-columns:1fr 1fr; max-width:900px; margin:0 auto 32px;">
 
-      <!-- BUNDLE (tonjolkan) -->
-      <div style="background:#13262B; border-radius:24px; padding:48px 40px; position:relative; overflow:hidden; border:2px solid #29746F; order:-1;">
-        <div style="position:absolute; top:0; left:10%; right:10%; height:2px; background:linear-gradient(90deg, transparent, #29746F, transparent);"></div>
-        <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#29746F; margin-bottom:12px;">BUNDLE · JALUR LENGKAP</div>
-        <div style="font-size:14px; color:#8892a4; margin-bottom:24px;">Tahap 1 + Tahap 2 · 9 sesi live</div>
-        <div style="font-size:48px; font-weight:800; color:#ffffff; font-family:'Space Grotesk',sans-serif; line-height:1; margin-bottom:4px;">Rp 720.000</div>
-        <div style="font-size:13px; color:#8892a4; margin-bottom:8px;">Hemat Rp 179.000 dibanding beli terpisah</div>
-        <div style="font-size:13px; color:#29746F; font-weight:600; margin-bottom:32px;">Tahap 2 mulai [TBD] setelah Tahap 1 selesai</div>
+      <!-- BASIC -->
+      <div style="background:rgba(255,255,255,.06); border-radius:24px; padding:48px 40px; border:1.5px solid rgba(255,255,255,.12);">
+        <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#4dd9cc; margin-bottom:12px;">BASIC · MULAI DARI SINI</div>
+        <div style="font-size:14px; color:#8892a4; margin-bottom:24px;">Tahap 1 · 4 sesi live</div>
+        <div style="font-size:48px; font-weight:800; color:#ffffff; font-family:'Space Grotesk',sans-serif; line-height:1; margin-bottom:4px;">Rp 420.000</div>
+        <div style="font-size:13px; color:#8892a4; margin-bottom:32px;">Mulai 22 Desember 2026</div>
         <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:32px;">
-          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Tahap 1: 4 sesi live (website online)</div>
-          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Tahap 2: 5 sesi live (aplikasi dengan AI dan pembayaran)</div>
-          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Rekaman bisa ditonton ulang selamanya</div>
-          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Grup peserta bersama mentor</div>
-          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Koleksi prompt template</div>
-          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Sertifikat penyelesaian program</div>
-          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Showcase karya di sesi terakhir setiap tahap</div>
-          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Bonus domain 1 tahun dari JagoanHosting [TBD: verifikasi]</div>
+          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>4 sesi live via Zoom</div>
+          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>1 website online dengan domain sendiri</div>
+          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>Rekaman bisa ditonton ulang selamanya</div>
+          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>Grup peserta bersama mentor</div>
+          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>Koleksi prompt template</div>
+          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>Sertifikat penyelesaian program</div>
+          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>Showcase karya di sesi terakhir</div>
         </div>
-        <a href="[TBD: URL checkout Bundle]" class="block text-center py-4 rounded-xl font-bold text-base" style="background:#29746F; color:#ffffff; transition:opacity .2s;" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">Pilih Bundle Rp 720.000</a>
-        <p style="font-size:12px; color:#8892a4; text-align:center; margin-top:12px;">Jika tidak cocok setelah sesi pertama, uang kembali penuh [TBD: kebijakan Bundle]</p>
-        <p style="font-size:13px; color:#8892a4; text-align:center; margin-top:8px;">Semua tools bisa dipakai dengan paket gratis [TBD: verifikasi]</p>
+        <a href="[TBD: URL checkout Basic]" class="block text-center py-4 rounded-xl font-bold text-base" style="background:transparent; color:#ffffff; border:1.5px solid rgba(255,255,255,.4); transition:border-color .2s, background .2s;" onmouseover="this.style.borderColor='rgba(255,255,255,.8)';this.style.background='rgba(255,255,255,.08)'" onmouseout="this.style.borderColor='rgba(255,255,255,.4)';this.style.background='transparent'">Pilih Basic Rp 420.000</a>
+        <p style="font-size:12px; color:#8892a4; text-align:center; margin-top:12px;">Jika tidak cocok setelah sesi pertama, uang kembali penuh.</p>
       </div>
 
-      <!-- BASIC -->
-      <div style="background:#ffffff; border-radius:24px; padding:48px 40px; border:1.5px solid #dde8e7;">
-        <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#29746F; margin-bottom:12px;">BASIC · MULAI DARI SINI</div>
-        <div style="font-size:14px; color:#9aacac; margin-bottom:24px;">Tahap 1 · 4 sesi live</div>
-        <div style="font-size:48px; font-weight:800; color:#13262B; font-family:'Space Grotesk',sans-serif; line-height:1; margin-bottom:4px;">Rp 420.000</div>
-        <div style="font-size:13px; color:#9aacac; margin-bottom:32px;">Mulai 22 Desember 2026</div>
+      <!-- BUNDLE (tonjolkan) -->
+      <div style="background:#ffffff; border-radius:24px; padding:48px 40px; position:relative; overflow:hidden; border:2px solid #29746F;">
+        <div style="position:absolute; top:0; left:10%; right:10%; height:2px; background:linear-gradient(90deg, transparent, #29746F, transparent);"></div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#29746F; margin-bottom:12px;">BUNDLE · JALUR LENGKAP</div>
+        <div style="font-size:14px; color:#9aacac; margin-bottom:24px;">Tahap 1 + Tahap 2 · 9 sesi live</div>
+        <div style="font-size:48px; font-weight:800; color:#13262B; font-family:'Space Grotesk',sans-serif; line-height:1; margin-bottom:4px;">Rp 720.000</div>
+        <div style="font-size:13px; color:#9aacac; margin-bottom:8px;">Hemat Rp 179.000 dibanding beli terpisah</div>
+        <div style="font-size:13px; color:#29746F; font-weight:600; margin-bottom:32px;">Tahap 2 mulai [TBD] setelah Tahap 1 selesai</div>
         <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:32px;">
-          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>4 sesi live via Zoom</div>
-          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>1 website online dengan domain sendiri</div>
+          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Tahap 1: 4 sesi live (website online)</div>
+          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Tahap 2: 5 sesi live (aplikasi dengan AI dan pembayaran)</div>
           <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Rekaman bisa ditonton ulang selamanya</div>
           <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Grup peserta bersama mentor</div>
           <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Koleksi prompt template</div>
           <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Sertifikat penyelesaian program</div>
-          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Showcase karya di sesi terakhir</div>
+          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Showcase karya di sesi terakhir setiap tahap</div>
+          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Bonus domain 1 tahun dari JagoanHosting [TBD: verifikasi]</div>
         </div>
-        <a href="[TBD: URL checkout Basic]" class="block text-center py-4 rounded-xl font-bold text-base" style="background:#13262B; color:#ffffff; transition:opacity .2s;" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">Pilih Basic Rp 420.000</a>
-        <p style="font-size:12px; color:#9aacac; text-align:center; margin-top:12px;">Jika tidak cocok setelah sesi pertama, uang kembali penuh.</p>
+        <a href="[TBD: URL checkout Bundle]" class="block text-center py-4 rounded-xl font-bold text-base" style="background:#13262B; color:#ffffff; transition:opacity .2s;" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">Pilih Bundle Rp 720.000</a>
+        <p style="font-size:12px; color:#9aacac; text-align:center; margin-top:12px;">Jika tidak cocok setelah sesi pertama, uang kembali penuh [TBD: kebijakan Bundle]</p>
+        <p style="font-size:13px; color:#9aacac; text-align:center; margin-top:8px;">Semua tools bisa dipakai dengan paket gratis [TBD: verifikasi]</p>
       </div>
 
     </div>
 
     <!-- Upgrade & Intermediate only notices -->
     <div class="fade-up" style="max-width:900px; margin:0 auto; text-align:center; padding:0 40px;">
-      <p style="font-size:14px; color:#2a4a48; line-height:1.75; margin-bottom:8px;">Sudah ambil Basic? Kamu bisa upgrade ke Intermediate selama kelas Basic berlangsung. Harga upgrade <strong>Rp 349.000</strong> (total Rp 769.000).</p>
-      <p style="font-size:13px; color:#4a6a68;">Sudah menguasai dasar vibe coding? <a href="#" style="color:#1a5a56; font-weight:600;">Ambil Intermediate saja — Rp 479.000</a> (prasyarat berlaku)</p>
+      <p style="font-size:14px; color:#8892a4; line-height:1.75; margin-bottom:8px;">Sudah ambil Basic? Kamu bisa upgrade ke Intermediate selama kelas Basic berlangsung. Harga upgrade <strong style="color:#c8d8d8;">Rp 349.000</strong> (total Rp 769.000).</p>
+      <p style="font-size:13px; color:#8892a4;">Sudah menguasai dasar vibe coding? <a href="#" style="color:#4dd9cc; font-weight:600;">Ambil Intermediate saja — Rp 479.000</a> (prasyarat berlaku)</p>
     </div>
 
     <!-- 3 langkah -->
     <div class="fade-up" style="max-width:680px; margin:48px auto 0; text-align:center;">
-      <p style="font-size:12px; font-weight:700; color:#4a6a68; letter-spacing:2px; text-transform:uppercase; margin-bottom:24px;">3 LANGKAH MULAI</p>
+      <p style="font-size:12px; font-weight:700; color:#8892a4; letter-spacing:2px; text-transform:uppercase; margin-bottom:24px;">3 LANGKAH MULAI</p>
       <div style="display:flex; gap:0; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px;">
         <div style="text-align:center; padding:16px 20px;">
-          <div style="font-size:24px; font-weight:800; color:#1a5a56; font-family:'Space Grotesk',sans-serif; margin-bottom:4px;">1</div>
-          <div style="font-size:14px; color:#0d2a2a; font-weight:600;">Daftar dan bayar</div>
+          <div style="font-size:24px; font-weight:800; color:#4dd9cc; font-family:'Space Grotesk',sans-serif; margin-bottom:4px;">1</div>
+          <div style="font-size:14px; color:#c8d8d8; font-weight:600;">Daftar dan bayar</div>
         </div>
-        <div style="color:#5a9490; font-size:20px;">→</div>
+        <div style="color:#4dd9cc; font-size:20px;">→</div>
         <div style="text-align:center; padding:16px 20px;">
-          <div style="font-size:24px; font-weight:800; color:#1a5a56; font-family:'Space Grotesk',sans-serif; margin-bottom:4px;">2</div>
-          <div style="font-size:14px; color:#0d2a2a; font-weight:600;">Ikuti sesi live</div>
+          <div style="font-size:24px; font-weight:800; color:#4dd9cc; font-family:'Space Grotesk',sans-serif; margin-bottom:4px;">2</div>
+          <div style="font-size:14px; color:#c8d8d8; font-weight:600;">Ikuti sesi live</div>
         </div>
-        <div style="color:#5a9490; font-size:20px;">→</div>
+        <div style="color:#4dd9cc; font-size:20px;">→</div>
         <div style="text-align:center; padding:16px 20px;">
-          <div style="font-size:24px; font-weight:800; color:#1a5a56; font-family:'Space Grotesk',sans-serif; margin-bottom:4px;">3</div>
-          <div style="font-size:14px; color:#0d2a2a; font-weight:600;">Website atau aplikasimu online</div>
+          <div style="font-size:24px; font-weight:800; color:#4dd9cc; font-family:'Space Grotesk',sans-serif; margin-bottom:4px;">3</div>
+          <div style="font-size:14px; color:#c8d8d8; font-weight:600;">Website atau aplikasimu online</div>
         </div>
       </div>
     </div>
@@ -1671,17 +1668,14 @@
 <!-- ═══════════════════════════════ CTA PENUTUP ═══════════════════════════════ -->
 <section class="py-20" style="background:#ffffff;">
   <div class="container">
-    <div class="fade-up" style="background:#13262B; border-radius:28px; padding:72px 48px; position:relative; overflow:hidden; text-align:center;">
-      <div class="deco-blob" style="width:600px;height:600px;background:radial-gradient(circle,rgba(41,116,111,.22),transparent);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
-      <div class="deco-ring" style="width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
-      <div class="deco-ring" style="width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.5;"></div>
+    <div class="fade-up" style="border-radius:28px; padding:72px 48px; position:relative; overflow:hidden; text-align:center; background: radial-gradient(ellipse 150% 140% at 105% -5%, rgba(45,185,178,.98) 0%, transparent 65%), radial-gradient(ellipse 140% 130% at -5% 110%, rgba(196,193,247,.88) 0%, transparent 72%), radial-gradient(ellipse 55% 50% at 22% 8%, rgba(125,215,208,.6) 0%, transparent 55%), #bde0de;">
       <div style="position:relative;z-index:1; max-width:600px; margin:0 auto;">
-        <h2 class="font-heading font-bold leading-tight mb-4" style="font-size:36px; color:#ffffff; line-height:1.22;">
+        <h2 class="font-heading font-bold leading-tight mb-4" style="font-size:36px; color:#0d2a2a; line-height:1.22;">
           Ide aplikasimu sudah ada.<br>Batch 5 mulai 22 Desember. Ambil kursinya sekarang.
         </h2>
-        <p style="font-size:16px; color:#8892a4; line-height:1.65; margin-bottom:36px;">Mulai Rp 420.000. Batch 5 mulai 22 Desember 2026.</p>
+        <p style="font-size:16px; color:#2a4a48; line-height:1.65; margin-bottom:36px;">Mulai Rp 420.000. Batch 5 mulai 22 Desember 2026.</p>
         <a href="#harga" class="btn-primary text-base">Pilih Paket Batch 5</a>
-        <p style="margin-top:16px; font-size:13px; color:#8892a4;">350+ alumni sudah membuktikannya dari nol.</p>
+        <p style="margin-top:16px; font-size:13px; color:#3a5a56;">350+ alumni sudah membuktikannya dari nol.</p>
       </div>
     </div>
   </div>
@@ -1706,20 +1700,14 @@
 </section>
 
 <!-- ═══════════════════════════════ FOOTER ═══════════════════════════ -->
-<footer style="border-top:1px solid #e2e8f0; background:#ffffff;">
+<footer style="border-top:1px solid #e8eded; background:#f5f8f8;">
   <div class="container">
-    <div class="py-12">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13px; color:#6b7a7a;">
-        <div>
-          <div class="font-heading font-bold" style="font-size:18px; color:#13262B; margin-bottom:4px;">CODEPOLITAN</div>
-          <span>© 2026 CODEPOLITAN. All rights reserved.</span>
-        </div>
-        <div style="display:flex; gap:20px; flex-wrap:wrap;">
-          <a href="#" style="color:#6b7a7a; transition:color .2s;" onmouseover="this.style.color='#13262B'" onmouseout="this.style.color='#6b7a7a'">Syarat &amp; Ketentuan</a>
-          <a href="#" style="color:#6b7a7a; transition:color .2s;" onmouseover="this.style.color='#13262B'" onmouseout="this.style.color='#6b7a7a'">Kebijakan Privasi</a>
-          <a href="#" style="color:#6b7a7a; transition:color .2s;" onmouseover="this.style.color='#13262B'" onmouseout="this.style.color='#6b7a7a'">Kontak</a>
-        </div>
-      </div>
+    <div style="padding:32px 0; text-align:center;">
+      <p style="font-size:13px; color:#8a9eA0; margin:0 0 12px;">© 2026 CODEPOLITAN. All rights reserved. Made with ❤️ in Indonesia.</p>
+      <a href="#" style="display:inline-flex; align-items:center; gap:7px; font-size:13px; color:#29746F; text-decoration:none; transition:opacity .2s;" onmouseover="this.style.opacity='.75'" onmouseout="this.style.opacity='1'">
+        <span style="width:8px; height:8px; border-radius:50%; background:#29746F; display:inline-block; flex-shrink:0;"></span>
+        System status
+      </a>
     </div>
   </div>
 </footer>
