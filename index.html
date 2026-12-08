@@ -1,1 +1,1828 @@
-Hallo, Vibercoders!
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vibe Coding Basic – Online Bootcamp</title>
+  <meta name="description" content="Bootcamp coding online live 4 sesi. Dari ide sampai aplikasimu online dalam 2 minggu, walaupun belum pernah menulis kode.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://codepolitan.com/bootcamp/vibe-coding-basic">
+  <meta property="og:title" content="Vibe Coding Basic Bootcamp: Belajar Web Development dari Nol hingga Portfolio Online">
+  <meta property="og:description" content="Bootcamp online dengan live Zoom bersama mentor. Kurikulum terstruktur, jadwal tetap, dan setiap tahap ditutup dengan karya nyata. Batch 5 mulai 22 Desember 2026.">
+  <meta property="og:image" content="https://codepolitan.com/bootcamp/vibe-coding-basic/og.jpg">
+  <meta property="og:locale" content="id_ID">
+  <meta property="og:site_name" content="Codepolitan">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Vibe Coding Basic Bootcamp: Belajar Web Development dari Nol">
+  <meta name="twitter:description" content="Bootcamp live Zoom, kurikulum terstruktur, mentor aktif. Batch 5 mulai 22 Desember 2026.">
+  <meta name="twitter:image" content="https://codepolitan.com/bootcamp/vibe-coding-basic/og.jpg">
+  <link rel="canonical" href="https://codepolitan.com/bootcamp/vibe-coding-basic">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            heading: ['Space Grotesk', 'sans-serif'],
+            body: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            green: { accent: '#00f5a0' },
+            blue:  { accent: '#00d4ff' },
+            dark:  { base: '#04080e', page: '#080c14' },
+          },
+          maxWidth: { container: '1320px' },
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* ── Base ── */
+    *, *::before, *::after { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #080c14;
+      color: #e2e8f0;
+    }
+    a { text-decoration: none; }
+
+    /* ── Container ── */
+    .container {
+      max-width: 1320px;
+      margin: 0 auto;
+      padding: 0 48px;
+    }
+    @media (max-width: 768px) { .container { padding: 0 20px; } }
+
+    /* ── Typography helpers ── */
+    .font-heading { font-family: 'Space Grotesk', sans-serif; }
+
+    /* ── Navbar ── */
+    .nav-link { color: #4a5568; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.04em; transition: color .2s; }
+    .nav-link:hover { color: #0F766E; }
+
+    /* ── Gradient text ── */
+    .gradient-text {
+      background: linear-gradient(135deg, #00f5a0, #00d4ff);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ── Buttons ── */
+    .btn-primary {
+      background: #13262B;
+      color: #ffffff;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 700;
+      font-size: 15px;
+      white-space: nowrap;
+      display: inline-block;
+      transition: opacity .2s, transform .15s;
+    }
+    .btn-primary:hover { opacity: .9; transform: translateY(-1px); }
+    .btn-secondary {
+      border: 1px solid rgba(0,212,255,.4);
+      color: #00d4ff;
+    }
+    /* hero is light so override secondary button */
+    section .btn-secondary.hero-btn-sec {
+      background: #ffffff;
+      border-color: transparent;
+      color: #6b7280;
+      padding: 14px 28px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 15px;
+      white-space: nowrap;
+      display: inline-block;
+      transition: background .2s, border-color .2s;
+    }
+    .btn-secondary:hover { background: rgba(0,212,255,.08); border-color: rgba(0,212,255,.7); }
+
+    /* ── Hero background ── */
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 150% 140% at 105% -5%, rgba(45,185,178,.98) 0%, transparent 65%),
+        radial-gradient(ellipse 140% 130% at -5% 110%, rgba(196,193,247,.88) 0%, transparent 72%),
+        radial-gradient(ellipse 55% 50% at 22% 8%, rgba(125,215,208,.6) 0%, transparent 55%),
+        #bde0de;
+      overflow: hidden;
+    }
+    .hero-bg svg { position: absolute; inset: 0; width: 100%; height: 100%; display: none; }
+
+    /* ── Hero badge ── */
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255,255,255,.25);
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 100px;
+      padding: 8px 18px;
+      font-size: 13px;
+      color: #3a4a4a;
+      font-weight: 500;
+      margin-bottom: 32px;
+    }
+    .hero-badge-dot {
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      background: #0F766E;
+      box-shadow: 0 0 10px rgba(15,118,110,.5);
+      flex-shrink: 0;
+    }
+
+    /* ── Proof avatars ── */
+    .proof-av {
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      border: 2px solid rgba(255,255,255,0.75);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 10px; font-weight: 700; color: #04080e;
+      margin-left: -10px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+    .proof-av img { width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block; }
+    .proof-av:first-child { margin-left: 0; }
+    .proof-av-more {
+      background: rgba(0,0,0,.08) !important;
+      color: #3d5252 !important;
+      border: 2px solid rgba(0,0,0,.12) !important;
+    }
+
+    /* ── Browser mockup ── */
+    .browser-mockup {
+      background: #1a1f2e;
+      border: none;
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 32px 80px rgba(0,0,0,.3);
+    }
+    .browser-chrome {
+      background: #12161f;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border-bottom: 1px solid rgba(255,255,255,.07);
+    }
+    .browser-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .browser-bar {
+      flex: 1;
+      background: rgba(255,255,255,.05);
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 6px;
+      padding: 5px 12px;
+      font-size: 12px;
+      color: #8892a4;
+      font-family: 'Inter', sans-serif;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .browser-viewport { position: relative; width: 100%; padding-top: 65%; overflow: hidden; }
+    .browser-slide {
+      position: absolute; inset: 0;
+      width: 100%; height: 100%;
+      opacity: 0;
+      transition: opacity .6s ease;
+    }
+    .browser-slide.active { opacity: 1; }
+    .browser-slide img { width: 100%; height: 100%; object-fit: cover; object-position: top; }
+
+    /* ── Slider caption ── */
+    .caption-wrap { position: relative; min-height: 56px; }
+    .caption-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      border-radius: 12px;
+      padding: 14px 18px;
+      opacity: 0;
+      transition: opacity .4s ease;
+      position: absolute;
+      width: 100%;
+      top: 0;
+    }
+    .caption-card.active { opacity: 1; position: relative; }
+
+    /* ── Slider dots ── */
+    .slider-dot {
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: #ffffff;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+      transition: all .3s;
+      opacity: 0.5;
+    }
+    .slider-dot.active {
+      background: #13262B;
+      width: 24px;
+      border-radius: 4px;
+      opacity: 1;
+      box-shadow: 0 0 8px rgba(19,38,43,.4);
+    }
+    .slider-arrow {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      background: #13262B;
+      border: none;
+      color: #ffffff;
+      cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 14px;
+      transition: background .2s;
+    }
+    .slider-arrow:hover { background: #1e3a42; }
+
+    /* ── Cards ── */
+    .card-dark {
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(255,255,255,.07);
+      border-radius: 16px;
+    }
+    .card-dark-hover { transition: border-color .25s, box-shadow .25s; }
+    .card-dark-hover:hover {
+      border-color: rgba(0,212,255,.2);
+      box-shadow: 0 0 24px rgba(0,212,255,.06);
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: #00f5a0;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    /* ── About pills ── */
+    .pill {
+      border-radius: 100px;
+      padding: 7px 16px;
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .pill-green { background: rgba(0,245,160,.08); border: 1px solid rgba(0,245,160,.2); color: #00f5a0; }
+    .pill-blue  { background: rgba(0,212,255,.08); border: 1px solid rgba(0,212,255,.2); color: #00d4ff; }
+
+    /* ── Timeline ── */
+    .tl-num {
+      width: 32px; height: 32px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700;
+      flex-shrink: 0;
+    }
+    .tl-num-blue { background: rgba(0,212,255,.1); border: 1px solid rgba(0,212,255,.3); color: #00d4ff; }
+    .tl-num-green { background: rgba(0,245,160,.1); border: 1px solid rgba(0,245,160,.3); color: #00f5a0; }
+
+    /* ── Module topic dot ── */
+    .topic-dot { width: 5px; height: 5px; border-radius: 50%; background: #00f5a0; flex-shrink: 0; }
+
+    /* ── Feature icon ── */
+    .feat-icon-wrap {
+      width: 56px; height: 56px;
+      border-radius: 14px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .icon-green { background: rgba(0,245,160,.08); border: 1px solid rgba(0,245,160,.2); }
+    .icon-blue  { background: rgba(0,212,255,.08); border: 1px solid rgba(0,212,255,.2); }
+
+    /* ── Testimonial avatar ── */
+    .testi-av {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #00f5a0, #00d4ff);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 13px;
+      color: #080c14;
+      flex-shrink: 0;
+    }
+
+    /* ── Pricing card ── */
+    .pricing-card {
+      background: rgba(255,255,255,.025);
+      border: 1px solid rgba(0,212,255,.3);
+      border-radius: 24px;
+      padding: 56px 64px;
+      position: relative;
+      overflow: hidden;
+    }
+    .pricing-topline {
+      position: absolute; top: 0; left: 10%; right: 10%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #00d4ff, transparent);
+    }
+    .pricing-check {
+      width: 20px; height: 20px;
+      border-radius: 50%;
+      background: rgba(0,245,160,.08);
+      border: 1px solid rgba(0,245,160,.3);
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    @media (max-width: 640px) { .pricing-card { padding: 36px 24px; } }
+
+    /* ── Scroll fade-in animation ── */
+    .fade-up {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .55s ease, transform .55s ease;
+    }
+    .fade-up.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ── Responsive hero grid ── */
+    @media (max-width: 1024px) {
+      .hero-grid { grid-template-columns: 1fr !important; }
+      .hero-right-col { max-width: 480px; margin: 40px auto 0; }
+    }
+    @media (max-width: 540px) {
+      .hero-right-col { max-width: 100%; margin: 32px 0 0; }
+    }
+    @media (max-width: 768px) {
+      .modules-grid { grid-template-columns: 1fr !important; }
+      .features-grid { grid-template-columns: 1fr !important; }
+      .testi-grid { grid-template-columns: 1fr !important; }
+      .about-grid { grid-template-columns: 1fr !important; }
+      .jalur-cards { grid-template-columns: 1fr !important; }
+      .jalur-title { font-size: 32px !important; }
+    }
+    /* ── About New (white section) ── */
+    .about-new-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .about-new-eyebrow { font-size: 12px; font-weight: 700; color: #0F766E; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 16px; }
+    .about-new-title { font-size: 36px; font-weight: 700; color: #1a2a2a; line-height: 1.22; margin: 0 0 18px; }
+    .about-new-sub { font-size: 16px; color: #5a6a6a; line-height: 1.75; margin-bottom: 36px; }
+    .about-facts { display: flex; flex-direction: column; gap: 14px; }
+    .about-fact { display: flex; align-items: center; gap: 14px; }
+    .about-fact-icon { width: 36px; height: 36px; border-radius: 10px; background: #f0faf9; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+    .about-fact-text { font-size: 14px; color: #3a4a4a; line-height: 1.5; }
+    .about-new-img { border-radius: 20px; overflow: hidden; }
+    .about-new-img img { width: 100%; height: auto; display: block; }
+    @media (max-width: 768px) { .about-new-grid { grid-template-columns: 1fr; gap: 48px; } .about-new-title { font-size: 28px; } }
+    /* ── Jalur Belajar ── */
+    .jalur-eyebrow { font-size: 12px; font-weight: 700; color: #0F766E; letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 16px; }
+    .jalur-title { font-size: 42px; font-weight: 700; color: #1a2a2a; line-height: 1.15; margin: 0 0 20px; }
+    .jalur-sub { font-size: 17px; color: #5a6a6a; line-height: 1.7; max-width: 600px; margin: 0 auto; }
+    .jalur-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+    .jalur-card { border-radius: 20px; padding: 32px; box-shadow: 0 2px 20px rgba(0,0,0,0.06); }
+    .jalur-card.jalur-basic { background: linear-gradient(145deg, #f0faf8 0%, #e6f7f3 100%); border: 1.5px solid #b8e4dc; }
+    .jalur-card.jalur-inter { background: linear-gradient(145deg, #f2f0ff 0%, #eae8ff 100%); border: 1.5px solid #c8c4f0; }
+    .jalur-card-label { display: inline-flex; align-items: center; font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase; padding: 6px 14px; border-radius: 20px; margin-bottom: 20px; }
+    .jalur-card-label.basic { background: rgba(41,116,111,.15); color: #0F766E; }
+    .jalur-card-label.intermediate { background: rgba(124,58,237,.12); color: #7c3aed; }
+    .jalur-card-title { font-size: 20px; font-weight: 700; margin-bottom: 6px; }
+    .jalur-basic .jalur-card-title { color: #0d2a26; }
+    .jalur-inter .jalur-card-title { color: #1a0a3a; }
+    .jalur-card-desc { font-size: 13px; margin-bottom: 24px; }
+    .jalur-basic .jalur-card-desc { color: #4a7a74; }
+    .jalur-inter .jalur-card-desc { color: #6a5a8a; }
+    .jalur-timeline { display: flex; flex-direction: column; }
+    .jalur-tl-item { display: flex; gap: 14px; padding: 12px 0; align-items: flex-start; }
+    .jalur-basic .jalur-tl-item { border-bottom: 1px solid rgba(41,116,111,.15); }
+    .jalur-inter .jalur-tl-item { border-bottom: 1px solid rgba(124,58,237,.12); }
+    .jalur-tl-item:last-child { border-bottom: none; padding-bottom: 0; }
+    .jalur-tl-num { width: 30px; height: 30px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: 700; font-size: 12px; flex-shrink: 0; margin-top: 1px; }
+    .jalur-basic .jalur-tl-num { border: 1.5px solid #29746F; color: #29746F; background: rgba(41,116,111,.08); }
+    .jalur-inter .jalur-tl-num { border: 1.5px solid #7c3aed; color: #7c3aed; background: rgba(124,58,237,.08); }
+    .jalur-tl-title { font-weight: 600; font-size: 13px; margin-bottom: 3px; line-height: 1.4; }
+    .jalur-basic .jalur-tl-title { color: #0d2a26; }
+    .jalur-inter .jalur-tl-title { color: #1a0a3a; }
+    .jalur-tl-result { font-size: 12px; line-height: 1.4; }
+    .jalur-basic .jalur-tl-result { color: #3a6a64; }
+    .jalur-inter .jalur-tl-result { color: #5a4a7a; }
+    /* Mentor photo grid */
+    .mentor-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 64px; align-items: center; max-width: 960px; margin: 0 auto; }
+    @media (max-width: 768px) { .mentor-grid { grid-template-columns: 1fr; gap: 32px; } }
+    /* Batch history */
+    .batch-cards { display: flex; gap: 16px; flex-wrap: wrap; justify-content: center; }
+    .batch-card { background: #F4F9F8; border: 1.5px solid #dde8e7; border-radius: 16px; padding: 20px 24px; flex: 1; min-width: 150px; max-width: 190px; }
+    .batch-card.active { background: #13262B; border-color: #29746F; }
+    @media (max-width: 640px) { .batch-card { min-width: 140px; } }
+    /* Batch vertical rows */
+    .batch-row { display: grid; grid-template-columns: 110px 1fr 1fr auto; gap: 24px; align-items: center; padding: 20px 32px; background: #ffffff; border-radius: 14px; border: 1.5px solid #e2e8f0; margin-bottom: 10px; transition: border-color .2s, box-shadow .2s; }
+    .batch-row:hover { border-color:#cddede; box-shadow:0 4px 20px rgba(0,0,0,.06); }
+    .batch-row.batch-open { background: #13262B; border-color: rgba(41,116,111,.5); }
+    .batch-row-num { font-family:'Space Grotesk',sans-serif; font-size: 20px; font-weight: 800; color: #13262B; }
+    .batch-open .batch-row-num { color: #9fd5d2; }
+    .batch-row-label { font-size: 11px; font-weight: 700; color: #9aacac; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 4px; }
+    .batch-open .batch-row-label { color: #6a8a8a; }
+    .batch-row-date { font-size: 15px; font-weight: 700; color: #13262B; }
+    .batch-open .batch-row-date { color: #ffffff; }
+    .batch-row-status { font-size: 12px; color: #6a7a7a; margin-top: 4px; }
+    .batch-open .batch-row-status { color: #8892a4; }
+    .batch-row-sched { font-size: 14px; color: #3D4F50; }
+    .batch-open .batch-row-sched { color: #c8d8d8; }
+    .batch-closed-btn { font-size: 12px; font-weight: 700; background: #f0f4f4; color: #9aacac; padding: 8px 16px; border-radius: 8px; white-space: nowrap; }
+    @media (max-width: 768px) { .batch-row { grid-template-columns: 1fr 1fr; gap: 12px; } }
+    @media (max-width: 480px) { .batch-row { grid-template-columns: 1fr; padding: 16px 20px; } }
+    /* Tool logos */
+    .tool-logo-wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px 40px; }
+    .tool-logo-wrap a { opacity: .75; transition: opacity .2s; display: flex; align-items: center; }
+    .tool-logo-wrap a:hover { opacity: 1; }
+    .tool-logo-wrap img { height: 32px; width: auto; display: block; filter: grayscale(20%); }
+    /* Decorative styles */
+    .deco-stripe { background-image: repeating-linear-gradient(135deg, transparent, transparent 24px, rgba(0,0,0,.018) 24px, rgba(0,0,0,.018) 25px); }
+    .deco-corner-tl { position:absolute; top:0; left:0; width:120px; height:120px; background:radial-gradient(circle at top left, rgba(41,116,111,.12), transparent 70%); pointer-events:none; }
+    .deco-corner-br { position:absolute; bottom:0; right:0; width:120px; height:120px; background:radial-gradient(circle at bottom right, rgba(0,212,255,.08), transparent 70%); pointer-events:none; }
+    .deco-line-h { width:100%; height:1px; background:linear-gradient(90deg, transparent, rgba(41,116,111,.3), transparent); margin:0; }
+    /* Testimoni 9 grid */
+    .testi-grid-9 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .testi-grid-9 { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .testi-grid-9 { grid-template-columns: 1fr; } }
+
+    /* ── Mobile overrides ── */
+    /* h2: scale down from text-[42px]/52px inline to 28px on mobile.
+       !important needed to beat Tailwind's utility class and inline styles.
+       .jalur-title's existing !important at 0,1,0 specificity still wins (32px). */
+    @media (max-width: 768px) {
+      h2 { font-size: 28px !important; line-height: 1.25 !important; }
+    }
+    @media (max-width: 768px) {
+      #karya-aplikasi, #karya-website { grid-template-columns: 1fr !important; }
+      #mentor .grid { grid-template-columns: 1fr !important; }
+      #testimoni .grid { grid-template-columns: 1fr !important; }
+      .pricing-cards-grid { grid-template-columns: 1fr !important; }
+      .pricing-cards-grid > div:first-child { order: -1 !important; }
+    }
+
+    /* h1: hero headline at 48px is too large on small screens; scale to 32px.
+       Buttons: white-space:nowrap can overflow a 320px viewport on the longest label —
+       allow wrapping and clamp to container width. */
+    @media (max-width: 640px) {
+      h1 { font-size: 32px !important; line-height: 1.2 !important; }
+      .btn-primary { max-width: 100%; white-space: normal; }
+    }
+
+    /* ═══ ARTISTIC / DESIGN ENHANCEMENTS ═══ */
+
+    /* Stats strip */
+    .stats-strip { background: #0a1920; border-top: 1px solid rgba(255,255,255,.07); border-bottom: 1px solid rgba(255,255,255,.07); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+    @media (max-width:640px) { .stats-grid { grid-template-columns: repeat(2,1fr); } }
+    .stat-item { text-align: center; padding: 36px 20px; border-right: 1px solid rgba(255,255,255,.07); }
+    .stat-item:last-child { border-right: none; }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 44px; font-weight: 800; line-height: 1;
+      background: linear-gradient(135deg, #9fd5d2 0%, #ffffff 60%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    }
+    .stat-label { font-size: 13px; color: #8892a4; margin-top: 8px; line-height: 1.4; }
+    @media (max-width:480px) { .stat-num { font-size: 32px; } .stat-item { padding: 24px 12px; } }
+
+    /* ── Benefit cards ── */
+    .benefit-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; }
+    @media (max-width:900px) { .benefit-grid { grid-template-columns:repeat(2,1fr); } }
+    @media (max-width:540px)  { .benefit-grid { grid-template-columns:1fr; } }
+    .benefit-card {
+      background:#ffffff; border-radius:18px; padding:28px;
+      border:1px solid #e8f0f0;
+      transition:border-color .25s, box-shadow .25s, transform .25s;
+    }
+    .benefit-card:hover { border-color:#29746F; box-shadow:0 12px 40px rgba(41,116,111,.1); transform:translateY(-3px); }
+    .benefit-card.bonus { background:#fafefe; border-color:#d4ebe9; }
+    .benefit-card.bonus:hover { border-color:#0F766E; box-shadow:0 12px 40px rgba(15,118,110,.12); }
+    .benefit-icon {
+      width:48px; height:48px; border-radius:13px;
+      background:#f0faf9; border:1px solid #c7e8e5;
+      display:flex; align-items:center; justify-content:center;
+      margin-bottom:16px;
+    }
+    .benefit-title { font-size:16px; font-weight:700; color:#13262B; margin:0 0 8px; }
+    .benefit-desc  { font-size:13px; color:#5a6a6a; line-height:1.65; margin:0; }
+    .benefit-group-label {
+      font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
+      color:#9aacac; margin-bottom:20px;
+      display:flex; align-items:center; gap:12px;
+    }
+    .benefit-group-label::after { content:''; flex:1; height:1px; background:#e8f0f0; }
+    /* ── Partner logos ── */
+    .partner-logo { height:40px; width:auto; opacity:.85; filter:grayscale(20%); transition:opacity .2s, filter .2s; }
+    .partner-logo:hover { opacity:1; filter:none; }
+
+    /* Video section */
+    .video-wrapper {
+      border-radius: 20px; overflow: hidden;
+      box-shadow: 0 0 0 1px rgba(255,255,255,.1), 0 40px 100px rgba(0,0,0,.45);
+    }
+    .video-wrapper iframe { display: block; width: 100%; aspect-ratio: 16/9; border: none; }
+    .video-glow {
+      position: absolute; top: 50%; left: 50%;
+      width: 70%; height: 50%; pointer-events: none;
+      background: radial-gradient(ellipse, rgba(41,116,111,.4), transparent 70%);
+      transform: translate(-50%,-50%); filter: blur(50px); z-index: 0;
+    }
+
+    /* Decorative blobs */
+    .deco-blob {
+      position: absolute; border-radius: 50%;
+      pointer-events: none; z-index: 0; filter: blur(100px);
+    }
+
+    /* Accent bar */
+    .section-accent {
+      width: 48px; height: 3px; border-radius: 2px;
+      background: linear-gradient(90deg, #29746F, #00d4ff);
+      margin: 0 auto 20px;
+    }
+
+    /* Karya grid 9 */
+    .karya-grid-9 { display: grid; grid-template-columns: repeat(3,1fr); gap: 20px; }
+    @media (max-width:900px) { .karya-grid-9 { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width:540px)  { .karya-grid-9 { grid-template-columns: 1fr; } }
+    .karya-card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; transition: transform .25s, box-shadow .25s; }
+    .karya-card:hover { transform: translateY(-5px); box-shadow: 0 20px 56px rgba(0,0,0,.13); }
+    .karya-card-img { position: relative; padding-top: 52.5%; overflow: hidden; }
+    .karya-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s ease; }
+    .karya-card:hover .karya-card-img img { transform: scale(1.05); }
+    .karya-card-body { padding: 16px 20px; }
+
+    /* Testimoni stars */
+    .testi-stars { color: #f59e0b; font-size: 13px; letter-spacing: 1px; margin-bottom: 14px; }
+
+    /* Dot-grid background for light sections */
+    .dot-bg {
+      background-image: radial-gradient(circle, rgba(0,0,0,.07) 1px, transparent 1px);
+      background-size: 28px 28px;
+    }
+
+    /* Geometric ring decoration */
+    .deco-ring {
+      position: absolute; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.07);
+      pointer-events: none;
+    }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Course",
+    "name": "Vibe Coding Basic Bootcamp",
+    "description": "Bootcamp online web development dengan sesi live Zoom bersama mentor berpengalaman. Kurikulum terstruktur dari dasar hingga portfolio online siap tayang.",
+    "provider": {
+      "@type": "Organization",
+      "name": "Codepolitan",
+      "sameAs": "https://codepolitan.com"
+    },
+    "offers": {
+      "@type": "Offer",
+      "price": "3500000",
+      "priceCurrency": "IDR",
+      "availability": "https://schema.org/InStock",
+      "validFrom": "2026-12-01"
+    },
+    "startDate": "2026-12-22",
+    "courseMode": "online",
+    "inLanguage": "id",
+    "hasCourseInstance": {
+      "@type": "CourseInstance",
+      "name": "Batch 5",
+      "startDate": "2026-12-22",
+      "courseMode": "online",
+      "instructor": {
+        "@type": "Organization",
+        "name": "Codepolitan"
+      }
+    }
+  }
+  </script>
+</head>
+
+<body>
+
+<!-- ═══════════════════════════════ NAVBAR ═══════════════════════════════ -->
+<nav class="sticky top-0 z-50 bg-white border-b border-slate-200">
+  <div class="container">
+    <div class="flex justify-between items-center py-5">
+      <a href="#"><img src="assets/images/logo-codepolitan.webp" alt="Codepolitan" class="h-10 w-auto"></a>
+      <div class="hidden md:flex gap-8">
+        <a href="#jalur-belajar" class="nav-link">Jalur Belajar</a>
+        <a href="#mentor" class="nav-link">Mentor</a>
+        <a href="#karya" class="nav-link">Karya Alumni</a>
+        <a href="#testimoni" class="nav-link">Testimoni</a>
+        <a href="#harga" class="nav-link">Harga</a>
+      </div>
+      <a href="#harga" class="btn-primary text-sm py-[10px] px-6">Daftar Sekarang</a>
+    </div>
+  </div>
+</nav>
+
+<!-- ═══ STICKY BAR (mobile) ═══ -->
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section class="relative overflow-hidden flex items-center py-24 md:py-36">
+
+  <!-- Background -->
+  <div class="hero-bg" aria-hidden="true">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 820" preserveAspectRatio="xMidYMid slice">
+      <g fill="none" stroke="rgba(0,60,70,0.18)">
+        <polygon points="940,0 1280,0 1280,220 1120,300 880,180 820,0" stroke-width="1.2"/>
+        <polygon points="820,0 880,180 760,280 640,160 680,0" stroke-width="1.0"/>
+        <polygon points="1120,300 1280,220 1280,480 1180,520 1060,420" stroke-width="0.9"/>
+        <polygon points="940,0 1120,60 1060,180 880,180 820,0" stroke-width="0.8"/>
+        <polygon points="1120,60 1280,0 1280,220 1120,300 1060,180" stroke-width="0.7"/>
+        <polygon points="680,0 820,0 760,80 640,60" stroke-width="0.8"/>
+        <polygon points="1180,520 1280,480 1280,640 1200,680 1120,580" stroke-width="0.7"/>
+        <line x1="880" y1="180" x2="1060" y2="420" stroke-width="0.6"/>
+        <line x1="1060" y1="180" x2="1180" y2="520" stroke-width="0.6"/>
+        <line x1="940" y1="0" x2="1060" y2="420" stroke-width="0.5"/>
+        <line x1="640" y1="160" x2="760" y2="280" stroke-width="0.5"/>
+        <line x1="1200" y1="680" x2="1060" y2="420" stroke-width="0.5"/>
+      </g>
+      <g fill="none" stroke="rgba(80,60,120,0.16)">
+        <polygon points="0,480 200,380 340,510 260,710 0,770" stroke-width="1.2"/>
+        <polygon points="200,380 400,300 500,450 370,580 340,510" stroke-width="1.0"/>
+        <polygon points="0,770 260,710 300,820 0,820" stroke-width="0.9"/>
+        <polygon points="0,480 200,380 160,540 0,560" stroke-width="0.8"/>
+        <polygon points="260,710 340,510 500,450 460,650 340,730" stroke-width="0.7"/>
+        <polygon points="500,450 600,370 640,510 530,570" stroke-width="0.8"/>
+        <polygon points="460,650 600,590 580,730 440,770" stroke-width="0.7"/>
+        <line x1="200" y1="380" x2="460" y2="650" stroke-width="0.6"/>
+        <line x1="340" y1="510" x2="300" y2="820" stroke-width="0.6"/>
+        <line x1="400" y1="300" x2="530" y2="570" stroke-width="0.5"/>
+        <line x1="530" y1="570" x2="440" y2="770" stroke-width="0.5"/>
+      </g>
+    </svg>
+  </div>
+
+  <div class="container relative z-10" style="width:100%">
+    <div class="grid gap-16 items-center hero-grid" style="grid-template-columns: 1fr 1fr;">
+
+      <!-- LEFT: Text -->
+      <div class="flex flex-col items-start">
+        <div class="hero-badge">
+          <span class="hero-badge-dot"></span>
+          VIBE CODING BOOTCAMP · BATCH 5 · LIVE VIA ZOOM
+        </div>
+
+        <h1 class="font-heading font-bold leading-tight text-5xl mb-6" style="line-height:1.12; color:#0d2928">
+          Bangun aplikasimu sendiri <span style="color:#0F766E">sampai bisa menerima pembayaran,</span> walaupun belum pernah menulis kode.
+        </h1>
+
+        <p class="text-lg mb-11" style="color:#3a5050; line-height:1.7; max-width:500px">
+          Kelas live lewat Zoom dengan kurikulum bertahap. Website pertamamu sudah online di minggu kedua, lalu kamu bisa lanjut membangun aplikasi dengan fitur AI dan pembayaran online.
+        </p>
+
+        <div class="flex gap-4 items-center flex-wrap">
+          <a href="#harga" class="btn-primary">Ambil Kursi Batch 5 Sekarang</a>
+          <a href="#testimoni" class="btn-secondary hero-btn-sec">Lihat Karya Alumni</a>
+        </div>
+        <p style="font-size:13px; color:#4a6060; margin:16px 0 0; line-height:1.6">🗓 Batch 5 mulai 22 Desember 2026, pukul 19.00 WIB · Kuota terbatas, cukup laptop dan internet.</p>
+
+        <div class="flex items-center gap-4 mt-9 flex-wrap">
+          <div class="flex" aria-hidden="true">
+            <div class="proof-av"><img src="assets/images/avatar-hero-1.png" alt=""></div>
+            <div class="proof-av"><img src="assets/images/avatar-hero-2.png" alt=""></div>
+            <div class="proof-av"><img src="assets/images/avatar-hero-3.png" alt=""></div>
+            <div class="proof-av"><img src="assets/images/avatar-hero-4.png" alt=""></div>
+            <div class="proof-av"><img src="assets/images/avatar-hero-5.webp" alt=""></div>
+            <div class="proof-av"><img src="assets/images/avatar-hero-6.webp" alt=""></div>
+          </div>
+          <div style="font-size:13px; color:#3d5252; line-height:1.6">
+            350+ alumni sebelumnya meliputi:<br>
+            <span style="color:#1a3535; font-weight:500">dokter, karyawan swasta, peneliti, mahasiswa, pengusaha</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT: Browser slider -->
+      <div class="flex items-center justify-center hero-right-col">
+        <div style="width:100%; max-width:540px">
+
+          <div class="browser-mockup">
+            <div class="browser-chrome">
+              <div class="flex gap-1.5">
+                <span class="browser-dot" style="background:#ff5f56"></span>
+                <span class="browser-dot" style="background:#ffbd2e"></span>
+                <span class="browser-dot" style="background:#27c93f"></span>
+              </div>
+              <div class="browser-bar" id="sliderUrl">jelajahnusantara.com</div>
+            </div>
+            <div class="browser-viewport" aria-live="polite">
+              <div class="browser-slide active" data-url="jelajahnusantara.com">
+                <img src="assets/images/karya-1.webp" alt="Jelajah Nusantara — web karya peserta" loading="lazy">
+              </div>
+              <div class="browser-slide" data-url="dapurmama.com">
+                <img src="assets/images/karya-2.webp" alt="Dapur Mama Sari — web karya peserta" loading="lazy">
+              </div>
+              <div class="browser-slide" data-url="wisataimpian.com">
+                <img src="assets/images/karya-3.webp" alt="Wisata Impian — web karya peserta" loading="lazy">
+              </div>
+            </div>
+          </div>
+
+          <!-- Caption -->
+          <div class="mt-5">
+            <div class="caption-wrap">
+              <div class="caption-card active">
+                <p class="font-heading font-semibold text-[15px] mb-1" style="color:#1a2a2a">Jelajah Nusantara</p>
+                <p class="text-[13px]" style="color:#5a6a6a">Dibuat oleh <strong style="color:#007a68; font-weight:600">Farida Hanum</strong>, Ibu Rumah Tangga · Bogor</p>
+              </div>
+              <div class="caption-card">
+                <p class="font-heading font-semibold text-[15px] mb-1" style="color:#1a2a2a">Dapur Mama Sari</p>
+                <p class="text-[13px]" style="color:#5a6a6a">Dibuat oleh <strong style="color:#007a68; font-weight:600">Sari Dewi</strong>, Guru SD · Yogyakarta</p>
+              </div>
+              <div class="caption-card">
+                <p class="font-heading font-semibold text-[15px] mb-1" style="color:#1a2a2a">Wisata Impian</p>
+                <p class="text-[13px]" style="color:#5a6a6a">Dibuat oleh <strong style="color:#007a68; font-weight:600">Rina Sulistiani</strong>, Staf Instansi · Bandung</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Nav -->
+          <div class="flex items-center justify-center mt-4">
+            <div class="flex gap-2" role="tablist" aria-label="Navigasi slide">
+              <button class="slider-dot active" data-idx="0" aria-label="Slide 1" role="tab"></button>
+              <button class="slider-dot" data-idx="1" aria-label="Slide 2" role="tab"></button>
+              <button class="slider-dot" data-idx="2" aria-label="Slide 3" role="tab"></button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══ STATS STRIP ═══ -->
+<div class="stats-strip">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item">
+        <div class="stat-num">350+</div>
+        <div class="stat-label">Alumni yang sudah lulus</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">100+</div>
+        <div class="stat-label">Karya online dari peserta</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Batch berhasil diselesaikan</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="deco-line-h"></div>
+<!-- ═══════════════════════════════ ABOUT NEW ═══════════════════════════════ -->
+<section class="py-24" style="background:#ffffff; position:relative; overflow:hidden;">
+  <div class="deco-corner-br"></div>
+  <div class="container">
+    <div class="about-new-grid fade-up">
+      <div>
+        <div class="about-new-eyebrow">TENTANG BOOTCAMP</div>
+        <h2 class="font-heading about-new-title">Belajar langsung bersama mentor via Zoom. Jadwal tetap, ada karya nyata di ujung setiap tahap.</h2>
+        <p class="about-new-sub">Kamu belajar langsung bersama mentor lewat Zoom, mengikuti langkah yang sama dengan peserta lain, dan setiap tahap ditutup dengan karya yang sudah online.</p>
+        <div class="about-facts">
+          <div class="about-fact">
+            <div class="about-fact-icon"><i class="fa-solid fa-video" style="font-size:16px; color:#0F766E;"></i></div>
+            <div class="about-fact-text">Live via Zoom, 19.00 WIB</div>
+          </div>
+          <div class="about-fact">
+            <div class="about-fact-icon"><i class="fa-solid fa-align-left" style="font-size:16px; color:#0F766E;"></i></div>
+            <div class="about-fact-text">Kurikulum tetap dan bertahap</div>
+          </div>
+          <div class="about-fact">
+            <div class="about-fact-icon"><i class="fa-solid fa-rotate-left" style="font-size:16px; color:#0F766E;"></i></div>
+            <div class="about-fact-text">Rekaman bisa ditonton ulang selamanya</div>
+          </div>
+          <div class="about-fact">
+            <div class="about-fact-icon"><i class="fa-solid fa-comment" style="font-size:16px; color:#0F766E;"></i></div>
+            <div class="about-fact-text">Grup peserta untuk bertanya</div>
+          </div>
+          <div class="about-fact">
+            <div class="about-fact-icon"><i class="fa-solid fa-star" style="font-size:16px; color:#0F766E;"></i></div>
+            <div class="about-fact-text">Showcase karya di sesi terakhir</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-new-img fade-up" style="transition-delay:.15s">
+        <img src="assets/images/kelas-live.png" alt="Suasana kelas live Vibe Coding Bootcamp" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ VIDEO SECTION ═══════════════════════════════ -->
+<section class="py-24" style="background:linear-gradient(180deg, #edf9f7 0%, #f5fdfc 100%); position:relative; overflow:hidden;">
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="text-center fade-up" style="max-width:640px;margin:0 auto 56px;">
+      <div class="section-accent"></div>
+      <div style="font-size:12px;font-weight:700;color:#29746F;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:16px;">LIHAT KELASNYA</div>
+      <h2 class="font-heading font-bold" style="font-size:36px;color:#13262B;line-height:1.22;margin:0 0 16px;">Seperti apa rasanya belajar di sini?</h2>
+      <p style="font-size:16px;color:#3D4F50;line-height:1.75;">Lihat langsung suasana kelas, cara mentor mengajar, dan karya yang dihasilkan peserta batch sebelumnya.</p>
+    </div>
+    <div class="fade-up" style="max-width:860px;margin:0 auto;">
+      <a href="https://www.youtube.com/watch?v=CEvIs9y1uog" target="_blank" rel="noopener"
+         style="display:block; position:relative; border-radius:16px; overflow:hidden; box-shadow:0 20px 60px rgba(41,116,111,.18); border:1px solid #c5e8e3; cursor:pointer;"
+         onmouseover="this.querySelector('.yt-play-btn').style.transform='translate(-50%,-50%) scale(1.08)'"
+         onmouseout="this.querySelector('.yt-play-btn').style.transform='translate(-50%,-50%) scale(1)'">
+        <img src="https://img.youtube.com/vi/CEvIs9y1uog/maxresdefault.jpg"
+             alt="Vibe Coding Bootcamp — Suasana Kelas"
+             style="width:100%; display:block; aspect-ratio:16/9; object-fit:cover;">
+        <!-- overlay -->
+        <div style="position:absolute;inset:0;background:rgba(13,31,36,.35);"></div>
+        <!-- play button -->
+        <div class="yt-play-btn" style="position:absolute;top:50%;left:50%;transform:translate(-50%,-50%) scale(1);transition:transform .2s;width:72px;height:72px;background:rgba(255,255,255,.95);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 32px rgba(0,0,0,.3);">
+          <i class="fa-solid fa-play" style="font-size:24px;color:#13262B;margin-left:4px;"></i>
+        </div>
+        <!-- label -->
+        <div style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);background:rgba(13,31,36,.75);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);color:#ffffff;font-size:13px;font-weight:600;padding:8px 20px;border-radius:100px;white-space:nowrap;">
+          <i class="fa-brands fa-youtube" style="color:#ff4444;margin-right:7px;"></i>Tonton di YouTube
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ JALUR BELAJAR ═══════════════════════════════ -->
+<section id="jalur-belajar" class="py-24" style="background:#ffffff;">
+  <div class="container">
+    <div class="text-center fade-up" style="max-width:680px; margin:0 auto 64px;">
+      <div class="jalur-eyebrow">JALUR BELAJAR</div>
+      <h2 class="font-heading jalur-title">Mulai dari website, lanjutkan sampai aplikasi.</h2>
+      <p class="jalur-sub">Setiap tahap punya kurikulum tetap dan hasil yang bisa kamu buka di browser. Kamu bisa ikut tahap 1 saja, atau langsung mengambil keduanya.</p>
+    </div>
+    <div class="jalur-cards fade-up">
+      <div class="jalur-card jalur-basic">
+        <div class="jalur-card-label basic">TAHAP 1 · BASIC · 4 SESI</div>
+        <div class="jalur-card-title">Website pertamamu online</div>
+        <div class="jalur-card-desc">Untuk kamu yang belum pernah menulis kode</div>
+        <div class="jalur-timeline">
+          <div class="jalur-tl-item">
+            <div class="jalur-tl-num">1</div>
+            <div><div class="jalur-tl-title">Mengenal vibe coding dan cara kerja AI</div><div class="jalur-tl-result">Project pertamamu dengan AI</div></div>
+          </div>
+          <div class="jalur-tl-item">
+            <div class="jalur-tl-num">2</div>
+            <div><div class="jalur-tl-title">Mengubah ide jadi rencana dan prompt</div><div class="jalur-tl-result">Brief website siap dikerjakan</div></div>
+          </div>
+          <div class="jalur-tl-item">
+            <div class="jalur-tl-num">3</div>
+            <div><div class="jalur-tl-title">Membangun portfolio atau landing page</div><div class="jalur-tl-result">Website utuh, rapi di HP dan laptop</div></div>
+          </div>
+          <div class="jalur-tl-item">
+            <div class="jalur-tl-num">4</div>
+            <div><div class="jalur-tl-title">Online dengan domain sendiri</div><div class="jalur-tl-result">Website live, siap dibagikan</div></div>
+          </div>
+        </div>
+      </div>
+      <div class="jalur-card jalur-inter">
+        <div class="jalur-card-label intermediate">TAHAP 2 · INTERMEDIATE · 5 SESI</div>
+        <div class="jalur-card-title">Aplikasi yang bisa menerima pembayaran</div>
+        <div class="jalur-card-desc">Lanjutan setelah tahap 1</div>
+        <div class="jalur-timeline">
+          <div class="jalur-tl-item">
+            <div class="jalur-tl-num">1</div>
+            <div><div class="jalur-tl-title">Aplikasi dengan database dan login</div><div class="jalur-tl-result">Aplikasi yang berfungsi, misalnya kasir atau inventaris</div></div>
+          </div>
+          <div class="jalur-tl-item">
+            <div class="jalur-tl-num">2</div>
+            <div><div class="jalur-tl-title">Menambahkan fitur AI dengan Gemini</div><div class="jalur-tl-result">Aplikasi dengan fitur AI</div></div>
+          </div>
+          <div class="jalur-tl-item">
+            <div class="jalur-tl-num">3</div>
+            <div><div class="jalur-tl-title">Pembayaran online dengan Mayar</div><div class="jalur-tl-result">Alur pembayaran berjalan</div></div>
+          </div>
+          <div class="jalur-tl-item">
+            <div class="jalur-tl-num">4</div>
+            <div><div class="jalur-tl-title">Merapikan dan mengamankan aplikasi</div><div class="jalur-tl-result">Aplikasi lebih stabil dan aman</div></div>
+          </div>
+          <div class="jalur-tl-item">
+            <div class="jalur-tl-num">5</div>
+            <div><div class="jalur-tl-title">Online dan siap dikembangkan</div><div class="jalur-tl-result">Aplikasi live dan dipresentasikan</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Download Silabus — langsung setelah 2 card jalur -->
+    <div class="text-center fade-up" style="margin-top:36px;">
+      <a href="#" style="display:inline-flex; align-items:center; gap:8px; background:#ffffff; border:1.5px solid #dde8e7; color:#29746F; font-weight:700; font-size:15px; padding:14px 24px; border-radius:10px; transition:border-color .2s;" onmouseover="this.style.borderColor='#29746F'" onmouseout="this.style.borderColor='#dde8e7'">
+        <i class="fa-solid fa-file-pdf" style="font-size:16px;"></i> Download Silabus Lengkap
+      </a>
+    </div>
+
+    <!-- Tools row -->
+    <div class="text-center fade-up" style="margin-top:56px">
+      <p style="font-size:12px; font-weight:700; color:#9aacac; letter-spacing:2px; text-transform:uppercase; margin-bottom:24px">Tools yang dipakai di kelas</p>
+      <div class="tool-logo-wrap">
+        <a href="https://aistudio.google.com" target="_blank" rel="noopener" aria-label="Google AI Studio"><img src="assets/images/logo-aistudio.webp" alt="Google AI Studio"></a>
+        <a href="https://stitch.withgoogle.com" target="_blank" rel="noopener" aria-label="Google Stitch"><img src="assets/images/logo-stitch.webp" alt="Google Stitch"></a>
+        <a href="https://lovable.dev" target="_blank" rel="noopener" aria-label="Lovable"><img src="assets/images/logo-lovable.webp" alt="Lovable"></a>
+        <a href="https://labs.google.com" target="_blank" rel="noopener" aria-label="Google Antigravity"><img src="assets/images/logo-antigravity.webp" alt="Google Antigravity"></a>
+        <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/images/logo-github.webp" alt="GitHub"></a>
+        <a href="https://mayar.id" target="_blank" rel="noopener" aria-label="Mayar"><img src="assets/images/logo-mayar.png" alt="Mayar"></a>
+      </div>
+      <div style="margin-top:36px; display:flex; gap:12px; justify-content:center; flex-wrap:wrap;">
+        <a href="#harga" class="btn-primary">Pilih Paket Batch 5</a>
+      </div>
+      <p style="font-size:13px; color:#5a6a6a; margin-top:12px">Tahap 1 mulai Rp 420.000</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ KARYA ALUMNI ═══════════════════════════════ -->
+<section id="karya" class="py-24 dot-bg" style="background:#0d1f24; position:relative; overflow:hidden;">
+  <div style="position:absolute;top:0;left:0;width:100%;height:100%;background-image:radial-gradient(circle,rgba(255,255,255,.04) 1px,transparent 1px);background-size:28px 28px;pointer-events:none;"></div>
+  <div class="deco-blob" style="width:600px;height:600px;background:radial-gradient(circle,rgba(41,116,111,.18),transparent);top:-200px;right:-200px;"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="text-center fade-up" style="max-width:680px; margin:0 auto 56px;">
+      <div class="section-accent" style="margin:0 auto 20px;"></div>
+      <div style="font-size:12px; font-weight:700; color:#4dd9cc; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">KARYA ALUMNI</div>
+      <h2 class="font-heading font-bold" style="font-size:36px; color:#ffffff; line-height:1.22; margin:0 0 16px;">100+ karya dari alumni yang mulai tanpa latar belakang IT</h2>
+      <p style="font-size:16px; color:#8892a4; line-height:1.75;">Setiap karya dibuat dari nol selama kelas berlangsung. Sebagian sudah online dan bisa dibuka sekarang.</p>
+    </div>
+
+    <div class="karya-grid-9 fade-up">
+
+      <div class="karya-card">
+        <div class="karya-card-img"><img src="assets/images/karya-1.webp" alt="cumabiji.com" loading="lazy"></div>
+        <div class="karya-card-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-weight:700;font-size:14px;color:#13262B;">cumabiji.com</span>
+            <span style="font-size:10px;font-weight:700;background:#ede9fe;color:#7c3aed;padding:3px 9px;border-radius:20px;">Tahap 2</span>
+          </div>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Dedy Swandry</strong> · Karyawan Instansi</p>
+        </div>
+      </div>
+
+      <div class="karya-card">
+        <div class="karya-card-img"><img src="assets/images/karya-2.webp" alt="scriptflow" loading="lazy"></div>
+        <div class="karya-card-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-weight:700;font-size:14px;color:#13262B;">scriptflow</span>
+            <span style="font-size:10px;font-weight:700;background:#ede9fe;color:#7c3aed;padding:3px 9px;border-radius:20px;">Tahap 2</span>
+          </div>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Rifky Nurfauzi</strong> · Freelancer</p>
+        </div>
+      </div>
+
+      <div class="karya-card">
+        <div class="karya-card-img"><img src="assets/images/karya-3.webp" alt="bekasigo" loading="lazy"></div>
+        <div class="karya-card-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-weight:700;font-size:14px;color:#13262B;">bekasigo</span>
+            <span style="font-size:10px;font-weight:700;background:#ede9fe;color:#7c3aed;padding:3px 9px;border-radius:20px;">Tahap 2</span>
+          </div>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Yustinus Pulung</strong> · Pengusaha</p>
+        </div>
+      </div>
+
+      <div class="karya-card">
+        <div class="karya-card-img"><img src="assets/images/karya-1.webp" alt="Rasanta" loading="lazy"></div>
+        <div class="karya-card-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-weight:700;font-size:14px;color:#13262B;">Rasanta</span>
+            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Tahap 1</span>
+          </div>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Farida Hanum</strong> · Ibu Rumah Tangga</p>
+        </div>
+      </div>
+
+      <div class="karya-card">
+        <div class="karya-card-img"><img src="assets/images/karya-2.webp" alt="Invitaku" loading="lazy"></div>
+        <div class="karya-card-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-weight:700;font-size:14px;color:#13262B;">Invitaku</span>
+            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Tahap 1</span>
+          </div>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Sari Dewi</strong> · Guru SD</p>
+        </div>
+      </div>
+
+      <div class="karya-card">
+        <div class="karya-card-img"><img src="assets/images/karya-3.webp" alt="Zean House" loading="lazy"></div>
+        <div class="karya-card-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-weight:700;font-size:14px;color:#13262B;">Zean House</span>
+            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Tahap 1</span>
+          </div>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Rina Sulistiani</strong> · Staf Instansi</p>
+        </div>
+      </div>
+
+      <div class="karya-card">
+        <div class="karya-card-img"><img src="assets/images/karya-1.webp" alt="Jelajah Nusantara" loading="lazy"></div>
+        <div class="karya-card-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-weight:700;font-size:14px;color:#13262B;">Jelajah Nusantara</span>
+            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Tahap 1</span>
+          </div>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">[TBD: Nama]</strong> · [TBD: Profesi]</p>
+        </div>
+      </div>
+
+      <div class="karya-card">
+        <div class="karya-card-img"><img src="assets/images/karya-2.webp" alt="Dapur Mama Sari" loading="lazy"></div>
+        <div class="karya-card-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-weight:700;font-size:14px;color:#13262B;">Dapur Mama Sari</span>
+            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Tahap 1</span>
+          </div>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">[TBD: Nama]</strong> · [TBD: Profesi]</p>
+        </div>
+      </div>
+
+      <div class="karya-card">
+        <div class="karya-card-img"><img src="assets/images/karya-3.webp" alt="Wisata Impian" loading="lazy"></div>
+        <div class="karya-card-body">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
+            <span style="font-weight:700;font-size:14px;color:#13262B;">Wisata Impian</span>
+            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Tahap 1</span>
+          </div>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">[TBD: Nama]</strong> · [TBD: Profesi]</p>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center fade-up" style="margin-top:48px">
+      <a href="https://codepolitan.com/p/page-vibecoding-showcase" target="_blank" rel="noopener" style="font-size:15px; color:#4dd9cc; font-weight:600; text-decoration:underline; text-underline-offset:3px;">Lihat semua 100+ karya alumni ↗</a>
+      <div style="margin-top:24px">
+        <a href="#harga" class="btn-primary" style="background:#29746F;">Pilih Paket Batch 5</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ KENAPA BOOTCAMP INI ═══════════════════════════════ -->
+<section class="py-24" style="background:#ffffff;">
+  <div class="container">
+    <div class="fade-up" style="max-width:680px; margin:0 auto 64px; text-align:center">
+      <div style="font-size:12px; font-weight:700; color:#29746F; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">KENAPA BOOTCAMP INI</div>
+      <h2 class="font-heading font-bold" style="font-size:36px; color:#13262B; line-height:1.22; margin:0 0 16px;">Bukan soal murah atau mahal. Soal apakah kamu benar-benar selesai.</h2>
+      <p style="font-size:16px; color:#3D4F50; line-height:1.75;">Tutorial gratis dan kelas mandiri bagus untuk yang sudah tahu caranya. Vibe Coding Bootcamp dirancang untuk yang ingin punya karya nyata di ujung kelas, bukan di tengah.</p>
+    </div>
+
+    <div class="grid gap-6 fade-up" style="grid-template-columns:repeat(2,1fr)">
+
+      <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:16px; padding:32px; transition:border-color .25s, box-shadow .25s;" onmouseover="this.style.borderColor='#b8d4d2';this.style.boxShadow='0 8px 32px rgba(41,116,111,.1)'" onmouseout="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'">
+        <div style="font-size:28px; margin-bottom:16px;">🎯</div>
+        <div class="font-heading font-semibold" style="font-size:18px; color:#13262B; margin-bottom:10px;">Target selesai di setiap sesi</div>
+        <p style="font-size:14px; color:#3D4F50; line-height:1.65;">Website sudah online di sesi 4 Tahap 1. Aplikasi live di sesi 5 Tahap 2. Tahap deploy dan domain biasanya tidak tuntas di tutorial gratis, di sini jadi output wajib.</p>
+      </div>
+
+      <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:16px; padding:32px; transition:border-color .25s, box-shadow .25s;" onmouseover="this.style.borderColor='#b8d4d2';this.style.boxShadow='0 8px 32px rgba(41,116,111,.1)'" onmouseout="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'">
+        <div style="font-size:28px; margin-bottom:16px;">📋</div>
+        <div class="font-heading font-semibold" style="font-size:18px; color:#13262B; margin-bottom:10px;">Rekam jejak 4 batch, 350+ alumni</div>
+        <p style="font-size:14px; color:#3D4F50; line-height:1.65;">Program ini sudah berjalan sejak Batch 1. Karya alumni bisa dilihat di galeri. Angka 350 bukan klaim, tapi jumlah orang yang sudah menyelesaikan program.</p>
+      </div>
+
+      <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:16px; padding:32px; transition:border-color .25s, box-shadow .25s;" onmouseover="this.style.borderColor='#b8d4d2';this.style.boxShadow='0 8px 32px rgba(41,116,111,.1)'" onmouseout="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'">
+        <div style="font-size:28px; margin-bottom:16px;">🛠</div>
+        <div class="font-heading font-semibold" style="font-size:18px; color:#13262B; margin-bottom:10px;">Kurikulum berbasis tools AI terkini</div>
+        <p style="font-size:14px; color:#3D4F50; line-height:1.65;">Kurikulum diperbarui tiap batch mengikuti perkembangan tools: Google AI Studio, Lovable, Gemini API, Mayar. Bukan kurikulum coding konvensional.</p>
+      </div>
+
+      <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:16px; padding:32px; transition:border-color .25s, box-shadow .25s;" onmouseover="this.style.borderColor='#b8d4d2';this.style.boxShadow='0 8px 32px rgba(41,116,111,.1)'" onmouseout="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'">
+        <div style="font-size:28px; margin-bottom:16px;">🏢</div>
+        <div class="font-heading font-semibold" style="font-size:18px; color:#13262B; margin-bottom:10px;">CODEPOLITAN sejak 2016</div>
+        <p style="font-size:14px; color:#3D4F50; line-height:1.65;">Komunitas 220.000 anggota. Partner dengan JagoanHosting dan Mayar. Bukan kelas dari akun media sosial baru, tapi dari platform edukasi teknologi yang sudah beroperasi 8 tahun.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ MENTOR ═══════════════════════════════ -->
+<section id="mentor" class="py-24" style="background:linear-gradient(180deg, #eef5ff 0%, #f5f9ff 100%); position:relative; overflow:hidden;">
+  <div class="container" style="position:relative;z-index:1;">
+
+    <div class="fade-up" style="text-align:center; margin-bottom:48px;">
+      <div style="font-size:12px; font-weight:700; color:#29746F; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">MENTOR</div>
+      <h2 class="font-heading font-bold" style="font-size:32px; color:#13262B; line-height:1.22; margin:0 0 8px;">Kamu belajar bersama mentor aktif, bukan video rekaman</h2>
+      <p style="font-size:16px; color:#3D4F50; margin-bottom:0;">Setiap sesi live, kamu bisa langsung bertanya dan mendapat jawaban saat itu juga.</p>
+    </div>
+
+    <div class="mentor-grid fade-up">
+      <!-- Large photo on the left -->
+      <div>
+        <div style="border-radius:20px; overflow:hidden; box-shadow:0 20px 60px rgba(41,116,111,.15); border:1px solid #e2e8f0;">
+          <img src="assets/images/mentor-aditya.jpg" alt="Aditya Fakhri Riansyah" style="width:100%; display:block; object-fit:cover; object-position:center top;">
+        </div>
+      </div>
+      <!-- Text on the right -->
+      <div>
+        <div style="font-size:11px; font-weight:700; color:#29746F; letter-spacing:2px; text-transform:uppercase; margin-bottom:12px;">Mentor Utama</div>
+        <div class="font-heading font-bold" style="font-size:30px; color:#13262B; line-height:1.2; margin-bottom:8px;">Aditya Fakhri Riansyah</div>
+        <div style="font-size:15px; color:#29746F; font-weight:600; margin-bottom:28px;">AI-Driven Web Developer dan Full-Stack Developer</div>
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <span style="width:22px; height:22px; border-radius:50%; background:rgba(41,116,111,.1); border:1px solid rgba(41,116,111,.3); display:flex; align-items:center; justify-content:center; font-size:11px; color:#29746F; flex-shrink:0; margin-top:1px;">✓</span>
+            <span style="font-size:15px; color:#3D4F50; line-height:1.5;">5+ tahun di web development</span>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <span style="width:22px; height:22px; border-radius:50%; background:rgba(41,116,111,.1); border:1px solid rgba(41,116,111,.3); display:flex; align-items:center; justify-content:center; font-size:11px; color:#29746F; flex-shrink:0; margin-top:1px;">✓</span>
+            <span style="font-size:15px; color:#3D4F50; line-height:1.5;">7.000+ siswa online</span>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <span style="width:22px; height:22px; border-radius:50%; background:rgba(41,116,111,.1); border:1px solid rgba(41,116,111,.3); display:flex; align-items:center; justify-content:center; font-size:11px; color:#29746F; flex-shrink:0; margin-top:1px;">✓</span>
+            <span style="font-size:15px; color:#3D4F50; line-height:1.5;">Alumni Google Bangkit 2023</span>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <span style="width:22px; height:22px; border-radius:50%; background:rgba(41,116,111,.1); border:1px solid rgba(41,116,111,.3); display:flex; align-items:center; justify-content:center; font-size:11px; color:#29746F; flex-shrink:0; margin-top:1px;">✓</span>
+            <span style="font-size:15px; color:#3D4F50; line-height:1.5;">Lulusan terbaik Universitas Widyatama</span>
+          </div>
+          <div style="display:flex; gap:12px; align-items:flex-start;">
+            <span style="width:22px; height:22px; border-radius:50%; background:rgba(41,116,111,.1); border:1px solid rgba(41,116,111,.3); display:flex; align-items:center; justify-content:center; font-size:11px; color:#29746F; flex-shrink:0; margin-top:1px;">✓</span>
+            <span style="font-size:15px; color:#3D4F50; line-height:1.5;">Mengajar di CODEPOLITAN dan GDG Bandung</span>
+          </div>
+        </div>
+        <div style="margin-top:36px;">
+          <a href="#harga" class="btn-primary" style="display:inline-block;">Daftar Batch 5</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ TESTIMONI ═══════════════════════════════ -->
+<section id="testimoni" class="py-24" style="background:#ffffff; position:relative; overflow:hidden;">
+  <div class="deco-corner-tl"></div>
+  <div class="deco-corner-br"></div>
+  <div class="container">
+    <div class="text-center mb-16 fade-up">
+      <div class="section-accent"></div>
+      <div style="font-size:12px; font-weight:700; color:#29746F; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">TESTIMONI</div>
+      <h2 class="font-heading font-bold" style="font-size:36px; color:#13262B; line-height:1.22; margin:0 0 16px;">Kata mereka yang sudah selesai</h2>
+      <p style="font-size:16px; color:#3D4F50; line-height:1.75; max-width:580px; margin:0 auto;">Pengalaman belajar dari alumni Batch 1 sampai 4. Lihat semua testimoni di halaman lengkap.</p>
+    </div>
+
+    <!-- 9 testimoni cards -->
+    <div class="testi-grid-9 fade-up">
+
+      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni Nur Airlangga]"</p>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/images/avatar-dummy.jpg" alt="Nur Airlangga" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <div><div style="font-weight:700; font-size:13px; color:#13262B;">Nur Airlangga</div><div style="font-size:12px; color:#9aacac;">Finance · Batch 1</div></div>
+        </div>
+      </div>
+
+      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni Lutfian Ahmed Ailan]"</p>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/images/avatar-dummy.jpg" alt="Lutfian Ahmed Ailan" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <div><div style="font-weight:700; font-size:13px; color:#13262B;">Lutfian Ahmed Ailan</div><div style="font-size:12px; color:#9aacac;">Mahasiswa · Batch 1</div></div>
+        </div>
+      </div>
+
+      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni Farid Fachrudin]"</p>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/images/avatar-dummy.jpg" alt="Farid Fachrudin" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <div><div style="font-weight:700; font-size:13px; color:#13262B;">Farid Fachrudin</div><div style="font-size:12px; color:#9aacac;">Peneliti · Batch 2</div></div>
+        </div>
+      </div>
+
+      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni peserta Batch 2]"</p>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/images/avatar-dummy.jpg" alt="Alumni Batch 2" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <div><div style="font-weight:700; font-size:13px; color:#13262B;">[Nama TBD]</div><div style="font-size:12px; color:#9aacac;">Profesi TBD · Batch 2</div></div>
+        </div>
+      </div>
+
+      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni peserta Batch 2]"</p>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/images/avatar-dummy.jpg" alt="Alumni Batch 2" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <div><div style="font-weight:700; font-size:13px; color:#13262B;">[Nama TBD]</div><div style="font-size:12px; color:#9aacac;">Profesi TBD · Batch 2</div></div>
+        </div>
+      </div>
+
+      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni peserta Batch 3]"</p>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/images/avatar-dummy.jpg" alt="Alumni Batch 3" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <div><div style="font-weight:700; font-size:13px; color:#13262B;">[Nama TBD]</div><div style="font-size:12px; color:#9aacac;">Profesi TBD · Batch 3</div></div>
+        </div>
+      </div>
+
+      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni peserta Batch 3]"</p>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/images/avatar-dummy.jpg" alt="Alumni Batch 3" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <div><div style="font-weight:700; font-size:13px; color:#13262B;">[Nama TBD]</div><div style="font-size:12px; color:#9aacac;">Profesi TBD · Batch 3</div></div>
+        </div>
+      </div>
+
+      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni peserta Batch 4]"</p>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/images/avatar-dummy.jpg" alt="Alumni Batch 4" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <div><div style="font-weight:700; font-size:13px; color:#13262B;">[Nama TBD]</div><div style="font-size:12px; color:#9aacac;">Profesi TBD · Batch 4</div></div>
+        </div>
+      </div>
+
+      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
+        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni peserta Batch 4]"</p>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="assets/images/avatar-dummy.jpg" alt="Alumni Batch 4" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
+          <div><div style="font-weight:700; font-size:13px; color:#13262B;">[Nama TBD]</div><div style="font-size:12px; color:#9aacac;">Profesi TBD · Batch 4</div></div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="text-center fade-up" style="margin-top:40px;">
+      <a href="/testimoni" style="font-size:15px; color:#29746F; font-weight:600; text-decoration:underline; text-underline-offset:3px;">Lihat semua testimoni alumni ↗</a>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ BENEFITS ═══════════════════════════════ -->
+<section class="py-24 dot-bg" style="background:linear-gradient(180deg, #eef5ff 0%, #f5f9ff 60%, #ffffff 100%); position:relative; overflow:hidden;">
+  <div class="container">
+    <div class="text-center fade-up" style="max-width:680px; margin:0 auto 56px;">
+      <div class="section-accent"></div>
+      <div style="font-size:12px; font-weight:700; color:#29746F; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">YANG KAMU DAPAT</div>
+      <h2 class="font-heading font-bold" style="font-size:36px; color:#13262B; line-height:1.22; margin:0 0 16px;">Lebih dari sekadar kelas online biasa</h2>
+      <p style="font-size:16px; color:#3D4F50; line-height:1.75;">Selain belajar langsung bersama mentor, ada banyak hal yang kamu bawa pulang dari program ini.</p>
+    </div>
+
+    <!-- GROUP 1: Selama belajar -->
+    <div class="fade-up" style="margin-bottom:40px;">
+      <div class="benefit-group-label">Selama belajar</div>
+      <div class="benefit-grid">
+
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-laptop-code" style="font-size:22px; color:#0F766E;"></i>
+          </div>
+          <div class="benefit-title">Praktik di tiap sesi</div>
+          <p class="benefit-desc">Tidak ada sesi teori doang. Setiap ketemu, kamu langsung build sesuatu yang nyata dan bisa dibuka di browser.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-comments" style="font-size:22px; color:#0F766E;"></i>
+          </div>
+          <div class="benefit-title">Tanya mentor langsung</div>
+          <p class="benefit-desc">Pas stuck, tanya di sesi live. Tidak perlu nunggu email dibalas berhari-hari — langsung dapat jawaban.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-users" style="font-size:22px; color:#0F766E;"></i>
+          </div>
+          <div class="benefit-title">Grup peserta aktif</div>
+          <p class="benefit-desc">Diskusi, sharing progress, dan saling review project bareng peserta lain yang punya tujuan yang sama.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-circle-play" style="font-size:22px; color:#0F766E;"></i>
+          </div>
+          <div class="benefit-title">Rekaman selamanya</div>
+          <p class="benefit-desc">Semua sesi direkam dan bisa ditonton ulang kapan saja. Tidak ada yang ketinggalan walau tidak hadir live.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-file-lines" style="font-size:22px; color:#0F766E;"></i>
+          </div>
+          <div class="benefit-title">Koleksi prompt template</div>
+          <p class="benefit-desc">Prompt siap pakai yang sudah terbukti efektif di kelas-kelas sebelumnya. Langsung pakai, tidak perlu mulai dari nol.</p>
+        </div>
+
+        <div class="benefit-card">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-award" style="font-size:22px; color:#0F766E;"></i>
+          </div>
+          <div class="benefit-title">Sertifikat penyelesaian program</div>
+          <p class="benefit-desc">Bukti nyata bahwa kamu sudah membangun aplikasi dari nol. Bisa ditambahkan ke portfolio atau LinkedIn.</p>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- GROUP 2: Bonus dari partner -->
+    <div class="fade-up">
+      <div class="benefit-group-label" style="color:#29746F;">Bonus dari partner kami</div>
+      <div class="benefit-grid">
+
+        <div class="benefit-card bonus">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-globe" style="font-size:22px; color:#0F766E;"></i>
+          </div>
+          <div class="benefit-title">Domain gratis 1 tahun</div>
+          <p class="benefit-desc">Dari JagoanHosting. Projectmu punya alamat yang bisa dibagikan ke siapa saja sejak sesi pertama selesai.</p>
+        </div>
+
+        <div class="benefit-card bonus">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-tag" style="font-size:22px; color:#0F766E;"></i>
+          </div>
+          <div class="benefit-title">Kupon eksklusif JagoanHosting</div>
+          <p class="benefit-desc">Diskon khusus peserta bootcamp untuk hosting, domain, dan layanan lain yang kamu butuhkan ke depannya.</p>
+        </div>
+
+        <div class="benefit-card bonus">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-server" style="font-size:22px; color:#0F766E;"></i>
+          </div>
+          <div class="benefit-title">Hosting gratis 3 bulan</div>
+          <p class="benefit-desc">Untuk 50 pendaftar pertama. Aplikasimu langsung tayang tanpa biaya sewa di awal. Dari JagoanHosting.</p>
+        </div>
+
+        <div class="benefit-card bonus">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-bolt" style="font-size:22px; color:#0F766E;"></i>
+          </div>
+          <div class="benefit-title">VPS gratis 1 bulan</div>
+          <p class="benefit-desc">Project terbaik mendapat VPS dari JagoanHosting. Performa lebih stabil saat aplikasimu mulai dipakai banyak orang.</p>
+        </div>
+
+        <div class="benefit-card bonus">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-credit-card" style="font-size:22px; color:#0F766E;"></i>
+          </div>
+          <div class="benefit-title">Paket Business Mayar 1 bulan</div>
+          <p class="benefit-desc">Semua peserta dapat akses selama belajar, termasuk fitur pembayaran online yang dipraktikkan langsung di Tahap 2.</p>
+        </div>
+
+        <div class="benefit-card bonus" style="border-color:#29746F; background:linear-gradient(135deg, #f0faf9, #e8f7f5);">
+          <div class="benefit-icon" style="background:#d4ebe9; border-color:#a8d5cf;">
+            <i class="fa-solid fa-trophy" style="font-size:22px; color:#0F766E;"></i>
+          </div>
+          <div class="benefit-title">Hadiah karya terbaik</div>
+          <p class="benefit-desc">Karya terbaik showcase akhir mendapat Paket Business Mayar 1 tahun dan merchandise eksklusif CODEPOLITAN.</p>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ RIWAYAT BATCH ═══════════════════════════════ -->
+<section id="riwayat-batch" class="py-20" style="background:linear-gradient(180deg, #edf9f7 0%, #f5fdfc 100%); position:relative; overflow:hidden;">
+  <div class="container">
+    <div class="text-center fade-up" style="max-width:640px; margin:0 auto 48px;">
+      <div class="section-accent" style="margin:0 auto 20px;"></div>
+      <div style="font-size:12px; font-weight:700; color:#29746F; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">RIWAYAT BATCH</div>
+      <h2 class="font-heading font-bold" style="font-size:32px; color:#13262B; line-height:1.22; margin:0 0 16px;">Sudah berjalan 4 batch, Batch 5 segera dibuka</h2>
+      <p style="font-size:16px; color:#3D4F50; line-height:1.75;">Ratusan peserta sudah mengikuti program ini dari berbagai latar belakang. Kamu bisa jadi bagian dari batch berikutnya.</p>
+    </div>
+    <!-- Vertical batch list — add new batch at top -->
+    <div class="fade-up" style="max-width:860px; margin:0 auto;">
+
+      <!-- Batch 5 — Aktif -->
+      <div class="batch-row batch-open">
+        <div class="batch-row-num">Batch 5</div>
+        <div>
+          <div class="batch-row-label">Kelas Dimulai:</div>
+          <div class="batch-row-date">22 Desember 2026</div>
+          <div class="batch-row-status"><i class="fa-solid fa-circle" style="font-size:7px; color:#00f5a0; margin-right:5px;"></i>Pendaftaran dibuka</div>
+        </div>
+        <div>
+          <div class="batch-row-label">Jadwal:</div>
+          <div class="batch-row-sched">Senin &amp; Rabu, 19.00 WIB</div>
+        </div>
+        <a href="#harga" style="font-size:13px; font-weight:700; background:#29746F; color:#ffffff; padding:10px 20px; border-radius:10px; white-space:nowrap; text-decoration:none;">Daftar Sekarang</a>
+      </div>
+
+      <!-- Batch 4 -->
+      <div class="batch-row">
+        <div class="batch-row-num" style="color:#9aacac;">Batch 4</div>
+        <div>
+          <div class="batch-row-label">Kelas Dimulai:</div>
+          <div class="batch-row-date">04 November 2026</div>
+          <div class="batch-row-status">Pendaftaran telah ditutup.</div>
+        </div>
+        <div>
+          <div class="batch-row-label">Jadwal:</div>
+          <div class="batch-row-sched">Senin &amp; Rabu, 19.00 WIB</div>
+        </div>
+        <span class="batch-closed-btn">Pendaftaran Ditutup</span>
+      </div>
+
+      <!-- Batch 3 -->
+      <div class="batch-row">
+        <div class="batch-row-num" style="color:#9aacac;">Batch 3</div>
+        <div>
+          <div class="batch-row-label">Kelas Dimulai:</div>
+          <div class="batch-row-date">09 September 2026</div>
+          <div class="batch-row-status">Pendaftaran telah ditutup.</div>
+        </div>
+        <div>
+          <div class="batch-row-label">Jadwal:</div>
+          <div class="batch-row-sched">Senin &amp; Rabu, 19.00 WIB</div>
+        </div>
+        <span class="batch-closed-btn">Pendaftaran Ditutup</span>
+      </div>
+
+      <!-- Batch 2 -->
+      <div class="batch-row">
+        <div class="batch-row-num" style="color:#9aacac;">Batch 2</div>
+        <div>
+          <div class="batch-row-label">Kelas Dimulai:</div>
+          <div class="batch-row-date">20 Juli 2026</div>
+          <div class="batch-row-status">Pendaftaran telah ditutup.</div>
+        </div>
+        <div>
+          <div class="batch-row-label">Jadwal:</div>
+          <div class="batch-row-sched">Senin &amp; Rabu, 19.00 WIB</div>
+        </div>
+        <span class="batch-closed-btn">Pendaftaran Ditutup</span>
+      </div>
+
+      <!-- Batch 1 -->
+      <div class="batch-row" style="margin-bottom:0;">
+        <div class="batch-row-num" style="color:#9aacac;">Batch 1</div>
+        <div>
+          <div class="batch-row-label">Kelas Dimulai:</div>
+          <div class="batch-row-date">08 Juni 2026</div>
+          <div class="batch-row-status">Pendaftaran telah ditutup.</div>
+        </div>
+        <div>
+          <div class="batch-row-label">Jadwal:</div>
+          <div class="batch-row-sched">Senin &amp; Kamis, 19.00 WIB</div>
+        </div>
+        <span class="batch-closed-btn">Pendaftaran Ditutup</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ HARGA ═══════════════════════════════ -->
+<section id="harga" class="py-24" style="background: radial-gradient(ellipse 150% 140% at 105% -5%, rgba(45,185,178,.4) 0%, transparent 65%), radial-gradient(ellipse 140% 130% at -5% 110%, rgba(196,193,247,.3) 0%, transparent 72%), radial-gradient(ellipse 55% 50% at 22% 8%, rgba(125,215,208,.25) 0%, transparent 55%), #c8e9e7; position:relative; overflow:hidden;">
+  <div class="container">
+    <div class="text-center fade-up" style="max-width:680px; margin:0 auto 56px;">
+      <div style="font-size:12px; font-weight:700; color:#1a5a56; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">HARGA</div>
+      <h2 class="font-heading font-bold" style="font-size:36px; color:#0d2a2a; line-height:1.22; margin:0 0 16px;">Pilih jalur yang sesuai tujuanmu</h2>
+      <p style="font-size:16px; color:#2a4a48; line-height:1.75;">Batch 5 mulai 22 Desember 2026, pukul 19.00 WIB.</p>
+    </div>
+
+    <div class="grid gap-6 fade-up pricing-cards-grid" style="grid-template-columns:1fr 1fr; max-width:900px; margin:0 auto 32px;">
+
+      <!-- BUNDLE (tonjolkan) -->
+      <div style="background:#13262B; border-radius:24px; padding:48px 40px; position:relative; overflow:hidden; border:2px solid #29746F; order:-1;">
+        <div style="position:absolute; top:0; left:10%; right:10%; height:2px; background:linear-gradient(90deg, transparent, #29746F, transparent);"></div>
+        <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#29746F; margin-bottom:12px;">BUNDLE · JALUR LENGKAP</div>
+        <div style="font-size:14px; color:#8892a4; margin-bottom:24px;">Tahap 1 + Tahap 2 · 9 sesi live</div>
+        <div style="font-size:48px; font-weight:800; color:#ffffff; font-family:'Space Grotesk',sans-serif; line-height:1; margin-bottom:4px;">Rp 720.000</div>
+        <div style="font-size:13px; color:#8892a4; margin-bottom:8px;">Hemat Rp 179.000 dibanding beli terpisah</div>
+        <div style="font-size:13px; color:#29746F; font-weight:600; margin-bottom:32px;">Tahap 2 mulai [TBD] setelah Tahap 1 selesai</div>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:32px;">
+          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Tahap 1: 4 sesi live (website online)</div>
+          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Tahap 2: 5 sesi live (aplikasi dengan AI dan pembayaran)</div>
+          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Rekaman bisa ditonton ulang selamanya</div>
+          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Grup peserta bersama mentor</div>
+          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Koleksi prompt template</div>
+          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Sertifikat penyelesaian program</div>
+          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Showcase karya di sesi terakhir setiap tahap</div>
+          <div style="font-size:14px; color:#e2e8f0; display:flex; gap:10px;"><span style="color:#00f5a0;">✓</span>Bonus domain 1 tahun dari JagoanHosting [TBD: verifikasi]</div>
+        </div>
+        <a href="[TBD: URL checkout Bundle]" class="block text-center py-4 rounded-xl font-bold text-base" style="background:#29746F; color:#ffffff; transition:opacity .2s;" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">Pilih Bundle Rp 720.000</a>
+        <p style="font-size:12px; color:#8892a4; text-align:center; margin-top:12px;">Jika tidak cocok setelah sesi pertama, uang kembali penuh [TBD: kebijakan Bundle]</p>
+        <p style="font-size:13px; color:#8892a4; text-align:center; margin-top:8px;">Semua tools bisa dipakai dengan paket gratis [TBD: verifikasi]</p>
+      </div>
+
+      <!-- BASIC -->
+      <div style="background:#ffffff; border-radius:24px; padding:48px 40px; border:1.5px solid #dde8e7;">
+        <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#29746F; margin-bottom:12px;">BASIC · MULAI DARI SINI</div>
+        <div style="font-size:14px; color:#9aacac; margin-bottom:24px;">Tahap 1 · 4 sesi live</div>
+        <div style="font-size:48px; font-weight:800; color:#13262B; font-family:'Space Grotesk',sans-serif; line-height:1; margin-bottom:4px;">Rp 420.000</div>
+        <div style="font-size:13px; color:#9aacac; margin-bottom:32px;">Mulai 22 Desember 2026</div>
+        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:32px;">
+          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>4 sesi live via Zoom</div>
+          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>1 website online dengan domain sendiri</div>
+          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Rekaman bisa ditonton ulang selamanya</div>
+          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Grup peserta bersama mentor</div>
+          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Koleksi prompt template</div>
+          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Sertifikat penyelesaian program</div>
+          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Showcase karya di sesi terakhir</div>
+        </div>
+        <a href="[TBD: URL checkout Basic]" class="block text-center py-4 rounded-xl font-bold text-base" style="background:#13262B; color:#ffffff; transition:opacity .2s;" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">Pilih Basic Rp 420.000</a>
+        <p style="font-size:12px; color:#9aacac; text-align:center; margin-top:12px;">Jika tidak cocok setelah sesi pertama, uang kembali penuh.</p>
+      </div>
+
+    </div>
+
+    <!-- Upgrade & Intermediate only notices -->
+    <div class="fade-up" style="max-width:900px; margin:0 auto; text-align:center; padding:0 40px;">
+      <p style="font-size:14px; color:#2a4a48; line-height:1.75; margin-bottom:8px;">Sudah ambil Basic? Kamu bisa upgrade ke Intermediate selama kelas Basic berlangsung. Harga upgrade <strong>Rp 349.000</strong> (total Rp 769.000).</p>
+      <p style="font-size:13px; color:#4a6a68;">Sudah menguasai dasar vibe coding? <a href="#" style="color:#1a5a56; font-weight:600;">Ambil Intermediate saja — Rp 479.000</a> (prasyarat berlaku)</p>
+    </div>
+
+    <!-- 3 langkah -->
+    <div class="fade-up" style="max-width:680px; margin:48px auto 0; text-align:center;">
+      <p style="font-size:12px; font-weight:700; color:#4a6a68; letter-spacing:2px; text-transform:uppercase; margin-bottom:24px;">3 LANGKAH MULAI</p>
+      <div style="display:flex; gap:0; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px;">
+        <div style="text-align:center; padding:16px 20px;">
+          <div style="font-size:24px; font-weight:800; color:#1a5a56; font-family:'Space Grotesk',sans-serif; margin-bottom:4px;">1</div>
+          <div style="font-size:14px; color:#0d2a2a; font-weight:600;">Daftar dan bayar</div>
+        </div>
+        <div style="color:#5a9490; font-size:20px;">→</div>
+        <div style="text-align:center; padding:16px 20px;">
+          <div style="font-size:24px; font-weight:800; color:#1a5a56; font-family:'Space Grotesk',sans-serif; margin-bottom:4px;">2</div>
+          <div style="font-size:14px; color:#0d2a2a; font-weight:600;">Ikuti sesi live</div>
+        </div>
+        <div style="color:#5a9490; font-size:20px;">→</div>
+        <div style="text-align:center; padding:16px 20px;">
+          <div style="font-size:24px; font-weight:800; color:#1a5a56; font-family:'Space Grotesk',sans-serif; margin-bottom:4px;">3</div>
+          <div style="font-size:14px; color:#0d2a2a; font-weight:600;">Website atau aplikasimu online</div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ FAQ ═══════════════════════════════ -->
+<section id="faq" class="py-24" style="background:#ffffff;">
+  <div class="container" style="max-width:720px;">
+    <div class="text-center mb-12 fade-up">
+      <div style="font-size:12px; font-weight:700; color:#29746F; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">FAQ</div>
+      <h2 class="font-heading font-bold" style="font-size:32px; color:#13262B; line-height:1.25; margin:0;">Pertanyaan yang sering ditanyakan</h2>
+    </div>
+
+    <div class="fade-up" id="faq-list">
+
+      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
+        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
+          Saya benar-benar pemula, bisa ikut?
+          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Basic memang untuk yang belum pernah menulis kode sama sekali. Cukup laptop dan internet, mentor yang akan memandumu di setiap sesi.</div>
+      </div>
+
+      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
+        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
+          Basic atau Bundle, mana yang cocok untuk saya?
+          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Pilih Basic jika kamu ingin portfolio atau landing page terlebih dahulu. Pilih Bundle jika tujuanmu membangun aplikasi yang bisa menerima pembayaran. Bundle lebih hemat dibanding membeli keduanya terpisah.</div>
+      </div>
+
+      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
+        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
+          Bisa upgrade dari Basic ke Bundle nanti?
+          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Bisa. Selama kelas Basic berlangsung, kamu bisa upgrade ke Intermediate dengan menambah Rp 349.000 (total Rp 769.000). Bundle tetap pilihan paling hemat dari awal.</div>
+      </div>
+
+      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
+        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
+          Kapan jadwal sesi-nya?
+          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Tahap 1 mulai 22 Desember 2026, pukul 19.00 WIB. Hari sesi dan jadwal Tahap 2 untuk pembeli Bundle akan diumumkan segera. [TBD: hari sesi, misalnya Selasa dan Kamis]</div>
+      </div>
+
+      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
+        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
+          Kalau berhalangan hadir di sesi live, bagaimana?
+          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Rekaman setiap sesi tersedia dan bisa ditonton ulang selamanya, jadi materi tetap bisa kamu ikuti.</div>
+      </div>
+
+      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
+        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
+          Apakah tools-nya berbayar?
+          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Semua tools yang dipakai di kelas tersedia dengan paket gratis. [TBD: verifikasi kuota paket gratis Lovable cukup sampai sesi 4] Domain diberi sebagai bonus dari JagoanHosting. [TBD: verifikasi masih berlaku untuk Batch 5]</div>
+      </div>
+
+      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
+        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
+          Laptop biasa spesifikasinya cukup?
+          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Cukup laptop dan koneksi internet yang stabil, tidak ada persyaratan spesifikasi khusus.</div>
+      </div>
+
+      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
+        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
+          Apakah ada garansi jika tidak cocok?
+          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Jika tidak cocok setelah sesi pertama, uang kembali penuh. Kebijakan garansi untuk Bundle: [TBD].</div>
+      </div>
+
+      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
+        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
+          Apa bedanya dengan tutorial gratis atau kursus coding biasa?
+          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Tutorial gratis biasanya tidak ada target selesainya. Di sini, setiap sesi punya output konkret yang dikerjakan bersama mentor. Tahap deploy dan domain, yang sering tidak dibahas tuntas di tutorial, jadi bagian wajib di program ini.</div>
+      </div>
+
+      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
+        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
+          Apakah website atau aplikasi yang saya buat milik saya?
+          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
+        </button>
+        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Ya, semua karya yang kamu buat selama bootcamp sepenuhnya milikmu.</div>
+      </div>
+
+    </div>
+
+    <div class="text-center fade-up" style="margin-top:40px;">
+      <p style="font-size:15px; color:#3D4F50; margin-bottom:16px;">Masih ada pertanyaan lain?</p>
+      <a href="https://wa.me/6285175484822?text=Halo%20CODEPOLITAN%2C%20saya%20ingin%20bertanya%20tentang%20Vibe%20Coding%20Bootcamp%20Batch%205." target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; background:#25D366; color:#ffffff; font-weight:700; padding:12px 24px; border-radius:10px; font-size:15px;">
+        <svg width="20" height="20" viewBox="0 0 26 26" fill="none"><path d="M13 1C6.373 1 1 6.373 1 13c0 2.07.527 4.013 1.449 5.698L1 25l6.449-1.428A11.94 11.94 0 0013 25c6.627 0 12-5.373 12-12S19.627 1 13 1z" fill="#25D366" stroke="#fff" stroke-width="1.5"/><path d="M18.5 15.9c-.3-.15-1.773-.875-2.048-.975-.275-.1-.475-.15-.675.15-.2.3-.773.975-.95 1.175-.175.2-.35.225-.65.075-.3-.15-1.265-.465-2.41-1.485-.89-.795-1.49-1.776-1.665-2.076-.175-.3-.019-.462.131-.612.135-.134.3-.35.45-.524.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.524-.075-.15-.675-1.626-.925-2.226-.243-.585-.49-.505-.675-.514l-.575-.01c-.2 0-.525.075-.8.375-.275.3-1.05 1.026-1.05 2.501 0 1.476 1.075 2.901 1.225 3.101.15.2 2.115 3.226 5.126 4.526.716.309 1.274.493 1.709.631.718.228 1.372.196 1.889.119.576-.086 1.773-.724 2.023-1.424.25-.7.25-1.3.175-1.424-.075-.125-.275-.2-.575-.35z" fill="#fff"/></svg>
+        Tanya lewat WhatsApp
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ CTA PENUTUP ═══════════════════════════════ -->
+<section class="py-20" style="background:#ffffff;">
+  <div class="container">
+    <div class="fade-up" style="background:#13262B; border-radius:28px; padding:72px 48px; position:relative; overflow:hidden; text-align:center;">
+      <div class="deco-blob" style="width:600px;height:600px;background:radial-gradient(circle,rgba(41,116,111,.22),transparent);top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+      <div class="deco-ring" style="width:400px;height:400px;top:50%;left:50%;transform:translate(-50%,-50%);"></div>
+      <div class="deco-ring" style="width:700px;height:700px;top:50%;left:50%;transform:translate(-50%,-50%);opacity:.5;"></div>
+      <div style="position:relative;z-index:1; max-width:600px; margin:0 auto;">
+        <h2 class="font-heading font-bold leading-tight mb-4" style="font-size:36px; color:#ffffff; line-height:1.22;">
+          Ide aplikasimu sudah ada.<br>Batch 5 mulai 22 Desember. Ambil kursinya sekarang.
+        </h2>
+        <p style="font-size:16px; color:#8892a4; line-height:1.65; margin-bottom:36px;">Mulai Rp 420.000. Batch 5 mulai 22 Desember 2026.</p>
+        <a href="#harga" class="btn-primary text-base">Pilih Paket Batch 5</a>
+        <p style="margin-top:16px; font-size:13px; color:#8892a4;">350+ alumni sudah membuktikannya dari nol.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+
+<!-- ═══════════════════════════════ PARTNER RESMI ═══════════════════════════════ -->
+<section class="py-20" style="background:#ffffff;">
+  <div class="container">
+    <div class="text-center fade-up">
+      <div class="section-accent" style="margin:0 auto 20px;"></div>
+      <div style="font-size:12px; font-weight:700; color:#29746F; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">PARTNER RESMI</div>
+      <h2 class="font-heading font-bold" style="font-size:36px; color:#13262B; line-height:1.22; margin:0 0 16px;">Didukung oleh partner terpercaya</h2>
+      <p style="font-size:16px; color:#3D4F50; line-height:1.75; max-width:580px; margin:0 auto 48px;">Mayar dan JagoanHosting mendukung program ini dengan tools dan infrastruktur yang kamu butuhkan selama belajar.</p>
+      <div style="display:flex; align-items:center; justify-content:center; gap:72px; flex-wrap:wrap;">
+        <img src="assets/images/logo-mayar.png" alt="Mayar SimplePay" class="partner-logo" style="height:48px;">
+        <div style="width:1px; height:48px; background:#e2e8f0;"></div>
+        <img src="assets/images/logo-jagoanhosting.png" alt="JagoanHosting" class="partner-logo" style="height:48px;">
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════ -->
+<footer style="border-top:1px solid #e2e8f0; background:#ffffff;">
+  <div class="container">
+    <div class="py-12">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; font-size:13px; color:#6b7a7a;">
+        <div>
+          <div class="font-heading font-bold" style="font-size:18px; color:#13262B; margin-bottom:4px;">CODEPOLITAN</div>
+          <span>© 2026 CODEPOLITAN. All rights reserved.</span>
+        </div>
+        <div style="display:flex; gap:20px; flex-wrap:wrap;">
+          <a href="#" style="color:#6b7a7a; transition:color .2s;" onmouseover="this.style.color='#13262B'" onmouseout="this.style.color='#6b7a7a'">Syarat &amp; Ketentuan</a>
+          <a href="#" style="color:#6b7a7a; transition:color .2s;" onmouseover="this.style.color='#13262B'" onmouseout="this.style.color='#6b7a7a'">Kebijakan Privasi</a>
+          <a href="#" style="color:#6b7a7a; transition:color .2s;" onmouseover="this.style.color='#13262B'" onmouseout="this.style.color='#6b7a7a'">Kontak</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+
+<!-- ═══ WHATSAPP BUTTON ═══ -->
+<a href="https://wa.me/6285175484822?text=Halo%20CODEPOLITAN%2C%20saya%20ingin%20bertanya%20tentang%20Vibe%20Coding%20Bootcamp%20Batch%205." target="_blank" rel="noopener" aria-label="Chat WhatsApp" style="position:fixed; bottom:80px; right:20px; z-index:50; width:52px; height:52px; border-radius:50%; background:#25D366; display:flex; align-items:center; justify-content:center; box-shadow:0 4px 16px rgba(0,0,0,.2); transition:transform .2s;" onmouseover="this.style.transform='scale(1.08)'" onmouseout="this.style.transform='scale(1)'">
+  <svg width="26" height="26" viewBox="0 0 26 26" fill="none"><path d="M13 1C6.373 1 1 6.373 1 13c0 2.07.527 4.013 1.449 5.698L1 25l6.449-1.428A11.94 11.94 0 0013 25c6.627 0 12-5.373 12-12S19.627 1 13 1z" fill="#25D366" stroke="#fff" stroke-width="1.5"/><path d="M18.5 15.9c-.3-.15-1.773-.875-2.048-.975-.275-.1-.475-.15-.675.15-.2.3-.773.975-.95 1.175-.175.2-.35.225-.65.075-.3-.15-1.265-.465-2.41-1.485-.89-.795-1.49-1.776-1.665-2.076-.175-.3-.019-.462.131-.612.135-.134.3-.35.45-.524.15-.175.2-.3.3-.5.1-.2.05-.375-.025-.524-.075-.15-.675-1.626-.925-2.226-.243-.585-.49-.505-.675-.514l-.575-.01c-.2 0-.525.075-.8.375-.275.3-1.05 1.026-1.05 2.501 0 1.476 1.075 2.901 1.225 3.101.15.2 2.115 3.226 5.126 4.526.716.309 1.274.493 1.709.631.718.228 1.372.196 1.889.119.576-.086 1.773-.724 2.023-1.424.25-.7.25-1.3.175-1.424-.075-.125-.275-.2-.575-.35z" fill="#fff"/></svg>
+</a>
+
+<!-- ═══════════════════════════════ SCRIPTS ══════════════════════════ -->
+<script>
+  // ── Slider ──────────────────────────────────────────────────────────
+  (function () {
+    var slides   = document.querySelectorAll('.browser-slide');
+    var captions = document.querySelectorAll('.caption-card');
+    var dots     = document.querySelectorAll('.slider-dot');
+    var urlBar   = document.getElementById('sliderUrl');
+    var current  = 0;
+    var timer;
+
+    function goTo(idx) {
+      slides[current].classList.remove('active');
+      captions[current].classList.remove('active');
+      dots[current].classList.remove('active');
+      dots[current].setAttribute('aria-selected', 'false');
+
+      current = (idx + slides.length) % slides.length;
+
+      slides[current].classList.add('active');
+      captions[current].classList.add('active');
+      dots[current].classList.add('active');
+      dots[current].setAttribute('aria-selected', 'true');
+      urlBar.textContent = slides[current].dataset.url;
+
+      clearInterval(timer);
+      timer = setInterval(function () { goTo(current + 1); }, 4000);
+    }
+
+    dots.forEach(function (d) {
+      d.addEventListener('click', function () { goTo(+this.dataset.idx); });
+    });
+
+    timer = setInterval(function () { goTo(current + 1); }, 4000);
+  })();
+
+
+  // ── Scroll fade-in (Intersection Observer) ──────────────────────────
+  (function () {
+    var els = document.querySelectorAll('.fade-up');
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function (el) { el.classList.add('visible'); });
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    els.forEach(function (el) { io.observe(el); });
+  })();
+
+
+  // ── Smooth scroll for anchor links ──────────────────────────────────
+  document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      var target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  // ── Karya tab switcher ───────────────────────────────────────────────
+  function switchTab(tab) {
+    var app = document.getElementById('karya-aplikasi');
+    var web = document.getElementById('karya-website');
+    var btnA = document.getElementById('tab-aplikasi');
+    var btnW = document.getElementById('tab-website');
+    if (tab === 'aplikasi') {
+      app.style.display = 'grid'; web.style.display = 'none';
+      btnA.style.background = '#13262B'; btnA.style.color = '#ffffff'; btnA.style.border = 'none';
+      btnW.style.background = 'transparent'; btnW.style.color = '#3D4F50'; btnW.style.border = '1.5px solid #dde8e7';
+    } else {
+      app.style.display = 'none'; web.style.display = 'grid';
+      btnW.style.background = '#13262B'; btnW.style.color = '#ffffff'; btnW.style.border = 'none';
+      btnA.style.background = 'transparent'; btnA.style.color = '#3D4F50'; btnA.style.border = '1.5px solid #dde8e7';
+    }
+  }
+
+  // ── FAQ accordion ────────────────────────────────────────────────────
+  function toggleFaq(btn) {
+    var answer = btn.nextElementSibling;
+    var icon = btn.querySelector('.faq-icon');
+    var isOpen = answer.style.display !== 'none';
+    answer.style.display = isOpen ? 'none' : 'block';
+    icon.innerHTML = isOpen ? '<i class="fa-solid fa-plus"></i>' : '<i class="fa-solid fa-minus"></i>';
+  }
+</script>
+
+</body>
+</html>
