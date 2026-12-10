@@ -474,6 +474,11 @@
 
     /* Stats strip */
     .stats-strip { background: #ffffff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
+    .kenapa-grid { display: grid; grid-template-columns: repeat(2,1fr); }
+    @media (max-width:640px) { .kenapa-grid { grid-template-columns: 1fr; } }
+    .kenapa-card { position: relative; background: linear-gradient(135deg, #1a6b65 0%, #29746F 40%, #3d9e97 100%); border-radius: 16px; padding: 32px; overflow: hidden; transition: transform .25s, box-shadow .25s; }
+    .kenapa-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(29,116,111,.35); }
+    .kenapa-check-icon { position: absolute; top: 20px; right: 22px; font-size: 28px; color: rgba(255,255,255,.18); }
     .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); }
     @media (max-width:640px) { .stats-grid { grid-template-columns: repeat(2,1fr); } }
     .stat-item { text-align: center; padding: 36px 20px; border-right: 1px solid #e2e8f0; }
@@ -491,21 +496,27 @@
     @media (max-width:900px) { .benefit-grid { grid-template-columns:repeat(2,1fr); } }
     @media (max-width:540px)  { .benefit-grid { grid-template-columns:1fr; } }
     .benefit-card {
-      background:#ffffff; border-radius:18px; padding:28px;
-      border:1px solid #e8f0f0;
-      transition:border-color .25s, box-shadow .25s, transform .25s;
+      position:relative; border-radius:18px; padding:28px; overflow:hidden;
+      background: linear-gradient(135deg, #c2e0dc 0%, #d4ece9 50%, #e4f6f4 100%);
+      transition:transform .25s, box-shadow .25s;
     }
-    .benefit-card:hover { border-color:#29746F; box-shadow:0 12px 40px rgba(41,116,111,.1); transform:translateY(-3px); }
-    .benefit-card.bonus { background:#fafefe; border-color:#d4ebe9; }
-    .benefit-card.bonus:hover { border-color:#0F766E; box-shadow:0 12px 40px rgba(15,118,110,.12); }
+    .benefit-card:hover { transform:translateY(-4px); box-shadow:0 16px 40px rgba(41,116,111,.18); }
+    .benefit-card.bonus { background: linear-gradient(135deg, #c2e0dc 0%, #d4ece9 50%, #e4f6f4 100%); }
+    .benefit-card.bonus:hover { box-shadow:0 16px 40px rgba(41,116,111,.18); }
+    .benefit-card::after {
+      content:'\f00c'; font-family:'Font Awesome 6 Free'; font-weight:900;
+      position:absolute; bottom:-20px; right:-10px;
+      font-size:140px; line-height:1; color:rgba(41,116,111,.09);
+      pointer-events:none;
+    }
     .benefit-icon {
       width:48px; height:48px; border-radius:13px;
-      background:#f0faf9; border:1px solid #c7e8e5;
+      background:rgba(255,255,255,.3); border:1px solid rgba(255,255,255,.4);
       display:flex; align-items:center; justify-content:center;
       margin-bottom:16px;
     }
-    .benefit-title { font-size:16px; font-weight:700; color:#13262B; margin:0 0 8px; }
-    .benefit-desc  { font-size:13px; color:#5a6a6a; line-height:1.65; margin:0; }
+    .benefit-title { font-size:16px; font-weight:700; color:#0d3835; margin:0 0 8px; }
+    .benefit-desc  { font-size:13px; color:rgba(10,50,46,.75); line-height:1.65; margin:0; }
     .benefit-group-label {
       font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase;
       color:#9aacac; margin-bottom:20px;
@@ -1161,7 +1172,7 @@
       <p style="font-size:16px; color:#3D4F50; line-height:1.75;">Tutorial gratis dan kelas mandiri bagus untuk yang sudah tahu caranya. Vibe Coding Bootcamp dirancang untuk yang ingin punya karya nyata di ujung kelas, bukan di tengah.</p>
     </div>
 
-    <div class="grid gap-6 fade-up" style="grid-template-columns:repeat(2,1fr)">
+    <div class="grid gap-6 fade-up kenapa-grid">
 
       <div style="background:#ffffff; border:1.5px solid #e2e8f0; border-radius:16px; padding:32px; transition:border-color .25s, box-shadow .25s;" onmouseover="this.style.borderColor='#b8d4d2';this.style.boxShadow='0 8px 32px rgba(41,116,111,.1)'" onmouseout="this.style.borderColor='#e2e8f0';this.style.boxShadow='none'">
         <div style="font-size:24px; margin-bottom:16px; color:#29746F;"><i class="fa-solid fa-bullseye"></i></div>
@@ -1365,7 +1376,7 @@
 
         <div class="benefit-card">
           <div class="benefit-icon">
-            <i class="fa-solid fa-laptop-code" style="font-size:22px; color:#0F766E;"></i>
+            <i class="fa-solid fa-laptop-code" style="font-size:22px; color:#0d5c55;"></i>
           </div>
           <div class="benefit-title">Praktik di tiap sesi</div>
           <p class="benefit-desc">Tidak ada sesi teori doang. Setiap ketemu, kamu langsung build sesuatu yang nyata dan bisa dibuka di browser.</p>
@@ -1373,7 +1384,7 @@
 
         <div class="benefit-card">
           <div class="benefit-icon">
-            <i class="fa-solid fa-comments" style="font-size:22px; color:#0F766E;"></i>
+            <i class="fa-solid fa-comments" style="font-size:22px; color:#0d5c55;"></i>
           </div>
           <div class="benefit-title">Tanya mentor langsung</div>
           <p class="benefit-desc">Pas stuck, tanya di sesi live. Tidak perlu nunggu email dibalas berhari-hari — langsung dapat jawaban.</p>
@@ -1381,7 +1392,7 @@
 
         <div class="benefit-card">
           <div class="benefit-icon">
-            <i class="fa-solid fa-users" style="font-size:22px; color:#0F766E;"></i>
+            <i class="fa-solid fa-users" style="font-size:22px; color:#0d5c55;"></i>
           </div>
           <div class="benefit-title">Grup peserta aktif</div>
           <p class="benefit-desc">Diskusi, sharing progress, dan saling review project bareng peserta lain yang punya tujuan yang sama.</p>
@@ -1389,7 +1400,7 @@
 
         <div class="benefit-card">
           <div class="benefit-icon">
-            <i class="fa-solid fa-circle-play" style="font-size:22px; color:#0F766E;"></i>
+            <i class="fa-solid fa-circle-play" style="font-size:22px; color:#0d5c55;"></i>
           </div>
           <div class="benefit-title">Rekaman selamanya</div>
           <p class="benefit-desc">Semua sesi direkam dan bisa ditonton ulang kapan saja. Tidak ada yang ketinggalan walau tidak hadir live.</p>
@@ -1397,7 +1408,7 @@
 
         <div class="benefit-card">
           <div class="benefit-icon">
-            <i class="fa-solid fa-file-lines" style="font-size:22px; color:#0F766E;"></i>
+            <i class="fa-solid fa-file-lines" style="font-size:22px; color:#0d5c55;"></i>
           </div>
           <div class="benefit-title">Koleksi prompt template</div>
           <p class="benefit-desc">Prompt siap pakai yang sudah terbukti efektif di kelas-kelas sebelumnya. Langsung pakai, tidak perlu mulai dari nol.</p>
@@ -1405,7 +1416,7 @@
 
         <div class="benefit-card">
           <div class="benefit-icon">
-            <i class="fa-solid fa-award" style="font-size:22px; color:#0F766E;"></i>
+            <i class="fa-solid fa-award" style="font-size:22px; color:#0d5c55;"></i>
           </div>
           <div class="benefit-title">Sertifikat penyelesaian program</div>
           <p class="benefit-desc">Bukti nyata bahwa kamu sudah membangun aplikasi dari nol. Bisa ditambahkan ke portfolio atau LinkedIn.</p>
@@ -1421,7 +1432,7 @@
 
         <div class="benefit-card bonus">
           <div class="benefit-icon">
-            <i class="fa-solid fa-globe" style="font-size:22px; color:#0F766E;"></i>
+            <i class="fa-solid fa-globe" style="font-size:22px; color:#0d5c55;"></i>
           </div>
           <div class="benefit-title">Domain gratis 1 tahun</div>
           <p class="benefit-desc">Dari JagoanHosting. Projectmu punya alamat yang bisa dibagikan ke siapa saja sejak sesi pertama selesai.</p>
@@ -1429,7 +1440,7 @@
 
         <div class="benefit-card bonus">
           <div class="benefit-icon">
-            <i class="fa-solid fa-tag" style="font-size:22px; color:#0F766E;"></i>
+            <i class="fa-solid fa-tag" style="font-size:22px; color:#0d5c55;"></i>
           </div>
           <div class="benefit-title">Kupon eksklusif JagoanHosting</div>
           <p class="benefit-desc">Diskon khusus peserta bootcamp untuk hosting, domain, dan layanan lain yang kamu butuhkan ke depannya.</p>
@@ -1437,7 +1448,7 @@
 
         <div class="benefit-card bonus">
           <div class="benefit-icon">
-            <i class="fa-solid fa-server" style="font-size:22px; color:#0F766E;"></i>
+            <i class="fa-solid fa-server" style="font-size:22px; color:#0d5c55;"></i>
           </div>
           <div class="benefit-title">Hosting gratis 3 bulan</div>
           <p class="benefit-desc">Untuk 50 pendaftar pertama. Aplikasimu langsung tayang tanpa biaya sewa di awal. Dari JagoanHosting.</p>
@@ -1445,7 +1456,7 @@
 
         <div class="benefit-card bonus">
           <div class="benefit-icon">
-            <i class="fa-solid fa-bolt" style="font-size:22px; color:#0F766E;"></i>
+            <i class="fa-solid fa-bolt" style="font-size:22px; color:#0d5c55;"></i>
           </div>
           <div class="benefit-title">VPS gratis 1 bulan</div>
           <p class="benefit-desc">Project terbaik mendapat VPS dari JagoanHosting. Performa lebih stabil saat aplikasimu mulai dipakai banyak orang.</p>
@@ -1453,15 +1464,15 @@
 
         <div class="benefit-card bonus">
           <div class="benefit-icon">
-            <i class="fa-solid fa-credit-card" style="font-size:22px; color:#0F766E;"></i>
+            <i class="fa-solid fa-credit-card" style="font-size:22px; color:#0d5c55;"></i>
           </div>
           <div class="benefit-title">Paket Business Mayar 1 bulan</div>
           <p class="benefit-desc">Semua peserta dapat akses selama belajar, termasuk fitur pembayaran online yang dipraktikkan langsung di Tahap 2.</p>
         </div>
 
-        <div class="benefit-card bonus" style="border-color:#29746F; background:linear-gradient(135deg, #f0faf9, #e8f7f5);">
-          <div class="benefit-icon" style="background:#d4ebe9; border-color:#a8d5cf;">
-            <i class="fa-solid fa-trophy" style="font-size:22px; color:#0F766E;"></i>
+        <div class="benefit-card bonus">
+          <div class="benefit-icon">
+            <i class="fa-solid fa-trophy" style="font-size:22px; color:#0d5c55;"></i>
           </div>
           <div class="benefit-title">Hadiah karya terbaik</div>
           <p class="benefit-desc">Karya terbaik showcase akhir mendapat Paket Business Mayar 1 tahun dan merchandise eksklusif CODEPOLITAN.</p>
