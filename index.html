@@ -474,7 +474,7 @@
 
     /* Stats strip */
     .stats-strip { background: #ffffff; border-top: 1px solid #e2e8f0; border-bottom: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,.06); }
-    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); }
+    .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); }
     @media (max-width:640px) { .stats-grid { grid-template-columns: repeat(2,1fr); } }
     .stat-item { text-align: center; padding: 36px 20px; border-right: 1px solid #e2e8f0; }
     .stat-item:last-child { border-right: none; }
@@ -548,7 +548,7 @@
     @media (max-width:540px)  { .karya-grid-9 { grid-template-columns: 1fr; } }
     .karya-card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,.07); transition: transform .25s, box-shadow .25s; }
     .karya-card:hover { transform: translateY(-5px); box-shadow: 0 20px 56px rgba(0,0,0,.13); }
-    .karya-card-img { position: relative; padding-top: 52.5%; overflow: hidden; }
+    .karya-card-img { position: relative; padding-top: 75%; overflow: hidden; }
     .karya-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s ease; }
     .karya-card:hover .karya-card-img img { transform: scale(1.05); }
     .karya-card-body { padding: 16px 20px; }
@@ -770,10 +770,6 @@
         <div class="stat-label">Alumni yang sudah lulus</div>
       </div>
       <div class="stat-item">
-        <div class="stat-num">100+</div>
-        <div class="stat-label">Karya online dari peserta</div>
-      </div>
-      <div class="stat-item">
         <div class="stat-num">4</div>
         <div class="stat-label">Batch berhasil diselesaikan</div>
       </div>
@@ -944,115 +940,124 @@
     <div class="text-center fade-up" style="max-width:680px; margin:0 auto 56px;">
       <div class="section-accent" style="margin:0 auto 20px;"></div>
       <div style="font-size:12px; font-weight:700; color:#0F766E; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">KARYA ALUMNI</div>
-      <h2 class="font-heading font-bold" style="font-size:36px; color:#0d2a2a; line-height:1.22; margin:0 0 16px;">100+ karya dari alumni yang mulai tanpa latar belakang IT</h2>
-      <p style="font-size:16px; color:#3D4F50; line-height:1.75;">Setiap karya dibuat dari nol selama kelas berlangsung. Sebagian sudah online dan bisa dibuka sekarang.</p>
+      <h2 class="font-heading font-bold" style="font-size:36px; color:#0d2a2a; line-height:1.22; margin:0 0 16px;">Karya nyata dari alumni yang mulai tanpa latar belakang IT</h2>
+      <p style="font-size:16px; color:#3D4F50; line-height:1.75;">Setiap karya dibuat dari nol selama kelas berlangsung, dan sudah bisa dibuka secara online sekarang.</p>
     </div>
 
     <div class="karya-grid-9 fade-up">
 
-      <div class="karya-card">
-        <div class="karya-card-img"><img src="assets/images/karya-1.webp" alt="cumabiji.com" loading="lazy"></div>
+      <!-- Batin Pulih — Batch 2 -->
+      <a href="https://www.batinpulih.id/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
+        <div class="karya-card-img"><img src="assets/images/karya/batinpulih.png" alt="Batin Pulih" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-            <span style="font-weight:700;font-size:14px;color:#13262B;">cumabiji.com</span>
-            <span style="font-size:10px;font-weight:700;background:#ede9fe;color:#7c3aed;padding:3px 9px;border-radius:20px;">Tahap 2</span>
+            <span style="font-weight:700;font-size:14px;color:#13262B;">Batin Pulih</span>
+            <span style="font-size:10px;font-weight:700;background:#e8f4ff;color:#0e74bd;padding:3px 9px;border-radius:20px;">Batch 2</span>
           </div>
-          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Dedy Swandry</strong> · Karyawan Instansi</p>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Aldi Wonk Aksan</strong> · batinpulih.id</p>
         </div>
-      </div>
+      </a>
 
-      <div class="karya-card">
-        <div class="karya-card-img"><img src="assets/images/karya-2.webp" alt="scriptflow" loading="lazy"></div>
+      <!-- Cuma Biji — Batch 1 -->
+      <a href="https://www.cumabiji.web.id/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
+        <div class="karya-card-img"><img src="assets/images/karya/cumabiji.webp" alt="Cuma Biji" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-            <span style="font-weight:700;font-size:14px;color:#13262B;">scriptflow</span>
-            <span style="font-size:10px;font-weight:700;background:#ede9fe;color:#7c3aed;padding:3px 9px;border-radius:20px;">Tahap 2</span>
+            <span style="font-weight:700;font-size:14px;color:#13262B;">Cuma Biji</span>
+            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Batch 1</span>
           </div>
-          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Rifky Nurfauzi</strong> · Freelancer</p>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Dedy Swandry</strong> · cumabiji.web.id</p>
         </div>
-      </div>
+      </a>
 
-      <div class="karya-card">
-        <div class="karya-card-img"><img src="assets/images/karya-3.webp" alt="bekasigo" loading="lazy"></div>
+      <!-- BekasiGo — Batch 1 -->
+      <a href="https://bekasigo.localcreativelabs.id/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
+        <div class="karya-card-img"><img src="assets/images/karya/bekasigo.png" alt="BekasiGo" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-            <span style="font-weight:700;font-size:14px;color:#13262B;">bekasigo</span>
-            <span style="font-size:10px;font-weight:700;background:#ede9fe;color:#7c3aed;padding:3px 9px;border-radius:20px;">Tahap 2</span>
+            <span style="font-weight:700;font-size:14px;color:#13262B;">BekasiGo</span>
+            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Batch 1</span>
           </div>
-          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Yustinus Pulung</strong> · Pengusaha</p>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Yustinus Pulung Wismantyoko</strong> · bekasigo</p>
         </div>
-      </div>
+      </a>
 
-      <div class="karya-card">
-        <div class="karya-card-img"><img src="assets/images/karya-1.webp" alt="Rasanta" loading="lazy"></div>
+      <!-- Rasanta — Batch 1 -->
+      <a href="https://rasanta.app/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
+        <div class="karya-card-img"><img src="assets/images/karya/rasanta.webp" alt="Rasanta" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
             <span style="font-weight:700;font-size:14px;color:#13262B;">Rasanta</span>
-            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Tahap 1</span>
+            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Batch 1</span>
           </div>
-          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Farida Hanum</strong> · Ibu Rumah Tangga</p>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Riza Robbi Sugarda</strong> · rasanta.app</p>
         </div>
-      </div>
+      </a>
 
-      <div class="karya-card">
-        <div class="karya-card-img"><img src="assets/images/karya-2.webp" alt="Invitaku" loading="lazy"></div>
+      <!-- NeyQo — Batch 3 -->
+      <a href="https://www.neyqo.my.id/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
+        <div class="karya-card-img"><img src="assets/images/karya/neyqo.png" alt="NeyQo" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-            <span style="font-weight:700;font-size:14px;color:#13262B;">Invitaku</span>
-            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Tahap 1</span>
+            <span style="font-weight:700;font-size:14px;color:#13262B;">NeyQo</span>
+            <span style="font-size:10px;font-weight:700;background:#ede9fe;color:#7c3aed;padding:3px 9px;border-radius:20px;">Batch 3</span>
           </div>
-          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Sari Dewi</strong> · Guru SD</p>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Hillary Homer</strong> · neyqo.my.id</p>
         </div>
-      </div>
+      </a>
 
-      <div class="karya-card">
-        <div class="karya-card-img"><img src="assets/images/karya-3.webp" alt="Zean House" loading="lazy"></div>
+      <!-- WUMY — Batch 3 -->
+      <a href="https://www.wumy.my.id/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
+        <div class="karya-card-img"><img src="assets/images/karya/wumy.png" alt="WUMY" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-            <span style="font-weight:700;font-size:14px;color:#13262B;">Zean House</span>
-            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Tahap 1</span>
+            <span style="font-weight:700;font-size:14px;color:#13262B;">WUMY</span>
+            <span style="font-size:10px;font-weight:700;background:#ede9fe;color:#7c3aed;padding:3px 9px;border-radius:20px;">Batch 3</span>
           </div>
-          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Rina Sulistiani</strong> · Staf Instansi</p>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Rahmat Tomy</strong> · wumy.my.id</p>
         </div>
-      </div>
+      </a>
 
-      <div class="karya-card">
-        <div class="karya-card-img"><img src="assets/images/karya-1.webp" alt="Jelajah Nusantara" loading="lazy"></div>
+      <!-- ModulQ — Batch 3 -->
+      <a href="https://modulq.my.id/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
+        <div class="karya-card-img"><img src="assets/images/karya/modulq.webp" alt="ModulQ" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-            <span style="font-weight:700;font-size:14px;color:#13262B;">Jelajah Nusantara</span>
-            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Tahap 1</span>
+            <span style="font-weight:700;font-size:14px;color:#13262B;">ModulQ</span>
+            <span style="font-size:10px;font-weight:700;background:#ede9fe;color:#7c3aed;padding:3px 9px;border-radius:20px;">Batch 3</span>
           </div>
-          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">[TBD: Nama]</strong> · [TBD: Profesi]</p>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Rudi Syahripudin</strong> · modulq.my.id</p>
         </div>
-      </div>
+      </a>
 
-      <div class="karya-card">
-        <div class="karya-card-img"><img src="assets/images/karya-2.webp" alt="Dapur Mama Sari" loading="lazy"></div>
+      <!-- Jejak — Batch 2 -->
+      <a href="https://jejak-puncak.haloafan.com/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
+        <div class="karya-card-img"><img src="assets/images/karya/jejak.webp" alt="Jejak" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-            <span style="font-weight:700;font-size:14px;color:#13262B;">Dapur Mama Sari</span>
-            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Tahap 1</span>
+            <span style="font-weight:700;font-size:14px;color:#13262B;">Jejak</span>
+            <span style="font-size:10px;font-weight:700;background:#e8f4ff;color:#0e74bd;padding:3px 9px;border-radius:20px;">Batch 2</span>
           </div>
-          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">[TBD: Nama]</strong> · [TBD: Profesi]</p>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Ahmad Afan Affaidin</strong> · jejak-puncak</p>
         </div>
-      </div>
+      </a>
 
-      <div class="karya-card">
-        <div class="karya-card-img"><img src="assets/images/karya-3.webp" alt="Wisata Impian" loading="lazy"></div>
+      <!-- Serpee — Batch 4 -->
+      <a href="https://serpee.net/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
+        <div class="karya-card-img"><img src="assets/images/karya/serpee.png" alt="Serpee" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
-            <span style="font-weight:700;font-size:14px;color:#13262B;">Wisata Impian</span>
-            <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;">Tahap 1</span>
+            <span style="font-weight:700;font-size:14px;color:#13262B;">Serpee</span>
+            <span style="font-size:10px;font-weight:700;background:#fef3c7;color:#b45309;padding:3px 9px;border-radius:20px;">Batch 4</span>
           </div>
-          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">[TBD: Nama]</strong> · [TBD: Profesi]</p>
+          <p style="font-size:12px;color:#9aacac;margin:0;"><strong style="color:#29746F">Vulla</strong> · serpee.net</p>
         </div>
-      </div>
+      </a>
 
     </div>
 
     <div class="text-center fade-up" style="margin-top:48px">
-      <a href="https://codepolitan.com/p/page-vibecoding-showcase" target="_blank" rel="noopener" style="font-size:15px; color:#0F766E; font-weight:600; text-decoration:underline; text-underline-offset:3px;">Lihat semua 100+ karya alumni ↗</a>
+      <a href="https://www.codepolitan.com/p/page-vibecoding-showcase" target="_blank" rel="noopener" style="font-size:15px; color:#0F766E; font-weight:600; text-decoration:underline; text-underline-offset:3px;">Lihat semua karya alumni ↗</a>
       <div style="margin-top:24px">
         <a href="#harga" class="btn-primary">Pilih Paket Batch 5</a>
       </div>
