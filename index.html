@@ -553,6 +553,17 @@
     .karya-card:hover .karya-card-img img { transform: scale(1.05); }
     .karya-card-body { padding: 16px 20px; }
 
+    /* Studi Kasus per Batch */
+    .studi-kasus-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
+    @media (max-width:900px) { .studi-kasus-grid { grid-template-columns: repeat(2,1fr); } }
+    @media (max-width:540px)  { .studi-kasus-grid { grid-template-columns: 1fr 1fr; gap:10px; } }
+    .studi-card { border-radius: 12px; overflow: hidden; border: 1px solid #dde8e7; background: #fff; transition: transform .22s, box-shadow .22s; text-decoration: none; display: block; }
+    .studi-card:hover { transform: translateY(-4px); box-shadow: 0 12px 36px rgba(0,0,0,.10); }
+    .studi-card-img { position: relative; padding-top: 75%; overflow: hidden; }
+    .studi-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top center; transition: transform .35s ease; }
+    .studi-card:hover .studi-card-img img { transform: scale(1.06); }
+    .studi-card-body { padding: 10px 14px 12px; }
+
     /* Testimoni stars */
     .testi-stars { color: #f59e0b; font-size: 13px; letter-spacing: 1px; margin-bottom: 14px; }
 
@@ -711,17 +722,20 @@
                 <span class="browser-dot" style="background:#ffbd2e"></span>
                 <span class="browser-dot" style="background:#27c93f"></span>
               </div>
-              <div class="browser-bar" id="sliderUrl">jelajahnusantara.com</div>
+              <div class="browser-bar" id="sliderUrl">rasanta.app</div>
             </div>
             <div class="browser-viewport" aria-live="polite">
-              <div class="browser-slide active" data-url="jelajahnusantara.com">
-                <img src="assets/images/karya-1.webp" alt="Jelajah Nusantara — web karya peserta" loading="lazy">
+              <div class="browser-slide active" data-url="rasanta.app">
+                <img src="assets/images/karya/rasanta.webp" alt="Rasanta — web karya peserta" loading="lazy">
               </div>
-              <div class="browser-slide" data-url="dapurmama.com">
-                <img src="assets/images/karya-2.webp" alt="Dapur Mama Sari — web karya peserta" loading="lazy">
+              <div class="browser-slide" data-url="neyqo.my.id">
+                <img src="assets/images/karya/neyqo.webp" alt="NeyQo — web karya peserta" loading="lazy">
               </div>
-              <div class="browser-slide" data-url="wisataimpian.com">
-                <img src="assets/images/karya-3.webp" alt="Wisata Impian — web karya peserta" loading="lazy">
+              <div class="browser-slide" data-url="bekasigo.localcreativelabs.id">
+                <img src="assets/images/karya/bekasigo.webp" alt="BekasiGo — web karya peserta" loading="lazy">
+              </div>
+              <div class="browser-slide" data-url="batinpulih.id">
+                <img src="assets/images/karya/batinpulih.webp" alt="Batin Pulih — web karya peserta" loading="lazy">
               </div>
             </div>
           </div>
@@ -730,16 +744,20 @@
           <div class="mt-5">
             <div class="caption-wrap">
               <div class="caption-card active">
-                <p class="font-heading font-semibold text-[15px] mb-1" style="color:#1a2a2a">Jelajah Nusantara</p>
-                <p class="text-[13px]" style="color:#5a6a6a">Dibuat oleh <strong style="color:#007a68; font-weight:600">Farida Hanum</strong>, Ibu Rumah Tangga · Bogor</p>
+                <p class="font-heading font-semibold text-[15px] mb-1" style="color:#1a2a2a">Rasanta</p>
+                <p class="text-[13px]" style="color:#5a6a6a">Dibuat oleh <strong style="color:#007a68; font-weight:600">Riza Robbi Sugarda</strong>, Pemilik Restoran</p>
               </div>
               <div class="caption-card">
-                <p class="font-heading font-semibold text-[15px] mb-1" style="color:#1a2a2a">Dapur Mama Sari</p>
-                <p class="text-[13px]" style="color:#5a6a6a">Dibuat oleh <strong style="color:#007a68; font-weight:600">Sari Dewi</strong>, Guru SD · Yogyakarta</p>
+                <p class="font-heading font-semibold text-[15px] mb-1" style="color:#1a2a2a">NeyQo</p>
+                <p class="text-[13px]" style="color:#5a6a6a">Dibuat oleh <strong style="color:#007a68; font-weight:600">Hillary Homer</strong>, Digital Marketer</p>
               </div>
               <div class="caption-card">
-                <p class="font-heading font-semibold text-[15px] mb-1" style="color:#1a2a2a">Wisata Impian</p>
-                <p class="text-[13px]" style="color:#5a6a6a">Dibuat oleh <strong style="color:#007a68; font-weight:600">Rina Sulistiani</strong>, Staf Instansi · Bandung</p>
+                <p class="font-heading font-semibold text-[15px] mb-1" style="color:#1a2a2a">BekasiGo</p>
+                <p class="text-[13px]" style="color:#5a6a6a">Dibuat oleh <strong style="color:#007a68; font-weight:600">Yustinus Pulung Wismantyoko</strong>, Pengusaha</p>
+              </div>
+              <div class="caption-card">
+                <p class="font-heading font-semibold text-[15px] mb-1" style="color:#1a2a2a">Batin Pulih</p>
+                <p class="text-[13px]" style="color:#5a6a6a">Dibuat oleh <strong style="color:#007a68; font-weight:600">Aldi Wonk Aksan</strong>, Psikolog</p>
               </div>
             </div>
           </div>
@@ -750,6 +768,7 @@
               <button class="slider-dot active" data-idx="0" aria-label="Slide 1" role="tab"></button>
               <button class="slider-dot" data-idx="1" aria-label="Slide 2" role="tab"></button>
               <button class="slider-dot" data-idx="2" aria-label="Slide 3" role="tab"></button>
+              <button class="slider-dot" data-idx="3" aria-label="Slide 4" role="tab"></button>
             </div>
           </div>
 
@@ -931,6 +950,74 @@
         <a href="https://mayar.id" target="_blank" rel="noopener" aria-label="Mayar"><img src="assets/images/logo-mayar.png" alt="Mayar"></a>
       </div>
     </div>
+
+    <!-- Studi Kasus per Batch -->
+    <div class="fade-up" style="margin-top:64px; padding-top:48px; border-top:1px solid #e8eded;">
+      <div class="text-center" style="margin-bottom:32px;">
+        <div style="font-size:11px; font-weight:700; color:#0F766E; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:12px;">STUDI KASUS PER BATCH</div>
+        <h3 class="font-heading" style="font-size:24px; font-weight:700; color:#1a2a2a; margin:0 0 10px; line-height:1.3;">Ini yang dibangun peserta selama kelas berlangsung</h3>
+        <p style="font-size:14px; color:#6b7a7a; line-height:1.65; max-width:520px; margin:0 auto;">Setiap batch punya studi kasus yang berbeda. Peserta membangun proyek nyata dari sesi pertama sampai terakhir.</p>
+      </div>
+      <div class="studi-kasus-grid">
+
+        <!-- Batch 1 -->
+        <a href="https://www.jerseyaa.com/" target="_blank" rel="noopener" class="studi-card">
+          <div class="studi-card-img">
+            <img src="assets/images/studi-kasus/batch1-jerseyaa.webp" alt="AA Jersey — studi kasus Batch 1" loading="lazy">
+          </div>
+          <div class="studi-card-body">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px;">
+              <span style="font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:2px 8px;border-radius:20px;white-space:nowrap;">Batch 1</span>
+              <span style="font-size:11px;font-weight:600;color:#13262B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">AA Jersey</span>
+            </div>
+            <p style="font-size:11px;color:#9aacac;margin:0;line-height:1.4;">Toko jersey olahraga online</p>
+          </div>
+        </a>
+
+        <!-- Batch 2 -->
+        <a href="https://www.codemovie.web.id/" target="_blank" rel="noopener" class="studi-card">
+          <div class="studi-card-img">
+            <img src="assets/images/studi-kasus/batch2-codemovie.webp" alt="CodeMovie — studi kasus Batch 2" loading="lazy">
+          </div>
+          <div class="studi-card-body">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px;">
+              <span style="font-size:10px;font-weight:700;background:#e8f4ff;color:#0e74bd;padding:2px 8px;border-radius:20px;white-space:nowrap;">Batch 2</span>
+              <span style="font-size:11px;font-weight:600;color:#13262B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">CodeMovie</span>
+            </div>
+            <p style="font-size:11px;color:#9aacac;margin:0;line-height:1.4;">Platform katalog & rekomendasi film AI</p>
+          </div>
+        </a>
+
+        <!-- Batch 3 -->
+        <a href="https://www.bagiq.my.id/" target="_blank" rel="noopener" class="studi-card">
+          <div class="studi-card-img">
+            <img src="assets/images/studi-kasus/batch3-bagiq.webp" alt="BagiQ — studi kasus Batch 3" loading="lazy">
+          </div>
+          <div class="studi-card-body">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px;">
+              <span style="font-size:10px;font-weight:700;background:#ede9fe;color:#7c3aed;padding:2px 8px;border-radius:20px;white-space:nowrap;">Batch 3</span>
+              <span style="font-size:11px;font-weight:600;color:#13262B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">BagiQ</span>
+            </div>
+            <p style="font-size:11px;color:#9aacac;margin:0;line-height:1.4;">Aplikasi split bill dengan scan struk AI</p>
+          </div>
+        </a>
+
+        <!-- Batch 4 -->
+        <a href="https://www.urbanstore.my.id/" target="_blank" rel="noopener" class="studi-card">
+          <div class="studi-card-img">
+            <img src="assets/images/studi-kasus/batch4-urbanstore.webp" alt="UrbanStore — studi kasus Batch 4" loading="lazy">
+          </div>
+          <div class="studi-card-body">
+            <div style="display:flex;align-items:center;gap:7px;margin-bottom:5px;">
+              <span style="font-size:10px;font-weight:700;background:#fef3c7;color:#b45309;padding:2px 8px;border-radius:20px;white-space:nowrap;">Batch 4</span>
+              <span style="font-size:11px;font-weight:600;color:#13262B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">UrbanStore</span>
+            </div>
+            <p style="font-size:11px;color:#9aacac;margin:0;line-height:1.4;">Toko fashion online dengan UI modern</p>
+          </div>
+        </a>
+
+      </div>
+    </div>
   </div>
 </section>
 
@@ -948,7 +1035,7 @@
 
       <!-- Batin Pulih — Batch 2 -->
       <a href="https://www.batinpulih.id/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
-        <div class="karya-card-img"><img src="assets/images/karya/batinpulih.png" alt="Batin Pulih" loading="lazy"></div>
+        <div class="karya-card-img"><img src="assets/images/karya/batinpulih.webp" alt="Batin Pulih" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
             <span style="font-weight:700;font-size:14px;color:#13262B;">Batin Pulih</span>
@@ -972,7 +1059,7 @@
 
       <!-- BekasiGo — Batch 1 -->
       <a href="https://bekasigo.localcreativelabs.id/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
-        <div class="karya-card-img"><img src="assets/images/karya/bekasigo.png" alt="BekasiGo" loading="lazy"></div>
+        <div class="karya-card-img"><img src="assets/images/karya/bekasigo.webp" alt="BekasiGo" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
             <span style="font-weight:700;font-size:14px;color:#13262B;">BekasiGo</span>
@@ -996,7 +1083,7 @@
 
       <!-- NeyQo — Batch 3 -->
       <a href="https://www.neyqo.my.id/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
-        <div class="karya-card-img"><img src="assets/images/karya/neyqo.png" alt="NeyQo" loading="lazy"></div>
+        <div class="karya-card-img"><img src="assets/images/karya/neyqo.webp" alt="NeyQo" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
             <span style="font-weight:700;font-size:14px;color:#13262B;">NeyQo</span>
@@ -1008,7 +1095,7 @@
 
       <!-- WUMY — Batch 3 -->
       <a href="https://www.wumy.my.id/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
-        <div class="karya-card-img"><img src="assets/images/karya/wumy.png" alt="WUMY" loading="lazy"></div>
+        <div class="karya-card-img"><img src="assets/images/karya/wumy.webp" alt="WUMY" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
             <span style="font-weight:700;font-size:14px;color:#13262B;">WUMY</span>
@@ -1044,7 +1131,7 @@
 
       <!-- Serpee — Batch 4 -->
       <a href="https://serpee.net/" target="_blank" rel="noopener" class="karya-card" style="text-decoration:none;">
-        <div class="karya-card-img"><img src="assets/images/karya/serpee.png" alt="Serpee" loading="lazy"></div>
+        <div class="karya-card-img"><img src="assets/images/karya/serpee.webp" alt="Serpee" loading="lazy"></div>
         <div class="karya-card-body">
           <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:6px;">
             <span style="font-weight:700;font-size:14px;color:#13262B;">Serpee</span>
