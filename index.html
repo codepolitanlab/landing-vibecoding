@@ -3,18 +3,19 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>Vibe Coding Basic – Online Bootcamp</title>
   <meta name="description" content="Bootcamp coding online live 4 sesi. Dari ide sampai aplikasimu online dalam 2 minggu, walaupun belum pernah menulis kode.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://codepolitan.com/bootcamp/vibe-coding-basic">
   <meta property="og:title" content="Vibe Coding Basic Bootcamp: Belajar Web Development dari Nol hingga Portfolio Online">
-  <meta property="og:description" content="Bootcamp online dengan live Zoom bersama mentor. Kurikulum terstruktur, jadwal tetap, dan setiap tahap ditutup dengan karya nyata. Batch 5 mulai 22 Desember 2026.">
+  <meta property="og:description" content="Bootcamp online dengan live Zoom bersama mentor. Kurikulum terstruktur, jadwal tetap, dan setiap tahap ditutup dengan karya nyata. Batch 5 mulai Januari 2027.">
   <meta property="og:image" content="https://codepolitan.com/bootcamp/vibe-coding-basic/og.jpg">
   <meta property="og:locale" content="id_ID">
   <meta property="og:site_name" content="Codepolitan">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Vibe Coding Basic Bootcamp: Belajar Web Development dari Nol">
-  <meta name="twitter:description" content="Bootcamp live Zoom, kurikulum terstruktur, mentor aktif. Batch 5 mulai 22 Desember 2026.">
+  <meta name="twitter:description" content="Bootcamp live Zoom, kurikulum terstruktur, mentor aktif. Batch 5 mulai Januari 2027.">
   <meta name="twitter:image" content="https://codepolitan.com/bootcamp/vibe-coding-basic/og.jpg">
   <link rel="canonical" href="https://codepolitan.com/bootcamp/vibe-coding-basic">
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -434,7 +435,8 @@
     @media (max-width: 768px) { .batch-row { grid-template-columns: 1fr 1fr; gap: 12px; } }
     @media (max-width: 480px) { .batch-row { grid-template-columns: 1fr; padding: 16px 20px; } }
     /* Tool logos */
-    .tool-logo-wrap { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 32px 40px; }
+    .tool-logo-wrap { display: grid; grid-template-columns: repeat(4, 1fr); justify-items: center; align-items: center; gap: 32px 40px; }
+    @media (max-width: 640px) { .tool-logo-wrap { grid-template-columns: repeat(2, 1fr); } }
     .tool-logo-wrap a { opacity: .75; transition: opacity .2s; display: flex; align-items: center; }
     .tool-logo-wrap a:hover { opacity: 1; }
     .tool-logo-wrap img { height: 32px; width: auto; display: block; filter: grayscale(20%); }
@@ -479,7 +481,7 @@
     .kenapa-card { position: relative; background: linear-gradient(135deg, #1a6b65 0%, #29746F 40%, #3d9e97 100%); border-radius: 16px; padding: 32px; overflow: hidden; transition: transform .25s, box-shadow .25s; }
     .kenapa-card:hover { transform: translateY(-4px); box-shadow: 0 16px 40px rgba(29,116,111,.35); }
     .kenapa-check-icon { position: absolute; top: 20px; right: 22px; font-size: 28px; color: rgba(255,255,255,.18); }
-    .stats-grid { display: grid; grid-template-columns: repeat(3,1fr); }
+    .stats-grid { display: grid; grid-template-columns: repeat(4,1fr); }
     @media (max-width:640px) { .stats-grid { grid-template-columns: repeat(2,1fr); } }
     .stat-item { text-align: center; padding: 36px 20px; border-right: 1px solid #e2e8f0; }
     .stat-item:last-child { border-right: none; }
@@ -558,6 +560,16 @@
     .karya-card:hover .karya-card-img img { transform: scale(1.05); }
     .karya-card-body { padding: 16px 20px; }
 
+    dialog.karya-modal { border: 0; border-radius: 20px; padding: 0; max-width: 680px; width: calc(100% - 32px); max-height: calc(100vh - 48px); overflow: auto; box-shadow: 0 24px 80px rgba(0,0,0,.25); }
+    dialog.karya-modal::backdrop { background: rgba(8, 24, 24, .55); }
+    .karya-modal-img { width: 100%; max-height: 340px; object-fit: cover; object-position: top; display: block; background: #e8f0ef; }
+    .karya-modal-body { padding: 24px 28px 28px; }
+    .karya-modal-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: #13262B; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+    .karya-modal-close:hover { background: #fff; }
+    .karya-modal-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #13262B; margin: 10px 0 8px; padding-right: 36px; }
+    .karya-modal-meta { font-size: 13px; color: #6b7a7a; margin: 0 0 20px; }
+    .karya-modal-meta strong { color: #29746F; }
+
     /* Studi Kasus per Batch */
     .studi-kasus-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 16px; }
     @media (max-width:900px) { .studi-kasus-grid { grid-template-columns: repeat(2,1fr); } }
@@ -571,6 +583,20 @@
 
     /* Testimoni stars */
     .testi-stars { color: #f59e0b; font-size: 13px; letter-spacing: 1px; margin-bottom: 14px; }
+    .testi-video-card { background:#F4F9F8; border-radius:16px; overflow:hidden; border:1px solid #dde8e7; display:flex; flex-direction:column; }
+    .testi-video-frame { position:relative; padding-top:56.25%; background:#000; }
+    .testi-video-frame a { position:absolute; inset:0; display:block; }
+    .testi-video-frame iframe { position:absolute; inset:0; width:100%; height:100%; border:0; }
+    .testi-video-frame img { width:100%; height:100%; object-fit:cover; display:block; }
+    .testi-play { position:absolute; top:50%; left:50%; transform:translate(-50%,-50%); width:60px; height:60px; border-radius:50%; background:rgba(19,38,43,.85); color:#fff; font-size:22px; display:flex; align-items:center; justify-content:center; transition:background .2s, transform .2s; }
+    .testi-video-frame a:hover .testi-play { background:#0F766E; transform:translate(-50%,-50%) scale(1.08); }
+    .testi-video-meta { padding:16px 20px; display:flex; align-items:center; justify-content:space-between; gap:12px; }
+    .testi-avatar { width:40px; height:40px; border-radius:50%; background:linear-gradient(135deg,#1FBBA6,#17d4b8); color:#fff; font-weight:700; font-size:13px; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+    .testi-text-card { background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7; display:flex; flex-direction:column; }
+    .testi-quote { font-size:14px; color:#3D4F50; line-height:1.72; font-style:italic; margin:0 0 10px; white-space:pre-line; }
+    .testi-quote.clamped { display:-webkit-box; -webkit-line-clamp:5; -webkit-box-orient:vertical; overflow:hidden; }
+    .testi-more { background:none; border:0; color:#0F766E; font-weight:600; font-size:13px; cursor:pointer; padding:0; margin:0 0 16px; align-self:flex-start; }
+    .testi-more:hover { text-decoration:underline; }
 
     /* Dot-grid background for light sections */
     .dot-bg {
@@ -618,6 +644,32 @@
     }
   }
   </script>
+
+  <!-- Google Tag -->
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-N659MBHT"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+  </script>
+
+  <!-- Meta Pixel Code -->
+  <script>
+  !function(f,b,e,v,n,t,s)
+  {if(f.fbq)return;n=f.fbq=function(){n.callMethod?
+  n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+  if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';
+  n.queue=[];t=b.createElement(e);t.async=!0;
+  t.src=v;s=b.getElementsByTagName(e)[0];
+  s.parentNode.insertBefore(t,s)}(window, document,'script',
+  'https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', '1503413314575719');
+  fbq('track', 'PageView');
+  </script>
+  <noscript><img height="1" width="1" style="display:none"
+  src="https://www.facebook.com/tr?id=1503413314575719&ev=PageView&noscript=1"
+  /></noscript>
+  <!-- End Meta Pixel Code -->
 </head>
 
 <body>
@@ -698,7 +750,7 @@
           <a href="#harga" class="btn-primary">Ambil Kursi Batch 5 Sekarang</a>
           <a href="#testimoni" class="btn-secondary hero-btn-sec">Lihat Karya Alumni</a>
         </div>
-        <p style="font-size:13px; color:#4a6060; margin:16px 0 0; line-height:1.6"><i class="fa-regular fa-calendar" style="color:#0F766E; margin-right:5px;"></i>Batch 5 mulai 22 Desember 2026, pukul 19.00 WIB · Kuota terbatas, cukup laptop dan internet.</p>
+        <p style="font-size:13px; color:#4a6060; margin:16px 0 0; line-height:1.6"><i class="fa-regular fa-calendar" style="color:#0F766E; margin-right:5px;"></i>Batch 5 mulai Januari 2027, pukul 19.00 WIB · Kuota terbatas, cukup laptop dan internet.</p>
 
         <div class="flex items-center gap-4 mt-9 flex-wrap">
           <div class="flex" aria-hidden="true">
@@ -792,6 +844,10 @@
       <div class="stat-item">
         <div class="stat-num">350+</div>
         <div class="stat-label">Alumni yang sudah lulus</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num" id="statTotalKarya">—</div>
+        <div class="stat-label">Total karya alumni</div>
       </div>
       <div class="stat-item">
         <div class="stat-num">4</div>
@@ -891,46 +947,46 @@
         <div class="jalur-timeline">
           <div class="jalur-tl-item">
             <div class="jalur-tl-num">1</div>
-            <div><div class="jalur-tl-title">Mengenal vibe coding dan cara kerja AI</div><div class="jalur-tl-result">Project pertamamu dengan AI</div></div>
+            <div><div class="jalur-tl-title">Mengenal vibe coding dan Google Antigravity</div><div class="jalur-tl-result">Halaman project pertama dengan AI</div></div>
           </div>
           <div class="jalur-tl-item">
             <div class="jalur-tl-num">2</div>
-            <div><div class="jalur-tl-title">Mengubah ide jadi rencana dan prompt</div><div class="jalur-tl-result">Brief website siap dikerjakan</div></div>
+            <div><div class="jalur-tl-title">Prompt engineering, context, dan rencana produk</div><div class="jalur-tl-result">Brief, prompt, dan desain awal di Stitch</div></div>
           </div>
           <div class="jalur-tl-item">
             <div class="jalur-tl-num">3</div>
-            <div><div class="jalur-tl-title">Membangun portfolio atau landing page</div><div class="jalur-tl-result">Website utuh, rapi di HP dan laptop</div></div>
+            <div><div class="jalur-tl-title">Bangun portfolio dan landing page</div><div class="jalur-tl-result">Dua website siap deploy</div></div>
           </div>
           <div class="jalur-tl-item">
             <div class="jalur-tl-num">4</div>
-            <div><div class="jalur-tl-title">Online dengan domain sendiri</div><div class="jalur-tl-result">Website live, siap dibagikan</div></div>
+            <div><div class="jalur-tl-title">Deploy ke GitHub dan Vercel</div><div class="jalur-tl-result">Dua website live dan siap dibagikan</div></div>
           </div>
         </div>
       </div>
       <div class="jalur-card jalur-inter">
         <div class="jalur-card-label intermediate">TAHAP 2 · INTERMEDIATE · 5 SESI</div>
-        <div class="jalur-card-title">Aplikasi yang bisa menerima pembayaran</div>
-        <div class="jalur-card-desc">Lanjutan setelah tahap 1</div>
+        <div class="jalur-card-title">Produk digital AI siap monetisasi</div>
+        <div class="jalur-card-desc">Upgrade website statis jadi aplikasi full-stack</div>
         <div class="jalur-timeline">
           <div class="jalur-tl-item">
             <div class="jalur-tl-num">1</div>
-            <div><div class="jalur-tl-title">Aplikasi dengan database dan login</div><div class="jalur-tl-result">Aplikasi yang berfungsi, misalnya kasir atau inventaris</div></div>
+            <div><div class="jalur-tl-title">Upgrade website jadi web app</div><div class="jalur-tl-result">Aplikasi dengan database dan login</div></div>
           </div>
           <div class="jalur-tl-item">
             <div class="jalur-tl-num">2</div>
-            <div><div class="jalur-tl-title">Menambahkan fitur AI dengan Gemini</div><div class="jalur-tl-result">Aplikasi dengan fitur AI</div></div>
+            <div><div class="jalur-tl-title">Integrasi fitur AI dengan Gemini</div><div class="jalur-tl-result">Fitur AI dengan kontrol biaya token</div></div>
           </div>
           <div class="jalur-tl-item">
             <div class="jalur-tl-num">3</div>
-            <div><div class="jalur-tl-title">Pembayaran online dengan Mayar</div><div class="jalur-tl-result">Alur pembayaran berjalan</div></div>
+            <div><div class="jalur-tl-title">Payment gateway dengan Mayar</div><div class="jalur-tl-result">Checkout dan webhook teruji</div></div>
           </div>
           <div class="jalur-tl-item">
             <div class="jalur-tl-num">4</div>
-            <div><div class="jalur-tl-title">Merapikan dan mengamankan aplikasi</div><div class="jalur-tl-result">Aplikasi lebih stabil dan aman</div></div>
+            <div><div class="jalur-tl-title">Audit kualitas, keamanan, dan SEO</div><div class="jalur-tl-result">Aplikasi lebih stabil, aman, dan ramah SEO</div></div>
           </div>
           <div class="jalur-tl-item">
             <div class="jalur-tl-num">5</div>
-            <div><div class="jalur-tl-title">Online dan siap dikembangkan</div><div class="jalur-tl-result">Aplikasi live dan dipresentasikan</div></div>
+            <div><div class="jalur-tl-title">Deploy production, branding, dan showcase</div><div class="jalur-tl-result">Produk digital live siap dimonetisasi</div></div>
           </div>
         </div>
       </div>
@@ -938,20 +994,22 @@
 
     <!-- Download Silabus — langsung setelah 2 card jalur -->
     <div class="text-center fade-up" style="margin-top:36px;">
-      <a href="#" style="display:inline-flex; align-items:center; gap:8px; background:#ffffff; border:1.5px solid #dde8e7; color:#29746F; font-weight:700; font-size:15px; padding:14px 24px; border-radius:10px; transition:border-color .2s;" onmouseover="this.style.borderColor='#29746F'" onmouseout="this.style.borderColor='#dde8e7'">
+      <a href="https://drive.google.com/file/d/18ds1OlSuPo4xdPvrkmX9u8RBqrxSklTa/view?usp=sharing" target="_blank" rel="noopener" style="display:inline-flex; align-items:center; gap:8px; background:#ffffff; border:1.5px solid #dde8e7; color:#29746F; font-weight:700; font-size:15px; padding:14px 24px; border-radius:10px; transition:border-color .2s;" onmouseover="this.style.borderColor='#29746F'" onmouseout="this.style.borderColor='#dde8e7'">
         <i class="fa-solid fa-file-pdf" style="font-size:16px;"></i> Download Silabus Lengkap
       </a>
     </div>
 
     <!-- Tools row -->
     <div class="text-center fade-up" style="margin-top:56px">
-      <p style="font-size:16px; font-weight:700; color:#9aacac; letter-spacing:2px; text-transform:uppercase; margin-bottom:24px">Tools yang dipakai di kelas</p>
+      <p style="font-size:16px; font-weight:700; color:#9aacac; letter-spacing:2px; text-transform:uppercase; margin-bottom:30px">Tools yang dipakai di kelas</p>
       <div class="tool-logo-wrap">
-        <a href="https://aistudio.google.com" target="_blank" rel="noopener" aria-label="Google AI Studio"><img src="assets/images/logo-aistudio.webp" alt="Google AI Studio"></a>
-        <a href="https://stitch.withgoogle.com" target="_blank" rel="noopener" aria-label="Google Stitch"><img src="assets/images/logo-stitch.webp" alt="Google Stitch"></a>
-        <a href="https://lovable.dev" target="_blank" rel="noopener" aria-label="Lovable"><img src="assets/images/logo-lovable.webp" alt="Lovable"></a>
         <a href="https://labs.google.com" target="_blank" rel="noopener" aria-label="Google Antigravity"><img src="assets/images/logo-antigravity.webp" alt="Google Antigravity"></a>
+        <a href="https://stitch.withgoogle.com" target="_blank" rel="noopener" aria-label="Google Stitch"><img src="assets/images/logo-stitch.webp" alt="Google Stitch"></a>
+        <a href="https://aistudio.google.com" target="_blank" rel="noopener" aria-label="Google AI Studio"><img src="assets/images/logo-aistudio.webp" alt="Google AI Studio"></a>
         <a href="https://github.com" target="_blank" rel="noopener" aria-label="GitHub"><img src="assets/images/logo-github.webp" alt="GitHub"></a>
+        <a href="https://nodejs.org" target="_blank" rel="noopener" aria-label="Node.js"><img src="assets/images/logo-nodejs.webp" alt="Node.js"></a>
+        <a href="https://vercel.com" target="_blank" rel="noopener" aria-label="Vercel"><img src="assets/images/logo-vercel.svg" alt="Vercel"></a>
+        <a href="https://supabase.com" target="_blank" rel="noopener" aria-label="Supabase"><img src="assets/images/logo-supabase.png" alt="Supabase"></a>
         <a href="https://mayar.id" target="_blank" rel="noopener" aria-label="Mayar"><img src="assets/images/logo-mayar.png" alt="Mayar"></a>
       </div>
     </div>
@@ -1149,7 +1207,7 @@
     </div>
 
     <div class="text-center fade-up" style="margin-top:48px">
-      <a href="https://www.codepolitan.com/p/page-vibecoding-showcase" target="_blank" rel="noopener" style="font-size:15px; color:#0F766E; font-weight:600; text-decoration:underline; text-underline-offset:3px;">Lihat semua karya alumni ↗</a>
+      <a href="karya-alumni.html" style="display:inline-flex; align-items:center; gap:8px; background:#ffffff; border:1.5px solid #dde8e7; color:#29746F; font-weight:700; font-size:15px; padding:14px 24px; border-radius:10px; transition:border-color .2s;" onmouseover="this.style.borderColor='#29746F'" onmouseout="this.style.borderColor='#dde8e7'"><i class="fa-solid fa-diagram-project" style="font-size:16px;"></i> Lihat Semua Karya Alumni <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px;"></i></a>
       <div style="margin-top:24px">
         <a href="#harga" class="btn-primary">Pilih Paket Batch 5</a>
       </div>
@@ -1256,498 +1314,246 @@
     <div class="text-center mb-16 fade-up">
       <div class="section-accent"></div>
       <div style="font-size:12px; font-weight:700; color:#29746F; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">TESTIMONI</div>
-      <h2 class="font-heading font-bold" style="font-size:36px; color:#13262B; line-height:1.22; margin:0 0 16px;">Kata mereka yang sudah selesai</h2>
-      <p style="font-size:16px; color:#3D4F50; line-height:1.75; max-width:580px; margin:0 auto;">Pengalaman belajar dari alumni Batch 1 sampai 4. Lihat semua testimoni di halaman lengkap.</p>
+      <h2 class="font-heading font-bold" style="font-size:36px; color:#13262B; line-height:1.22; margin:0 0 16px;">Lihat dan dengar sendiri dari para peserta.</h2>
+      <p style="font-size:16px; color:#3D4F50; line-height:1.75; max-width:580px; margin:0 auto;">Mereka sudah membuktikan bahwa bukan latar belakang yang penting — tapi kemauan untuk mulai.</p>
     </div>
 
-    <!-- 9 testimoni cards -->
+    <!-- Testimoni teks -->
+    <div class="testi-grid-9 fade-up" style="margin-bottom:32px;">
+      <div class="testi-text-card">
+        <p class="testi-quote clamped">Metode pengajarannya runtut dan langsung belajar melalui real project. Serunya, mentor mengerjakan project secara on the spot, bukan sekadar mengikuti template. Bahkan, kita bisa belajar dari error dan berbagai situasi tak terduga selama prosesnya.
+
+Saya berhasil membuat SaaS berbasis AI untuk membantu pemilik usaha kuliner mengelola operasional dari chat yang berantakan. AI-nya mampu memahami gaya chat orang Indonesia dengan akurasi tinggi. URL <a href="https://apexcodestudio.my.id" target="_blank" rel="noopener" style="color:#0F766E;font-weight:600;">https://apexcodestudio.my.id</a></p>
+        <button class="testi-more" type="button">Selengkapnya</button>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:auto;">
+          <div class="testi-avatar" style="position:relative;overflow:hidden;">DH<img src="assets/images/testimoni/donny-hendrawan.jpg" alt="Donny Hendrawan" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.remove()"></div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:700;font-size:13px;color:#13262B;">Donny Hendrawan</div>
+            <div style="font-size:12px;color:#9aacac;">Developer · Surabaya · Batch 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-text-card">
+        <p class="testi-quote clamped">Materinya disusun secara terstruktur sesuai alur workflow dan dijelaskan dengan sangat baik. Kita tidak hanya diajarkan membuat aplikasi asal jadi, tetapi juga memahami framework dan workflow pengembangannya. Penyampaiannya menarik, disertai contoh dan praktik langsung.
+
+Saya senang bisa membuat website penjualan e-book sebagai project akhir, meskipun belum mengimplementasikan seluruh materi yang dipelajari.</p>
+        <button class="testi-more" type="button">Selengkapnya</button>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:auto;">
+          <div class="testi-avatar" style="position:relative;overflow:hidden;">H<img src="assets/images/testimoni/hariyadi.jpg" alt="Hariyadi" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.remove()"></div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:700;font-size:13px;color:#13262B;">Hariyadi</div>
+            <div style="font-size:12px;color:#9aacac;">Karyawan Swasta · Batch 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-text-card">
+        <p class="testi-quote clamped">Hal paling menarik dari Vibe Coding Bootcamp adalah bagaimana ide-ide yang selama ini hanya ada di kepala bisa diwujudkan menjadi prototipe yang berpotensi dikembangkan menjadi produk siap pakai. Mentor mengajar dengan praktik langsung, sehingga materi yang sebelumnya tidak saya pahami menjadi lebih mudah dimengerti.
+
+Saya berhasil membuat web app yang berangkat dari permasalahan nyata klien saya, mulai dari menentukan kebutuhan daya listrik dengan bantuan AI, menyediakan informasi harga yang transparan sesuai PLN, hingga mengintegrasikan payment gateway Mayar.id untuk membantu mengamankan transaksi. Website saya tersedia di <a href="https://pajamalistrik.my.id/" target="_blank" rel="noopener" style="color:#0F766E;font-weight:600;">https://pajamalistrik.my.id/</a></p>
+        <button class="testi-more" type="button">Selengkapnya</button>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:auto;">
+          <div class="testi-avatar" style="position:relative;overflow:hidden;">MA<img src="assets/images/testimoni/muh-fauzan-azima-a.jpg" alt="Muh Fauzan Azima A" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.remove()"></div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:700;font-size:13px;color:#13262B;">Muh Fauzan Azima A</div>
+            <div style="font-size:12px;color:#9aacac;">Pelaku usaha · Bali · Batch 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-text-card">
+        <p class="testi-quote clamped">Cara mengajarnya sangat profesional, seru, dan mudah dipahami. Saya benar-benar belajar dari nol hingga bisa membuat website dalam waktu singkat.
+
+Senang dan bangga bisa menyelesaikan project akhir berupa website kursus yang memudahkan anak-anak mendaftarkan diri untuk belajar bahasa Mandarin, matematika, dan fisika. Website link : <a href="https://mandarin-mentor-connect.lovable.app/" target="_blank" rel="noopener" style="color:#0F766E;font-weight:600;">https://mandarin-mentor-connect.lovable.app/</a></p>
+        <button class="testi-more" type="button">Selengkapnya</button>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:auto;">
+          <div class="testi-avatar" style="position:relative;overflow:hidden;">KK<img src="assets/images/testimoni/khoe-bun-kim.jpg" alt="KHOE BUN KIM" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.remove()"></div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:700;font-size:13px;color:#13262B;">KHOE BUN KIM</div>
+            <div style="font-size:12px;color:#9aacac;">Guru/Dosen · Tangerang · Batch 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-text-card">
+        <p class="testi-quote clamped">Vibe Coding Bootcamp memberikan pengalaman belajar baru sekaligus menambah pengetahuan saya dalam pemanfaatan AI. Mentornya informatif, materinya mudah dipahami, dan adanya hadiah untuk Top Project menjadi motivasi tambahan.
+
+Saya berhasil membangun SIM ARSIP UEU, aplikasi web terpusat untuk mengelola arsip dan dokumen institusi secara digital, menggantikan proses manual menjadi sistem yang lebih terstruktur, aman, dan mudah diakses. Project akhir saya <a href="https://simarsipueu.lovable.app" target="_blank" rel="noopener" style="color:#0F766E;font-weight:600;">https://simarsipueu.lovable.app</a></p>
+        <button class="testi-more" type="button">Selengkapnya</button>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:auto;">
+          <div class="testi-avatar" style="position:relative;overflow:hidden;">ZF<img src="assets/images/testimoni/zhafran-farsyam.jpg" alt="Zhafran Farsyam" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.remove()"></div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:700;font-size:13px;color:#13262B;">Zhafran Farsyam</div>
+            <div style="font-size:12px;color:#9aacac;">Developer · Bekasi · Batch 3</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-text-card">
+        <p class="testi-quote clamped">Ini adalah pengalaman pertama saya mengikuti bootcamp, dan ternyata seseru itu! Saya mendapatkan banyak pengetahuan baru tentang AI dari mentor yang berpengalaman, komunikatif, dan rendah hati. Materinya mudah dipahami, bahkan mentor, admin, dan sesama peserta aktif saling membantu di grup belajar.
+
+Dari bootcamp ini, saya berhasil membuat dua website, yaitu Urbanstore dengan desain versi saya sendiri dan sistem manajemen kasir toko yang sedang dikembangkan untuk deployment. Hal yang paling membanggakan adalah akhirnya saya bisa membuktikan kepada orang tua bahwa saya mampu membuat website yang keren dan bermanfaat, bahkan untuk kebutuhan toko bangunan mereka sendiri.</p>
+        <button class="testi-more" type="button">Selengkapnya</button>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:auto;">
+          <div class="testi-avatar" style="position:relative;overflow:hidden;">MS<img src="assets/images/testimoni/mohammad-affan-shofi.jpg" alt="Mohammad Affan Shofi" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.remove()"></div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:700;font-size:13px;color:#13262B;">Mohammad Affan Shofi</div>
+            <div style="font-size:12px;color:#9aacac;">Mahasiswa · Batch 4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-text-card">
+        <p class="testi-quote clamped">Kita dibimbing mengembangkan real project secara step-by-step, mulai dari ide hingga menjadi aplikasi yang siap digunakan. Tugas di setiap sesi menjadi pemacu untuk terus belajar, sementara penilaian dan masukan konstruktif dari mentor memotivasi saya untuk terus menyempurnakan project.
+
+Saya sangat senang berhasil membangun ARENA, platform kuis multiplayer berbasis web dengan kompetisi real-time, buzzer digital, pembuatan soal berbantuan AI, serta integrasi Supabase dan payment gateway Mayar. Aplikasi ini berhasil di-deploy dengan custom domain, bahkan telah melalui pengujian end-to-end menggunakan transaksi QRIS sungguhan! Website link : <a href="https://arenaquiz.my.id" target="_blank" rel="noopener" style="color:#0F766E;font-weight:600;">https://arenaquiz.my.id</a></p>
+        <button class="testi-more" type="button">Selengkapnya</button>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:auto;">
+          <div class="testi-avatar" style="position:relative;overflow:hidden;">SW<img src="assets/images/testimoni/santino-widjaja.jpg" alt="Santino Widjaja" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;" onerror="this.remove()"></div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:700;font-size:13px;color:#13262B;">Santino Widjaja</div>
+            <div style="font-size:12px;color:#9aacac;">Pelaku usaha · Batch 4</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-text-card">
+        <p class="testi-quote clamped">Ikut vibe coding ini saya tidak dari nol sekali karena sempat coba otodidak, namun tidak terarah dan stuck. Saya Ide sudah ada, namun saat mau implementasi jadi produk jadi belum sampai kesana, dan tantangan awal saya ragu karena tidak ada background IT yaitu management business, khawatir teknis terhambat, namun saat implementasinya mudah. 
+
+Beberapa kekhwatiran saya akhirnya bisa ditangani, saya join program ini karena dapat informasi dari promosi ada project base, kemudian reputasi CODEPOLITAN dan sudah mengikuti cukup lama, saya juga mengikuti program-program lain di CODEPOLITAN seperti KelasFullstack yang saat ini menjadi membership program.
+
+Setelah mengikuti bootcamp vibe coding, ternyata dengan budget yang saya bayar tidak mengecewakan, kalau di bootcamp lain tidak sepadan dengan kualitas produknya. Impmenetasi penyampaiannya sangat well prepare, dari ideation, prompt engineering sampai project showcase itu keren banget.</p>
+        <button class="testi-more" type="button">Selengkapnya</button>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:auto;">
+          <div class="testi-avatar" style="position:relative;overflow:hidden;">YP</div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:700;font-size:13px;color:#13262B;">Yustinus Pulung</div>
+            <div style="font-size:12px;color:#9aacac;">Entrepreneur · Jakarta Timur · Batch 1</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="testi-text-card">
+        <p class="testi-quote clamped">Saya rifki, saat ini bekerja sebagai freelancer, terkadang saya bekerja sampingan juga sebagai Ojek Online dan membantu orang tua berjualan di pasar. 
+
+Saya lulusan dari D4 Teknik Informatika, dan dulu cukup dekat dengan dunia teknologi hingga saat ini masih terus belajar hal baru untuk terus eksplorasi. Sebelum ikut bootcamp punya dasar pemrograman css, javascript, laravel dan flutter dan sebagainya atau dunia programming. Dulu saya punya mindset bahwa programmer harus paham semua bahasa pemrograman dan saya rasa itu cukup berat. Kemudian setelah saya mengetahui AI, saya melihat cara kerja baru. AI bisa menjadi partner dan asisten programmer yang membantu kita membangun aplikasi lebih cepat. 
+
+Awalnya saya tahu program ini dari beasiswa, kemudian saya mendapatkan kode diskon dan saya manfaatkan untuk membeli kelasnya agar bisa belajar lifetime di CODEPOLITAN. Tujuannya adalah saya ingin menyeimbangi fundamental yang saya punya dengan AI untuk mempermudah development nantinya. 
+
+Pengalaman belajar seru, terutama saat praktikum dengan mentor. Paling suka saat mentor mengajari peserta bukan hanya belajar pakai AI tapi bagaimana belajar pola pikir melakukan vibe coding yang benar. Bukan hanya asal generate aplikasi, tapi bagaimana mennyusun recuriment, PRD, membuat prompt yang baik sampai melakukan debugging ketika AI menghasilkan kode yang kurang tepat. 
+
+Saya jadi lebih memahami AI menjadi partner khususnya saat development, dan membuka peluang baru, dimana sebelumnya belum terfikirkan.</p>
+        <button class="testi-more" type="button">Selengkapnya</button>
+        <div style="display:flex;align-items:center;gap:10px;margin-top:auto;">
+          <div class="testi-avatar" style="position:relative;overflow:hidden;">RA</div>
+          <div style="min-width:0;flex:1;">
+            <div style="font-weight:700;font-size:13px;color:#13262B;">Rifki Nurfozi Ardiansyah</div>
+            <div style="font-size:12px;color:#9aacac;">Freelancer · Batch 1</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 video testimoni (dari codepolitan.com/p/page-vibecoding) -->
     <div class="testi-grid-9 fade-up">
-
-      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
-        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni Nur Airlangga]"</p>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <img src="assets/images/avatar-dummy.jpg" alt="Nur Airlangga" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
-          <div><div style="font-weight:700; font-size:13px; color:#13262B;">Nur Airlangga</div><div style="font-size:12px; color:#9aacac;">Finance · Batch 1</div></div>
+      <div class="testi-video-card">
+        <div class="testi-video-frame">
+          <a href="https://www.youtube.com/watch?v=dFMEFV-f9yU" data-video="dFMEFV-f9yU" aria-label="Testimoni Vibe Coding Bootcamp — Yustinus Pulung"><img src="https://i.ytimg.com/vi/dFMEFV-f9yU/hqdefault.jpg" alt="Testimoni Vibe Coding Bootcamp — Yustinus Pulung" loading="lazy"><span class="testi-play"><i class="fa-solid fa-play"></i></span></a>
         </div>
-      </div>
-
-      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
-        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni Lutfian Ahmed Ailan]"</p>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <img src="assets/images/avatar-dummy.jpg" alt="Lutfian Ahmed Ailan" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
-          <div><div style="font-weight:700; font-size:13px; color:#13262B;">Lutfian Ahmed Ailan</div><div style="font-size:12px; color:#9aacac;">Mahasiswa · Batch 1</div></div>
-        </div>
-      </div>
-
-      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
-        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni Farid Fachrudin]"</p>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <img src="assets/images/avatar-dummy.jpg" alt="Farid Fachrudin" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
-          <div><div style="font-weight:700; font-size:13px; color:#13262B;">Farid Fachrudin</div><div style="font-size:12px; color:#9aacac;">Peneliti · Batch 2</div></div>
-        </div>
-      </div>
-
-      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
-        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni peserta Batch 2]"</p>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <img src="assets/images/avatar-dummy.jpg" alt="Alumni Batch 2" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
-          <div><div style="font-weight:700; font-size:13px; color:#13262B;">[Nama TBD]</div><div style="font-size:12px; color:#9aacac;">Profesi TBD · Batch 2</div></div>
-        </div>
-      </div>
-
-      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
-        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni peserta Batch 2]"</p>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <img src="assets/images/avatar-dummy.jpg" alt="Alumni Batch 2" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
-          <div><div style="font-weight:700; font-size:13px; color:#13262B;">[Nama TBD]</div><div style="font-size:12px; color:#9aacac;">Profesi TBD · Batch 2</div></div>
-        </div>
-      </div>
-
-      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
-        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni peserta Batch 3]"</p>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <img src="assets/images/avatar-dummy.jpg" alt="Alumni Batch 3" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
-          <div><div style="font-weight:700; font-size:13px; color:#13262B;">[Nama TBD]</div><div style="font-size:12px; color:#9aacac;">Profesi TBD · Batch 3</div></div>
-        </div>
-      </div>
-
-      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
-        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni peserta Batch 3]"</p>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <img src="assets/images/avatar-dummy.jpg" alt="Alumni Batch 3" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
-          <div><div style="font-weight:700; font-size:13px; color:#13262B;">[Nama TBD]</div><div style="font-size:12px; color:#9aacac;">Profesi TBD · Batch 3</div></div>
-        </div>
-      </div>
-
-      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
-        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni peserta Batch 4]"</p>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <img src="assets/images/avatar-dummy.jpg" alt="Alumni Batch 4" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
-          <div><div style="font-weight:700; font-size:13px; color:#13262B;">[Nama TBD]</div><div style="font-size:12px; color:#9aacac;">Profesi TBD · Batch 4</div></div>
-        </div>
-      </div>
-
-      <div style="background:#F4F9F8; border-radius:16px; padding:24px; border:1px solid #dde8e7;">
-        <div class="testi-stars"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
-        <p style="font-size:14px; color:#3D4F50; line-height:1.72; margin-bottom:16px; font-style:italic;">"[TBD: Testimoni peserta Batch 4]"</p>
-        <div style="display:flex; align-items:center; gap:10px;">
-          <img src="assets/images/avatar-dummy.jpg" alt="Alumni Batch 4" style="width:38px;height:38px;border-radius:50%;object-fit:cover;flex-shrink:0;">
-          <div><div style="font-weight:700; font-size:13px; color:#13262B;">[Nama TBD]</div><div style="font-size:12px; color:#9aacac;">Profesi TBD · Batch 4</div></div>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="text-center fade-up" style="margin-top:40px;">
-      <a href="/testimoni" style="font-size:15px; color:#29746F; font-weight:600; text-decoration:underline; text-underline-offset:3px;">Lihat semua testimoni alumni ↗</a>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════ BENEFITS ═══════════════════════════════ -->
-<section class="py-24 dot-bg" style="background:linear-gradient(180deg, #eef5ff 0%, #f5f9ff 60%, #ffffff 100%); position:relative; overflow:hidden;">
-  <div class="container">
-    <div class="text-center fade-up" style="max-width:680px; margin:0 auto 56px;">
-      <div class="section-accent"></div>
-      <div style="font-size:12px; font-weight:700; color:#29746F; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">YANG KAMU DAPAT</div>
-      <h2 class="font-heading font-bold" style="font-size:36px; color:#13262B; line-height:1.22; margin:0 0 16px;">Lebih dari sekadar kelas online biasa</h2>
-      <p style="font-size:16px; color:#3D4F50; line-height:1.75;">Selain belajar langsung bersama mentor, ada banyak hal yang kamu bawa pulang dari program ini.</p>
-    </div>
-
-    <!-- GROUP 1: Selama belajar -->
-    <div class="fade-up" style="margin-bottom:40px;">
-      <div class="benefit-group-label">Selama belajar</div>
-      <div class="benefit-grid">
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-laptop-code" style="font-size:22px; color:#0d5c55;"></i>
+        <div class="testi-video-meta">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <div class="testi-avatar">YP</div>
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:13px;color:#13262B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Yustinus Pulung</div>
+              <div style="font-size:12px;color:#9aacac;">Entrepreneur</div>
+            </div>
           </div>
-          <div class="benefit-title">Praktik di tiap sesi</div>
-          <p class="benefit-desc">Tidak ada sesi teori doang. Setiap ketemu, kamu langsung build sesuatu yang nyata dan bisa dibuka di browser.</p>
+          <div class="testi-stars" style="margin-bottom:0;color:#f59e0b;font-size:12px;white-space:nowrap;flex-shrink:0;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-comments" style="font-size:22px; color:#0d5c55;"></i>
-          </div>
-          <div class="benefit-title">Tanya mentor langsung</div>
-          <p class="benefit-desc">Pas stuck, tanya di sesi live. Tidak perlu nunggu email dibalas berhari-hari — langsung dapat jawaban.</p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-users" style="font-size:22px; color:#0d5c55;"></i>
-          </div>
-          <div class="benefit-title">Grup peserta aktif</div>
-          <p class="benefit-desc">Diskusi, sharing progress, dan saling review project bareng peserta lain yang punya tujuan yang sama.</p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-circle-play" style="font-size:22px; color:#0d5c55;"></i>
-          </div>
-          <div class="benefit-title">Rekaman selamanya</div>
-          <p class="benefit-desc">Semua sesi direkam dan bisa ditonton ulang kapan saja. Tidak ada yang ketinggalan walau tidak hadir live.</p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-file-lines" style="font-size:22px; color:#0d5c55;"></i>
-          </div>
-          <div class="benefit-title">Koleksi prompt template</div>
-          <p class="benefit-desc">Prompt siap pakai yang sudah terbukti efektif di kelas-kelas sebelumnya. Langsung pakai, tidak perlu mulai dari nol.</p>
-        </div>
-
-        <div class="benefit-card">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-award" style="font-size:22px; color:#0d5c55;"></i>
-          </div>
-          <div class="benefit-title">Sertifikat penyelesaian program</div>
-          <p class="benefit-desc">Bukti nyata bahwa kamu sudah membangun aplikasi dari nol. Bisa ditambahkan ke portfolio atau LinkedIn.</p>
-        </div>
-
-      </div>
-    </div>
-
-    <!-- GROUP 2: Bonus dari partner -->
-    <div class="fade-up">
-      <div class="benefit-group-label" style="color:#29746F;">Bonus dari partner kami</div>
-      <div class="benefit-grid">
-
-        <div class="benefit-card bonus">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-globe" style="font-size:22px; color:#0d5c55;"></i>
-          </div>
-          <div class="benefit-title">Domain gratis 1 tahun</div>
-          <p class="benefit-desc">Dari JagoanHosting. Projectmu punya alamat yang bisa dibagikan ke siapa saja sejak sesi pertama selesai.</p>
-        </div>
-
-        <div class="benefit-card bonus">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-tag" style="font-size:22px; color:#0d5c55;"></i>
-          </div>
-          <div class="benefit-title">Kupon eksklusif JagoanHosting</div>
-          <p class="benefit-desc">Diskon khusus peserta bootcamp untuk hosting, domain, dan layanan lain yang kamu butuhkan ke depannya.</p>
-        </div>
-
-        <div class="benefit-card bonus">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-server" style="font-size:22px; color:#0d5c55;"></i>
-          </div>
-          <div class="benefit-title">Hosting gratis 3 bulan</div>
-          <p class="benefit-desc">Untuk 50 pendaftar pertama. Aplikasimu langsung tayang tanpa biaya sewa di awal. Dari JagoanHosting.</p>
-        </div>
-
-        <div class="benefit-card bonus">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-bolt" style="font-size:22px; color:#0d5c55;"></i>
-          </div>
-          <div class="benefit-title">VPS gratis 1 bulan</div>
-          <p class="benefit-desc">Project terbaik mendapat VPS dari JagoanHosting. Performa lebih stabil saat aplikasimu mulai dipakai banyak orang.</p>
-        </div>
-
-        <div class="benefit-card bonus">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-credit-card" style="font-size:22px; color:#0d5c55;"></i>
-          </div>
-          <div class="benefit-title">Paket Business Mayar 1 bulan</div>
-          <p class="benefit-desc">Semua peserta dapat akses selama belajar, termasuk fitur pembayaran online yang dipraktikkan langsung di Tahap 2.</p>
-        </div>
-
-        <div class="benefit-card bonus">
-          <div class="benefit-icon">
-            <i class="fa-solid fa-trophy" style="font-size:22px; color:#0d5c55;"></i>
-          </div>
-          <div class="benefit-title">Hadiah karya terbaik</div>
-          <p class="benefit-desc">Karya terbaik showcase akhir mendapat Paket Business Mayar 1 tahun dan merchandise eksklusif CODEPOLITAN.</p>
-        </div>
-
-      </div>
-    </div>
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════ RIWAYAT BATCH ═══════════════════════════════ -->
-<section id="riwayat-batch" class="py-20" style="background:linear-gradient(180deg, #edf9f7 0%, #f5fdfc 100%); position:relative; overflow:hidden;">
-  <div class="container">
-    <div class="text-center fade-up" style="max-width:640px; margin:0 auto 48px;">
-      <div class="section-accent" style="margin:0 auto 20px;"></div>
-      <div style="font-size:12px; font-weight:700; color:#29746F; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">RIWAYAT BATCH</div>
-      <h2 class="font-heading font-bold" style="font-size:32px; color:#13262B; line-height:1.22; margin:0 0 16px;">Sudah berjalan 4 batch, Batch 5 segera dibuka</h2>
-      <p style="font-size:16px; color:#3D4F50; line-height:1.75;">Ratusan peserta sudah mengikuti program ini dari berbagai latar belakang. Kamu bisa jadi bagian dari batch berikutnya.</p>
-    </div>
-    <!-- Vertical batch list — add new batch at top -->
-    <div class="fade-up" style="max-width:860px; margin:0 auto;">
-
-      <!-- Batch 5 — Aktif -->
-      <div class="batch-row batch-open">
-        <div class="batch-row-num">Batch 5</div>
-        <div>
-          <div class="batch-row-label">Kelas Dimulai:</div>
-          <div class="batch-row-date">22 Desember 2026</div>
-          <div class="batch-row-status"><i class="fa-solid fa-circle" style="font-size:7px; color:#ffffff; margin-right:5px;"></i>Pendaftaran dibuka</div>
-        </div>
-        <div>
-          <div class="batch-row-label">Jadwal:</div>
-          <div class="batch-row-sched">Senin &amp; Rabu, 19.00 WIB</div>
-        </div>
-        <a href="#harga" style="font-size:13px; font-weight:700; background:#13262B; color:#ffffff; padding:10px 20px; border-radius:10px; white-space:nowrap; text-decoration:none; transition:opacity .2s;" onmouseover="this.style.opacity='.85'" onmouseout="this.style.opacity='1'">Daftar Sekarang</a>
       </div>
 
-      <!-- Batch 4 -->
-      <div class="batch-row">
-        <div class="batch-row-num" style="color:#9aacac;">Batch 4</div>
-        <div>
-          <div class="batch-row-label">Kelas Dimulai:</div>
-          <div class="batch-row-date">04 November 2026</div>
-          <div class="batch-row-status">Pendaftaran telah ditutup.</div>
+      <div class="testi-video-card">
+        <div class="testi-video-frame">
+          <a href="https://www.youtube.com/watch?v=qo3PmB1TRHw" data-video="qo3PmB1TRHw" aria-label="Testimoni Vibe Coding Bootcamp — Dedi Swandri"><img src="https://i.ytimg.com/vi/qo3PmB1TRHw/hqdefault.jpg" alt="Testimoni Vibe Coding Bootcamp — Dedi Swandri" loading="lazy"><span class="testi-play"><i class="fa-solid fa-play"></i></span></a>
         </div>
-        <div>
-          <div class="batch-row-label">Jadwal:</div>
-          <div class="batch-row-sched">Senin &amp; Rabu, 19.00 WIB</div>
+        <div class="testi-video-meta">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <div class="testi-avatar">DS</div>
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:13px;color:#13262B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Dedi Swandri</div>
+              <div style="font-size:12px;color:#9aacac;">Karyawan Instansi</div>
+            </div>
+          </div>
+          <div class="testi-stars" style="margin-bottom:0;color:#f59e0b;font-size:12px;white-space:nowrap;flex-shrink:0;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         </div>
-        <span class="batch-closed-btn">Pendaftaran Ditutup</span>
       </div>
 
-      <!-- Batch 3 -->
-      <div class="batch-row">
-        <div class="batch-row-num" style="color:#9aacac;">Batch 3</div>
-        <div>
-          <div class="batch-row-label">Kelas Dimulai:</div>
-          <div class="batch-row-date">09 September 2026</div>
-          <div class="batch-row-status">Pendaftaran telah ditutup.</div>
+      <div class="testi-video-card">
+        <div class="testi-video-frame">
+          <a href="https://www.youtube.com/watch?v=_AvHZYor4Wk" data-video="_AvHZYor4Wk" aria-label="Testimoni Vibe Coding Bootcamp — Rifky Nurfauzi Ardiansyah"><img src="https://i.ytimg.com/vi/_AvHZYor4Wk/hqdefault.jpg" alt="Testimoni Vibe Coding Bootcamp — Rifky Nurfauzi Ardiansyah" loading="lazy"><span class="testi-play"><i class="fa-solid fa-play"></i></span></a>
         </div>
-        <div>
-          <div class="batch-row-label">Jadwal:</div>
-          <div class="batch-row-sched">Senin &amp; Rabu, 19.00 WIB</div>
+        <div class="testi-video-meta">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <div class="testi-avatar">RN</div>
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:13px;color:#13262B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Rifky Nurfauzi Ardiansyah</div>
+              <div style="font-size:12px;color:#9aacac;">Freelancer</div>
+            </div>
+          </div>
+          <div class="testi-stars" style="margin-bottom:0;color:#f59e0b;font-size:12px;white-space:nowrap;flex-shrink:0;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         </div>
-        <span class="batch-closed-btn">Pendaftaran Ditutup</span>
       </div>
 
-      <!-- Batch 2 -->
-      <div class="batch-row">
-        <div class="batch-row-num" style="color:#9aacac;">Batch 2</div>
-        <div>
-          <div class="batch-row-label">Kelas Dimulai:</div>
-          <div class="batch-row-date">20 Juli 2026</div>
-          <div class="batch-row-status">Pendaftaran telah ditutup.</div>
+      <div class="testi-video-card">
+        <div class="testi-video-frame">
+          <a href="https://www.youtube.com/watch?v=0s4EvX_I6qw" data-video="0s4EvX_I6qw" aria-label="Testimoni Vibe Coding Bootcamp — Nur Airlangga"><img src="https://i.ytimg.com/vi/0s4EvX_I6qw/hqdefault.jpg" alt="Testimoni Vibe Coding Bootcamp — Nur Airlangga" loading="lazy"><span class="testi-play"><i class="fa-solid fa-play"></i></span></a>
         </div>
-        <div>
-          <div class="batch-row-label">Jadwal:</div>
-          <div class="batch-row-sched">Senin &amp; Rabu, 19.00 WIB</div>
+        <div class="testi-video-meta">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <div class="testi-avatar">NA</div>
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:13px;color:#13262B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Nur Airlangga</div>
+              <div style="font-size:12px;color:#9aacac;">Finance</div>
+            </div>
+          </div>
+          <div class="testi-stars" style="margin-bottom:0;color:#f59e0b;font-size:12px;white-space:nowrap;flex-shrink:0;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         </div>
-        <span class="batch-closed-btn">Pendaftaran Ditutup</span>
       </div>
 
-      <!-- Batch 1 -->
-      <div class="batch-row" style="margin-bottom:0;">
-        <div class="batch-row-num" style="color:#9aacac;">Batch 1</div>
-        <div>
-          <div class="batch-row-label">Kelas Dimulai:</div>
-          <div class="batch-row-date">08 Juni 2026</div>
-          <div class="batch-row-status">Pendaftaran telah ditutup.</div>
+      <div class="testi-video-card">
+        <div class="testi-video-frame">
+          <a href="https://www.youtube.com/watch?v=K7HZV215P3w" data-video="K7HZV215P3w" aria-label="Testimoni Vibe Coding Bootcamp — Lutfian Ahmed Ailan"><img src="https://i.ytimg.com/vi/K7HZV215P3w/hqdefault.jpg" alt="Testimoni Vibe Coding Bootcamp — Lutfian Ahmed Ailan" loading="lazy"><span class="testi-play"><i class="fa-solid fa-play"></i></span></a>
         </div>
-        <div>
-          <div class="batch-row-label">Jadwal:</div>
-          <div class="batch-row-sched">Senin &amp; Kamis, 19.00 WIB</div>
+        <div class="testi-video-meta">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <div class="testi-avatar">LA</div>
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:13px;color:#13262B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Lutfian Ahmed Ailan</div>
+              <div style="font-size:12px;color:#9aacac;">Mahasiswa</div>
+            </div>
+          </div>
+          <div class="testi-stars" style="margin-bottom:0;color:#f59e0b;font-size:12px;white-space:nowrap;flex-shrink:0;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         </div>
-        <span class="batch-closed-btn">Pendaftaran Ditutup</span>
       </div>
 
-    </div>
-  </div>
-</section>
-
-<!-- ═══════════════════════════════ HARGA ═══════════════════════════════ -->
-<section id="harga" class="py-24" style="background:#0d1f24; position:relative; overflow:hidden;">
-  <div class="deco-blob" style="width:700px;height:700px;background:radial-gradient(circle,rgba(41,116,111,.2),transparent);top:-200px;right:-200px;"></div>
-  <div class="deco-blob" style="width:500px;height:500px;background:radial-gradient(circle,rgba(100,80,200,.12),transparent);bottom:-150px;left:-150px;"></div>
-  <div class="container" style="position:relative;z-index:1;">
-    <div class="text-center fade-up" style="max-width:680px; margin:0 auto 56px;">
-      <div style="font-size:12px; font-weight:700; color:#4dd9cc; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">HARGA</div>
-      <h2 class="font-heading font-bold" style="font-size:36px; color:#ffffff; line-height:1.22; margin:0 0 16px;">Pilih jalur yang sesuai tujuanmu</h2>
-      <p style="font-size:16px; color:#8892a4; line-height:1.75;">Batch 5 mulai 22 Desember 2026, pukul 19.00 WIB.</p>
-    </div>
-
-    <div class="grid gap-6 fade-up pricing-cards-grid" style="grid-template-columns:1fr 1fr; max-width:900px; margin:0 auto 32px;">
-
-      <!-- BASIC -->
-      <div style="background:rgba(255,255,255,.06); border-radius:24px; padding:48px 40px; border:1.5px solid rgba(255,255,255,.12);">
-        <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#4dd9cc; margin-bottom:12px;">BASIC · MULAI DARI SINI</div>
-        <div style="font-size:14px; color:#8892a4; margin-bottom:24px;">Tahap 1 · 4 sesi live</div>
-        <div style="font-size:48px; font-weight:800; color:#ffffff; font-family:'Space Grotesk',sans-serif; line-height:1; margin-bottom:4px;">Rp 420.000</div>
-        <div style="font-size:13px; color:#8892a4; margin-bottom:32px;">Mulai 22 Desember 2026</div>
-        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:32px;">
-          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>4 sesi live via Zoom</div>
-          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>1 website online dengan domain sendiri</div>
-          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>Rekaman bisa ditonton ulang selamanya</div>
-          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>Grup peserta bersama mentor</div>
-          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>Koleksi prompt template</div>
-          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>Sertifikat penyelesaian program</div>
-          <div style="font-size:14px; color:#c8d8d8; display:flex; gap:10px;"><span style="color:#4dd9cc;">✓</span>Showcase karya di sesi terakhir</div>
+      <div class="testi-video-card">
+        <div class="testi-video-frame">
+          <a href="https://www.youtube.com/watch?v=JTkhxDh1FSo" data-video="JTkhxDh1FSo" aria-label="Testimoni Vibe Coding Bootcamp — Farid Fachrudin"><img src="https://i.ytimg.com/vi/JTkhxDh1FSo/hqdefault.jpg" alt="Testimoni Vibe Coding Bootcamp — Farid Fachrudin" loading="lazy"><span class="testi-play"><i class="fa-solid fa-play"></i></span></a>
         </div>
-        <a href="[TBD: URL checkout Basic]" class="block text-center py-4 rounded-xl font-bold text-base" style="background:transparent; color:#ffffff; border:1.5px solid rgba(255,255,255,.4); transition:border-color .2s, background .2s;" onmouseover="this.style.borderColor='rgba(255,255,255,.8)';this.style.background='rgba(255,255,255,.08)'" onmouseout="this.style.borderColor='rgba(255,255,255,.4)';this.style.background='transparent'">Pilih Basic Rp 420.000</a>
-        <p style="font-size:12px; color:#8892a4; text-align:center; margin-top:12px;">Jika tidak cocok setelah sesi pertama, uang kembali penuh.</p>
-      </div>
-
-      <!-- BUNDLE (tonjolkan) -->
-      <div style="background:#ffffff; border-radius:24px; padding:48px 40px; position:relative; overflow:hidden; border:2px solid #29746F;">
-        <div style="position:absolute; top:0; left:10%; right:10%; height:2px; background:linear-gradient(90deg, transparent, #29746F, transparent);"></div>
-        <div style="font-size:11px; font-weight:700; letter-spacing:2px; text-transform:uppercase; color:#29746F; margin-bottom:12px;">BUNDLE · JALUR LENGKAP</div>
-        <div style="font-size:14px; color:#9aacac; margin-bottom:24px;">Tahap 1 + Tahap 2 · 9 sesi live</div>
-        <div style="font-size:48px; font-weight:800; color:#13262B; font-family:'Space Grotesk',sans-serif; line-height:1; margin-bottom:4px;">Rp 720.000</div>
-        <div style="font-size:13px; color:#9aacac; margin-bottom:8px;">Hemat Rp 179.000 dibanding beli terpisah</div>
-        <div style="font-size:13px; color:#29746F; font-weight:600; margin-bottom:32px;">Tahap 2 mulai [TBD] setelah Tahap 1 selesai</div>
-        <div style="display:flex; flex-direction:column; gap:12px; margin-bottom:32px;">
-          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Tahap 1: 4 sesi live (website online)</div>
-          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Tahap 2: 5 sesi live (aplikasi dengan AI dan pembayaran)</div>
-          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Rekaman bisa ditonton ulang selamanya</div>
-          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Grup peserta bersama mentor</div>
-          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Koleksi prompt template</div>
-          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Sertifikat penyelesaian program</div>
-          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Showcase karya di sesi terakhir setiap tahap</div>
-          <div style="font-size:14px; color:#3D4F50; display:flex; gap:10px;"><span style="color:#29746F;">✓</span>Bonus domain 1 tahun dari JagoanHosting [TBD: verifikasi]</div>
-        </div>
-        <a href="[TBD: URL checkout Bundle]" class="block text-center py-4 rounded-xl font-bold text-base" style="background:#13262B; color:#ffffff; transition:opacity .2s;" onmouseover="this.style.opacity='.88'" onmouseout="this.style.opacity='1'">Pilih Bundle Rp 720.000</a>
-        <p style="font-size:12px; color:#9aacac; text-align:center; margin-top:12px;">Jika tidak cocok setelah sesi pertama, uang kembali penuh [TBD: kebijakan Bundle]</p>
-        <p style="font-size:13px; color:#9aacac; text-align:center; margin-top:8px;">Semua tools bisa dipakai dengan paket gratis [TBD: verifikasi]</p>
-      </div>
-
-    </div>
-
-    <!-- Upgrade & Intermediate only notices -->
-    <div class="fade-up" style="max-width:900px; margin:0 auto; text-align:center; padding:0 40px;">
-      <p style="font-size:14px; color:#8892a4; line-height:1.75; margin-bottom:8px;">Sudah ambil Basic? Kamu bisa upgrade ke Intermediate selama kelas Basic berlangsung. Harga upgrade <strong style="color:#c8d8d8;">Rp 349.000</strong> (total Rp 769.000).</p>
-      <p style="font-size:13px; color:#8892a4;">Sudah menguasai dasar vibe coding? <a href="#" style="color:#4dd9cc; font-weight:600;">Ambil Intermediate saja — Rp 479.000</a> (prasyarat berlaku)</p>
-    </div>
-
-    <!-- 3 langkah -->
-    <div class="fade-up" style="max-width:680px; margin:48px auto 0; text-align:center;">
-      <p style="font-size:12px; font-weight:700; color:#8892a4; letter-spacing:2px; text-transform:uppercase; margin-bottom:24px;">3 LANGKAH MULAI</p>
-      <div style="display:flex; gap:0; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px;">
-        <div style="text-align:center; padding:16px 20px;">
-          <div style="font-size:24px; font-weight:800; color:#4dd9cc; font-family:'Space Grotesk',sans-serif; margin-bottom:4px;">1</div>
-          <div style="font-size:14px; color:#c8d8d8; font-weight:600;">Daftar dan bayar</div>
-        </div>
-        <div style="color:#4dd9cc; font-size:20px;">→</div>
-        <div style="text-align:center; padding:16px 20px;">
-          <div style="font-size:24px; font-weight:800; color:#4dd9cc; font-family:'Space Grotesk',sans-serif; margin-bottom:4px;">2</div>
-          <div style="font-size:14px; color:#c8d8d8; font-weight:600;">Ikuti sesi live</div>
-        </div>
-        <div style="color:#4dd9cc; font-size:20px;">→</div>
-        <div style="text-align:center; padding:16px 20px;">
-          <div style="font-size:24px; font-weight:800; color:#4dd9cc; font-family:'Space Grotesk',sans-serif; margin-bottom:4px;">3</div>
-          <div style="font-size:14px; color:#c8d8d8; font-weight:600;">Website atau aplikasimu online</div>
+        <div class="testi-video-meta">
+          <div style="display:flex;align-items:center;gap:12px;min-width:0;">
+            <div class="testi-avatar">FF</div>
+            <div style="min-width:0;">
+              <div style="font-weight:700;font-size:13px;color:#13262B;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Farid Fachrudin</div>
+              <div style="font-size:12px;color:#9aacac;">Researcher</div>
+            </div>
+          </div>
+          <div class="testi-stars" style="margin-bottom:0;color:#f59e0b;font-size:12px;white-space:nowrap;flex-shrink:0;"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
         </div>
       </div>
     </div>
 
-  </div>
-</section>
-
-
-<!-- ═══════════════════════════════ FAQ ═══════════════════════════════ -->
-<section id="faq" class="py-24" style="background:#ffffff;">
-  <div class="container" style="max-width:720px;">
-    <div class="text-center mb-12 fade-up">
-      <div style="font-size:12px; font-weight:700; color:#29746F; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">FAQ</div>
-      <h2 class="font-heading font-bold" style="font-size:32px; color:#13262B; line-height:1.25; margin:0;">Pertanyaan yang sering ditanyakan</h2>
-    </div>
-
-    <div class="fade-up" id="faq-list">
-
-      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
-        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
-          Saya benar-benar pemula, bisa ikut?
-          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
-        </button>
-        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Basic memang untuk yang belum pernah menulis kode sama sekali. Cukup laptop dan internet, mentor yang akan memandumu di setiap sesi.</div>
-      </div>
-
-      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
-        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
-          Basic atau Bundle, mana yang cocok untuk saya?
-          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
-        </button>
-        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Pilih Basic jika kamu ingin portfolio atau landing page terlebih dahulu. Pilih Bundle jika tujuanmu membangun aplikasi yang bisa menerima pembayaran. Bundle lebih hemat dibanding membeli keduanya terpisah.</div>
-      </div>
-
-      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
-        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
-          Bisa upgrade dari Basic ke Bundle nanti?
-          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
-        </button>
-        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Bisa. Selama kelas Basic berlangsung, kamu bisa upgrade ke Intermediate dengan menambah Rp 349.000 (total Rp 769.000). Bundle tetap pilihan paling hemat dari awal.</div>
-      </div>
-
-      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
-        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
-          Kapan jadwal sesi-nya?
-          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
-        </button>
-        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Tahap 1 mulai 22 Desember 2026, pukul 19.00 WIB. Hari sesi dan jadwal Tahap 2 untuk pembeli Bundle akan diumumkan segera. [TBD: hari sesi, misalnya Selasa dan Kamis]</div>
-      </div>
-
-      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
-        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
-          Kalau berhalangan hadir di sesi live, bagaimana?
-          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
-        </button>
-        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Rekaman setiap sesi tersedia dan bisa ditonton ulang selamanya, jadi materi tetap bisa kamu ikuti.</div>
-      </div>
-
-      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
-        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
-          Apakah tools-nya berbayar?
-          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
-        </button>
-        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Semua tools yang dipakai di kelas tersedia dengan paket gratis. [TBD: verifikasi kuota paket gratis Lovable cukup sampai sesi 4] Domain diberi sebagai bonus dari JagoanHosting. [TBD: verifikasi masih berlaku untuk Batch 5]</div>
-      </div>
-
-      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
-        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
-          Laptop biasa spesifikasinya cukup?
-          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
-        </button>
-        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Cukup laptop dan koneksi internet yang stabil, tidak ada persyaratan spesifikasi khusus.</div>
-      </div>
-
-      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
-        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
-          Apakah ada garansi jika tidak cocok?
-          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
-        </button>
-        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Jika tidak cocok setelah sesi pertama, uang kembali penuh. Kebijakan garansi untuk Bundle: [TBD].</div>
-      </div>
-
-      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
-        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
-          Apa bedanya dengan tutorial gratis atau kursus coding biasa?
-          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
-        </button>
-        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Tutorial gratis biasanya tidak ada target selesainya. Di sini, setiap sesi punya output konkret yang dikerjakan bersama mentor. Tahap deploy dan domain, yang sering tidak dibahas tuntas di tutorial, jadi bagian wajib di program ini.</div>
-      </div>
-
-      <div class="faq-item" style="border-bottom:1px solid #e2e8f0;">
-        <button class="faq-btn" onclick="toggleFaq(this)" style="width:100%; text-align:left; padding:20px 0; background:none; border:none; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:16px; font-weight:600; color:#13262B;">
-          Apakah website atau aplikasi yang saya buat milik saya?
-          <span class="faq-icon" style="font-size:16px; color:#29746F; flex-shrink:0; margin-left:16px;"><i class="fa-solid fa-plus"></i></span>
-        </button>
-        <div class="faq-answer" style="display:none; padding:0 0 20px; font-size:15px; color:#3D4F50; line-height:1.75;">Ya, semua karya yang kamu buat selama bootcamp sepenuhnya milikmu.</div>
-      </div>
-
-    </div>
 
     <div class="text-center fade-up" style="margin-top:40px;">
       <p style="font-size:15px; color:#3D4F50; margin-bottom:16px;">Masih ada pertanyaan lain?</p>
@@ -1765,9 +1571,9 @@
     <div class="fade-up" style="border-radius:28px; padding:72px 48px; position:relative; overflow:hidden; text-align:center; background: radial-gradient(ellipse 150% 140% at 105% -5%, rgba(45,185,178,.98) 0%, transparent 65%), radial-gradient(ellipse 140% 130% at -5% 110%, rgba(196,193,247,.88) 0%, transparent 72%), radial-gradient(ellipse 55% 50% at 22% 8%, rgba(125,215,208,.6) 0%, transparent 55%), #bde0de;">
       <div style="position:relative;z-index:1; max-width:600px; margin:0 auto;">
         <h2 class="font-heading font-bold leading-tight mb-4" style="font-size:36px; color:#0d2a2a; line-height:1.22;">
-          Ide aplikasimu sudah ada.<br>Batch 5 mulai 22 Desember. Ambil kursinya sekarang.
+          Ide aplikasimu sudah ada.<br>Batch 5 mulai Januari 2027. Ambil kursinya sekarang.
         </h2>
-        <p style="font-size:16px; color:#2a4a48; line-height:1.65; margin-bottom:36px;">Mulai Rp 420.000. Batch 5 mulai 22 Desember 2026.</p>
+        <p style="font-size:16px; color:#2a4a48; line-height:1.65; margin-bottom:36px;">Mulai Rp 420.000. Batch 5 mulai Januari 2027.</p>
         <a href="#harga" class="btn-primary text-base">Pilih Paket Batch 5</a>
         <p style="margin-top:16px; font-size:13px; color:#3a5a56;">350+ alumni sudah membuktikannya dari nol.</p>
       </div>
@@ -1904,6 +1710,87 @@
     answer.style.display = isOpen ? 'none' : 'block';
     icon.innerHTML = isOpen ? '<i class="fa-solid fa-plus"></i>' : '<i class="fa-solid fa-minus"></i>';
   }
+</script>
+
+<dialog id="karyaModal" class="karya-modal">
+  <div style="position:relative;">
+    <img id="karyaModalImg" class="karya-modal-img" alt="">
+    <button id="karyaModalClose" class="karya-modal-close" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+  </div>
+  <div class="karya-modal-body">
+    <span id="karyaModalBadge" style="display:inline-block;font-size:10px;font-weight:700;background:#e8f5f4;color:#0F766E;padding:3px 9px;border-radius:20px;"></span>
+    <h2 id="karyaModalTitle" class="karya-modal-title"></h2>
+    <p id="karyaModalMeta" class="karya-modal-meta"></p>
+    <a id="karyaModalVisit" class="btn-primary" target="_blank" rel="noopener">Kunjungi <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px;"></i></a>
+  </div>
+</dialog>
+
+<script>
+  (function () {
+    var modal = document.getElementById('karyaModal');
+    var modalImg = document.getElementById('karyaModalImg');
+    var modalTitle = document.getElementById('karyaModalTitle');
+    var modalBadge = document.getElementById('karyaModalBadge');
+    var modalMeta = document.getElementById('karyaModalMeta');
+    var modalVisit = document.getElementById('karyaModalVisit');
+
+    document.querySelectorAll('.karya-grid-9 .karya-card').forEach(function (card) {
+      card.addEventListener('click', function (e) {
+        e.preventDefault();
+        var spans = card.querySelectorAll('.karya-card-body span');
+        var authorEl = card.querySelector('.karya-card-body p strong');
+        var metaEl = card.querySelector('.karya-card-body p');
+        var img = card.querySelector('.karya-card-img img');
+        var author = authorEl ? authorEl.textContent : 'Alumni';
+
+        modalImg.src = img ? (img.currentSrc || img.src) : '';
+        modalImg.alt = modalTitle.textContent = spans[0] ? spans[0].textContent : 'Karya alumni';
+        modalBadge.textContent = spans[1] ? spans[1].textContent : 'Karya';
+        modalMeta.textContent = '';
+        var strong = document.createElement('strong');
+        strong.textContent = author;
+        modalMeta.append(strong, document.createTextNode(metaEl ? metaEl.textContent.replace(author, '') : ''));
+        modalVisit.href = card.href;
+        modal.showModal();
+      });
+    });
+
+    document.getElementById('karyaModalClose').addEventListener('click', function () { modal.close(); });
+    modal.addEventListener('click', function (e) { if (e.target === modal) modal.close(); });
+  })();
+</script>
+
+<script>
+  document.querySelectorAll('.testi-video-frame a[data-video]').forEach(function (a) {
+    a.addEventListener('click', function (e) {
+      e.preventDefault();
+      var iframe = document.createElement('iframe');
+      iframe.src = 'https://www.youtube-nocookie.com/embed/' + a.dataset.video + '?autoplay=1&rel=0&modestbranding=1&playsinline=1';
+      iframe.title = a.getAttribute('aria-label');
+      iframe.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture';
+      iframe.allowFullscreen = true;
+      iframe.referrerPolicy = 'strict-origin-when-cross-origin';
+      a.replaceWith(iframe);
+    });
+  });
+</script>
+<script>
+  document.querySelectorAll('.testi-more').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var q = btn.previousElementSibling;
+      var clamped = q.classList.toggle('clamped');
+      btn.textContent = clamped ? 'Selengkapnya' : 'Lebih sedikit';
+    });
+  });
+</script>
+<script>
+  (function () {
+    var el = document.getElementById('statTotalKarya');
+    fetch('https://www.codepolitan.com/p/api/works?limit=1&page=1&label=vibe+coding')
+      .then(function (r) { return r.json(); })
+      .then(function (d) { if (typeof d.total === 'number') el.textContent = d.total + '+'; })
+      .catch(function () {});
+  })();
 </script>
 
 </body>

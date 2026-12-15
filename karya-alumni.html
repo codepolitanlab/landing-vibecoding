@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Karya Alumni – Vibe Coding Bootcamp</title>
+  <meta name="description" content="Kumpulan karya nyata alumni Vibe Coding Bootcamp Codepolitan.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    body { margin: 0; font-family: 'Inter', system-ui, sans-serif; color: #3D4F50; background: radial-gradient(ellipse 150% 140% at 105% -5%, rgba(45,185,178,.4) 0%, transparent 65%), radial-gradient(ellipse 140% 130% at -5% 110%, rgba(196,193,247,.3) 0%, transparent 72%), #c8e9e7; min-height: 100vh; }
+    a { text-decoration: none; }
+    .container { max-width: 1320px; margin: 0 auto; padding: 0 48px; }
+    @media (max-width: 768px) { .container { padding: 0 20px; } }
+    .font-heading { font-family: 'Space Grotesk', sans-serif; }
+
+    nav { position: sticky; top: 0; z-index: 50; background: #fff; border-bottom: 1px solid #e2e8f0; }
+    .nav-inner { max-width: 1320px; margin: 0 auto; padding: 20px 48px; display: flex; justify-content: space-between; align-items: center; }
+    @media (max-width: 768px) { .nav-inner { padding: 20px; } }
+    .nav-inner img { height: 40px; width: auto; display: block; }
+    .nav-links { display: flex; gap: 32px; }
+    @media (max-width: 768px) { .nav-links { display: none; } }
+    .nav-link { color: #4a5568; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; transition: color .2s; }
+    .nav-link:hover { color: #0F766E; }
+    .btn-primary { background: #13262B; color: #fff; padding: 10px 24px; border-radius: 10px; font-weight: 700; font-size: 14px; white-space: nowrap; display: inline-block; transition: opacity .2s; }
+    .btn-primary:hover { opacity: .9; }
+
+    .karya-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .karya-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 540px) { .karya-grid { grid-template-columns: 1fr; } }
+    .karya-card { background: #fff; border-radius: 16px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 16px rgba(0,0,0,.07); transition: transform .25s, box-shadow .25s; display: flex; flex-direction: column; }
+    .karya-card:hover { transform: translateY(-5px); box-shadow: 0 20px 56px rgba(0,0,0,.13); }
+    .karya-card-img { position: relative; padding-top: 75%; overflow: hidden; background: #e8f0ef; }
+    .karya-card-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: top; transition: transform .4s ease; }
+    .karya-card:hover .karya-card-img img { transform: scale(1.05); }
+    .karya-card-body { padding: 16px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .karya-title-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .karya-title { font-weight: 700; font-size: 14px; color: #13262B; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .karya-badge { font-size: 10px; font-weight: 700; background: #e8f5f4; color: #0F766E; padding: 3px 9px; border-radius: 20px; white-space: nowrap; }
+    .karya-desc { font-size: 12px; color: #6b7a7a; margin: 0; line-height: 1.5; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+    .karya-author { font-size: 12px; color: #9aacac; margin: auto 0 0; }
+    .karya-author strong { color: #29746F; }
+
+    .btn { display: inline-flex; align-items: center; gap: 8px; background: #13262B; color: #fff; padding: 12px 24px; border-radius: 10px; font-weight: 700; font-size: 14px; border: 0; cursor: pointer; transition: opacity .2s; }
+    .btn:hover { opacity: .9; }
+    .btn:disabled { opacity: .35; cursor: not-allowed; }
+    .btn-outline { background: #fff; color: #13262B; border: 1.5px solid #dde8e7; }
+    .btn-outline:hover { border-color: #29746F; opacity: 1; }
+    .state { text-align: center; padding: 64px 0; font-size: 14px; color: #3D4F50; }
+    .pagination { display: flex; align-items: center; justify-content: center; gap: 16px; margin-top: 40px; font-size: 13px; font-weight: 600; color: #0d2a2a; }
+
+    dialog.modal { border: 0; border-radius: 20px; padding: 0; max-width: 680px; width: calc(100% - 32px); max-height: calc(100vh - 48px); overflow: auto; box-shadow: 0 24px 80px rgba(0,0,0,.25); font-family: 'Inter', system-ui, sans-serif; }
+    dialog.modal::backdrop { background: rgba(8, 24, 24, .55); }
+    .modal-img { width: 100%; max-height: 340px; object-fit: cover; object-position: top; display: block; background: #e8f0ef; }
+    .modal-body { padding: 24px 28px 28px; }
+    .modal-close { position: absolute; top: 12px; right: 12px; width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(255,255,255,.9); color: #13262B; font-size: 16px; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 2px 8px rgba(0,0,0,.15); }
+    .modal-close:hover { background: #fff; }
+    .modal-title { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; color: #13262B; margin: 0 0 8px; padding-right: 36px; }
+    .modal-meta { font-size: 13px; color: #6b7a7a; margin: 0 0 16px; }
+    .modal-meta strong { color: #29746F; }
+    .modal-desc { font-size: 14px; color: #3D4F50; line-height: 1.7; margin: 0 0 24px; }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-inner">
+      <a href="index.html"><img src="assets/images/logo-codepolitan.webp" alt="Codepolitan"></a>
+      <div class="nav-links">
+        <a href="index.html#jalur-belajar" class="nav-link">Jalur Belajar</a>
+        <a href="index.html#mentor" class="nav-link">Mentor</a>
+        <a href="index.html#karya" class="nav-link">Karya Alumni</a>
+        <a href="index.html#testimoni" class="nav-link">Testimoni</a>
+        <a href="index.html#harga" class="nav-link">Harga</a>
+      </div>
+      <a href="index.html#harga" class="btn-primary">Daftar Sekarang</a>
+    </div>
+  </nav>
+
+  <main class="container" style="padding-top:64px; padding-bottom:80px;">
+    <div style="max-width:680px; margin:0 auto 48px; text-align:center;">
+      <div style="font-size:12px; font-weight:700; color:#0F766E; letter-spacing:2.5px; text-transform:uppercase; margin-bottom:16px;">KARYA ALUMNI</div>
+      <h1 class="font-heading" style="font-size:36px; font-weight:700; color:#0d2a2a; line-height:1.22; margin:0 0 16px;">Semua karya alumni Vibe Coding Bootcamp</h1>
+      <p style="font-size:16px; color:#3D4F50; line-height:1.75; margin:0;">Dibuat dari nol selama kelas berlangsung dan sudah bisa dibuka secara online.</p>
+    </div>
+
+    <div id="status" class="state">Memuat karya...</div>
+    <div id="grid" class="karya-grid"></div>
+    <div id="pagination" class="pagination" hidden>
+      <button id="prev" class="btn btn-outline"><i class="fa-solid fa-arrow-left"></i> Sebelumnya</button>
+      <span id="pageInfo"></span>
+      <button id="next" class="btn">Berikutnya <i class="fa-solid fa-arrow-right"></i></button>
+    </div>
+  </main>
+
+  <dialog id="modal" class="modal">
+    <div style="position:relative;">
+      <img id="modalImg" class="modal-img" alt="">
+      <button id="modalClose" class="modal-close" aria-label="Tutup"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <span id="modalBadge" class="karya-badge"></span>
+      <h2 id="modalTitle" class="modal-title" style="margin-top:10px;"></h2>
+      <p id="modalMeta" class="modal-meta"></p>
+      <p id="modalDesc" class="modal-desc"></p>
+      <a id="modalVisit" class="btn" target="_blank" rel="noopener">Kunjungi <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:12px;"></i></a>
+    </div>
+  </dialog>
+
+  <script>
+    const API = 'https://www.codepolitan.com/p/api/works?limit=12&label=vibe+coding';
+    const grid = document.getElementById('grid');
+    const statusEl = document.getElementById('status');
+    const pagination = document.getElementById('pagination');
+    const prevBtn = document.getElementById('prev');
+    const nextBtn = document.getElementById('next');
+    const pageInfo = document.getElementById('pageInfo');
+    let page = 1;
+
+    async function load(p) {
+      statusEl.hidden = false;
+      statusEl.textContent = 'Memuat karya...';
+      grid.innerHTML = '';
+      pagination.hidden = true;
+      try {
+        const res = await fetch(`${API}&page=${p}`);
+        if (!res.ok) throw new Error(res.status);
+        const data = await res.json();
+        if (!data.works || !data.works.length) {
+          statusEl.textContent = 'Belum ada karya untuk ditampilkan.';
+          return;
+        }
+        page = data.page || p;
+        const totalPages = data.pages || 1;
+        statusEl.hidden = true;
+        render(data.works);
+        pagination.hidden = false;
+        pageInfo.textContent = `Halaman ${page} dari ${totalPages}`;
+        prevBtn.disabled = page <= 1;
+        nextBtn.disabled = page >= totalPages;
+      } catch (err) {
+        statusEl.textContent = 'Gagal memuat karya. Coba muat ulang halaman.';
+      }
+    }
+
+    function render(works) {
+      const frag = document.createDocumentFragment();
+      for (const w of works) {
+        const card = document.createElement('a');
+        card.className = 'karya-card';
+        card.href = w.url_project || '#';
+        card.addEventListener('click', (e) => {
+          e.preventDefault();
+          openModal(w);
+        });
+
+        const imgWrap = document.createElement('div');
+        imgWrap.className = 'karya-card-img';
+        const img = document.createElement('img');
+        img.src = w.thumbnail || (w.photos && w.photos[0]) || '';
+        img.alt = w.title || 'Karya alumni';
+        img.loading = 'lazy';
+        imgWrap.appendChild(img);
+
+        const body = document.createElement('div');
+        body.className = 'karya-card-body';
+
+        const titleRow = document.createElement('div');
+        titleRow.className = 'karya-title-row';
+        const title = document.createElement('span');
+        title.className = 'karya-title';
+        title.textContent = w.title || 'Tanpa judul';
+        const badge = document.createElement('span');
+        badge.className = 'karya-badge';
+        badge.textContent = w.product_category || w.label || 'Karya';
+        titleRow.append(title, badge);
+
+        const desc = document.createElement('p');
+        desc.className = 'karya-desc';
+        desc.textContent = w.short_description || w.description || '';
+
+        const author = document.createElement('p');
+        author.className = 'karya-author';
+        const strong = document.createElement('strong');
+        strong.textContent = w.user_name || 'Alumni';
+        author.append(strong, document.createTextNode(w.username ? ` · @${w.username}` : ''));
+
+        body.append(titleRow, desc, author);
+        card.append(imgWrap, body);
+        frag.appendChild(card);
+      }
+      grid.appendChild(frag);
+    }
+
+    const modal = document.getElementById('modal');
+    const modalImg = document.getElementById('modalImg');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalBadge = document.getElementById('modalBadge');
+    const modalMeta = document.getElementById('modalMeta');
+    const modalDesc = document.getElementById('modalDesc');
+    const modalVisit = document.getElementById('modalVisit');
+
+    function openModal(w) {
+      modalImg.src = (w.photos && w.photos[0]) || w.thumbnail || '';
+      modalImg.alt = w.title || 'Karya alumni';
+      modalTitle.textContent = w.title || 'Tanpa judul';
+      modalBadge.textContent = w.product_category || w.label || 'Karya';
+      modalMeta.textContent = '';
+      const strong = document.createElement('strong');
+      strong.textContent = w.user_name || 'Alumni';
+      modalMeta.append(strong, document.createTextNode(w.username ? ` · @${w.username}` : ''));
+      modalDesc.textContent = w.description || w.short_description || '';
+      modalVisit.href = w.url_project || '#';
+      modalVisit.hidden = !w.url_project;
+      modal.showModal();
+    }
+
+    document.getElementById('modalClose').addEventListener('click', () => modal.close());
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close();
+    });
+
+    prevBtn.addEventListener('click', () => load(page - 1));
+    nextBtn.addEventListener('click', () => load(page + 1));
+    load(1);
+  </script>
+</body>
+</html>
