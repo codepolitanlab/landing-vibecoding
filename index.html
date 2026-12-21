@@ -1938,6 +1938,35 @@ Saya jadi lebih memahami AI menjadi partner khususnya saat development, dan memb
       .catch(function () {});
   })();
 </script>
+<script>
+  (function () {
+    var COOKIE_NAME = 'ref_code';
+    var MAX_AGE = 7 * 24 * 60 * 60;
+    var code = (new URLSearchParams(window.location.search).get('code') || '').trim();
+
+    if (code) {
+      document.cookie = COOKIE_NAME + '=' + encodeURIComponent(code)
+        + '; max-age=' + MAX_AGE + '; path=/; SameSite=Lax'
+        + (location.protocol === 'https:' ? '; Secure' : '');
+    }
+
+    function getCookie(name) {
+      var match = document.cookie.match(new RegExp('(?:^|; )' + name + '=([^;]*)'));
+      return match ? decodeURIComponent(match[1]) : '';
+    }
+
+    var activeCode = code || getCookie(COOKIE_NAME);
+    if (!activeCode) return;
+
+    document.querySelectorAll('a[href*="checkout.codepolitan.com"]').forEach(function (a) {
+      try {
+        var url = new URL(a.href);
+        url.searchParams.set('ref', activeCode);
+        a.href = url.toString();
+      } catch (e) {}
+    });
+  })();
+</script>
 
 </body>
 </html>
